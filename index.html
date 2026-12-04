@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chu-long Lam Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site for employers, confident and tidy
+   IDEA a risograph print run: each project is its own two-ink print
+   PICTURE large generated two-ink covers, one per project, current work first
+   COLOUR paper white, ink black, riso pink #ff48b0 + riso blue #0078bf overlapping
+   TYPE Archivo 800 display + Archivo text
+   LAYOUT name across the top, current projects as big prints beneath; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#131316);--ink:light-dark(#111,#f3f1ec);--mute:light-dark(#5a5a5e,#a9a8ad);--line:light-dark(#e3e0d9,#2a2a2f);--card:light-dark(#fff,#1b1b1f);--pink:#ff48b0;--blue:#0078bf;--blueink:light-dark(#0067a5,#5fb6ee);--blend:multiply}
+:root[data-theme=light]{color-scheme:light;--blend:multiply}:root[data-theme=dark]{color-scheme:dark;--blend:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--blend:screen}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+img,svg{max-width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px}
+.dot{width:22px;height:22px;position:relative;flex:none}
+.dot i{position:absolute;width:16px;height:16px;border-radius:50%;mix-blend-mode:var(--blend)}
+.dot i:first-child{background:var(--pink);left:0;top:0}.dot i:last-child{background:var(--blue);right:0;bottom:0}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);font-weight:500;border-radius:8px}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--line);outline:none}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot"><i></i><i></i></span><span id="navName">Chu-long Lam</span></a>
+    <ul>
+      <li><a href="#current">Current</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#previous">Software</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px}
+.hero h1{font-size:clamp(44px,7.5vw,92px);text-wrap:balance}
+.hero p{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:40ch;margin:18px 0 0}
+.hero .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font-size:14px;color:var(--mute)}
+.views span{margin-right:4px}
+.views a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;color:var(--ink);background:var(--card)}
+.views a[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.views a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+body[data-view=game-dev] [data-v=software-dev],body[data-view=software-dev] [data-v=game-dev]{display:none}
+body:not([data-view]) [data-v=software-dev]{display:none}
+.skgroups{display:flex;flex-direction:column}
+body[data-view=software-dev] .skgroups [data-g=sw]{order:-1}
+</style>
+<header class="wrap hero" id="top">
+  <div class="row">
+    <div>
+      <h1 id="heroName">Chu-long Lam</h1>
+      <p id="heroLine" data-v="game-dev">Game developer building gameplay systems in Unreal Engine 5 and Unity, with a background in environment art and games testing.</p>
+      <p data-v="software-dev">Developer and software tester. Full-stack trained in React, TypeScript and Java, with hands-on testing experience on games for Tencent.</p>
+      <div class="views" role="group" aria-label="Show my work for">
+        <span>Show work for</span>
+        <a href="#game-dev" data-view="game-dev">Game development</a>
+        <a href="#software-dev" data-view="software-dev">Software and testing</a>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="#current">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head span{color:var(--mute)}
+.cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;background:light-dark(#f4efe6,#1f1f24);position:relative}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover svg .a{mix-blend-mode:var(--blend)}
+.badge{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:24px}
+.meta{color:var(--mute);font-size:14px}
+.body p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{font-weight:700;color:var(--blueink);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pink)}
+.progl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="current" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Working on now</h2><span id="curCount"></span></div>
+    <div class="cur" id="curList"></div>
+  </div>
+</section>
+
+<style>
+.gameband{background:light-dark(#fff0f8,#1d1019);border-top:1px solid var(--line)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.games .cover{aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:2px 0 4px;padding:12px 0;border-block:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--mute);font-size:13px}.facts dd{margin:0;font-weight:600}
+.play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--pink);color:#111;font-weight:800;text-decoration:none}
+.play:hover{filter:brightness(1.05)}.play:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.jam{position:absolute;top:14px;right:14px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+.kind{position:absolute;top:14px;right:14px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+</style>
+<section class="band gameband" id="games">
+  <div class="wrap">
+    <div class="sec-head"><h2>Game projects</h2><span id="gameCount"></span></div>
+    <div class="filters" id="gameFilters" role="group" aria-label="Filter games by engine"></div>
+    <div class="games" id="gameList"></div>
+  </div>
+</section>
+
+<style>
+.prevband{background:light-dark(#eef6fb,#0f1820);border-block:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.prev .cover{aspect-ratio:16/10}
+.prev .body h3{font-size:20px}
+.empty{color:var(--mute);padding:24px 0}
+[hidden]{display:none!important}
+.feature{grid-column:1/-1}
+@media(min-width:761px){.feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.feature .cover{aspect-ratio:auto;min-height:380px;background:#cfe3ef}.feature .cover img{object-position:40% 50%}.feature .body{padding:28px 30px}.feature .body h3{font-size:34px}}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.gal button{flex:none;width:96px;aspect-ratio:16/10;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;background:#f4efe2;scroll-snap-align:start}
+.gal button:hover,.gal button:focus-visible{border-color:var(--pink);outline:none}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.92);display:grid;grid-template-rows:1fr auto;padding:max(16px,3vw);gap:12px}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:8px;min-height:0}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f3f1ec;flex-wrap:wrap}
+.lb button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #f3f1ec55;background:none;color:#f3f1ec;cursor:pointer}
+.lb button:hover{border-color:var(--pink)}
+@media(min-width:761px){.solo{grid-template-columns:minmax(0,1fr)!important}.solo .card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.solo .cover{aspect-ratio:auto;min-height:340px}.solo .body{padding:28px 30px}.solo .body h3{font-size:28px}}
+</style>
+<section class="band prevband" id="previous">
+  <div class="wrap">
+    <div class="sec-head"><h2>Software projects</h2><span id="prevCount"></span></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="prev" id="prevList"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about p{font-size:17px;max-width:62ch;margin:0 0 14px}
+.about h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}
+.about h3{font-size:18px;margin:0 0 12px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.skills span{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.time{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.time li{padding:0 0 18px 18px;position:relative}
+.time li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.time b{display:block}.time small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <div data-v="game-dev">
+      <p>I came into games through art. I studied Games Design at Ravensbourne, then spent two years at Perpetual Games as an environment artist, building 3D environments for an Ancient Greek RPG. I could build worlds that looked right, but I kept having ideas I couldn't make because I didn't know how to code. That gap held me back, so I set out to close it and learned to code.</p>
+      <p>Now I make my own games. Overkill is a roguelike shooter in Unreal where your gun grows a new part with every upgrade, and Diorama Duel is an auto battler I'm building in Unity. Doing both on my own means I get to do a bit of everything, from the C++ systems to how it all looks.</p>
+      <p>I also do contract work testing games for Tencent. Breaking other people's games has made me a lot more careful with my own.</p>
+      <p>Outside of work I train Muay Thai, which is where most of my patience comes from. It's also why my first full-stack app, Strikers, is all about kicks and punches. I speak English, some Vietnamese and a little French.</p>
+      </div>
+      <div data-v="software-dev">
+      <p>I got into development the long way round. I studied Games Design, spent two years as an environment artist at Perpetual Games, then retrained as a developer with _nology, learning React, TypeScript, Java, Spring Boot and MySQL. Not knowing how to code kept stopping me from making the things I wanted to make, so I learned.</p>
+      <p>Testing is where those two sides meet. I do contract work testing games for Tencent, and games are brilliant at showing you how software breaks: players do things nobody planned for, and two features that work fine on their own fall over when they meet. I like digging until I know exactly why something broke, then writing it up so a developer can fix it without guessing.</p>
+      <p>I still build things too. My Morse code translator has Cypress tests that run against the live site, and in my game Diorama Duel every fight can be replayed from a seed, so any bug can be reproduced exactly.</p>
+      <p>Outside of work I train Muay Thai, which is where most of my patience comes from. It's also why my first full-stack app, Strikers, is all about kicks and punches. I speak English, some Vietnamese and a little French.</p>
+      </div>
+    </div>
+    <div>
+      <div class="skgroups" id="skgroups">
+      <div data-g="game"><h3>Game development</h3>
+      <div class="skills" id="gameSkills"></div></div>
+      <div data-g="sw"><h3>Software and testing</h3>
+      <div class="skills" id="skills"></div></div>
+      </div>
+      <h3>Experience and education</h3>
+      <ul class="time" id="timeline"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,60px);text-wrap:balance}
+.contact p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:14px 0 0;max-width:46ch}
+.clist{display:grid;gap:10px}
+.clist a,.clist button{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:0 18px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--bg) 30%,var(--ink));color:var(--bg);text-decoration:none;font:inherit;font-weight:600;background:none;cursor:pointer;text-align:left}
+.clist a:hover,.clist button:hover{border-color:var(--pink)}
+.clist small{opacity:.7;font-weight:400}
+footer{padding:22px 0;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink));background:var(--ink);border-top:1px solid color-mix(in srgb,var(--bg) 15%,var(--ink))}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's work together</h2>
+      <p data-v="game-dev">Open to junior game developer and gameplay programmer roles, in London or remote. Happy to talk about any of my projects.</p>
+      <p data-v="software-dev">Open to junior software developer and software tester roles, in London or remote. Happy to talk about any of my work.</p>
+    </div>
+    <div class="clist">
+      <a href="https://itch.io/" id="itchLink"><span>itch.io</span><small></small></a>
+      <button type="button" id="copyEmail"><span>chulong@hotmail.co.uk</span><small id="copyMsg">Copy</small></button>
+      <a href="https://www.linkedin.com/" id="lnLink"><span>LinkedIn</span><small>linkedin.com/in/chulong-lam</small></a>
+      <a href="https://github.com/" id="ghLink"><span>GitHub</span><small></small></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© <span id="yr"></span> <span id="footName">Chu-long Lam</span></div></footer>
+
+<script>
+{
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const ME = {
+  name: "Chu-long Lam",
+  email: "chulong@hotmail.co.uk",
+  linkedin: "https://www.linkedin.com/in/chulong-lam/",
+  github: "https://github.com/Koji47",
+  itch: ""      /* add your itch.io / ArtStation link here, or leave "" to hide it */
+};
+const GAME_SKILLS = ["Unreal Engine 5","Unity","C++","C#","Blueprints","Gameplay systems","Procedural generation","Game design","Performance optimisation","Maya","Substance Painter"];
+const SKILLS = ["TypeScript","React","Java","Spring Boot","SQL / MySQL","REST APIs","Git and GitHub","Cypress","React Testing Library","Functional testing","Bug reproduction","Bug reporting","Test reports","Agile teams"];
+const TIMELINE = [
+  {what:"Contract Games Tester, Tencent", when:"2025 – now · periodic contracts testing different games"},
+  {what:"Environment Artist, Perpetual Games", when:"2021 – 2023"},
+  {what:"Full-stack software training, _nology", when:"2023 · React, TypeScript, Java, Spring Boot, MySQL"},
+  {what:"BA Games Design, Ravensbourne University", when:"2018 – 2021"}
+];
+
+/* GAMES. status: "current" or "previous". progress (0-100) is optional.
+   Leave any field "" to hide it. play / trailer / code: links (itch.io, Steam, YouTube, ArtStation).
+   image: path to a screenshot or render, e.g. "images/temple.jpg" (works once you host the site yourself). */
+const GAMES = [
+  {title:"Overkill", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5",
+   genre:"Roguelike FPS", platform:"PC", role:"Design, programming and 3D art", team:"Solo project", length:"Playable prototype",
+   desc:"A first-person roguelike shooter where every upgrade bolts onto your gun where you can see it, so a bare pistol grows into a 40-part monster over a run. The prototype has seeded 160 m scrapyard stages, a spawn director on a rising difficulty clock, three weapon routes (Scattergun, Autorifle, Longshot) with a socket-tree attachment system, and slide, dash and wall-run movement. I also wrote the art direction: an inked, cel-shaded comic look with custom outline and halftone shader targets.",
+   swDesc:"A first-person roguelike shooter prototype in Unreal Engine 5, written largely in C++. Part data is defined in code, a socket-tree attachment system recomputes weapon stats as parts are added, stages are generated from a seed, and a spawn director scales enemies on a difficulty clock. I also added debug commands, such as giving 40 random parts at once, to stress-test the systems.",
+   swOrder:1,
+   tags:["Unreal Engine 5","C++","Blueprints","Procedural generation","Gameplay systems","Art direction","Environment kit"],
+   jam:"", play:"", trailer:"", code:"", image:"img/overkill-ingame.jpg",
+   more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
+   gallery:[["img/overkill-ingame.jpg","In game: a Scattergun build in the scrapyard arena"],["img/overkill-arena.jpg","The arena at the start of a run, with the bare Test Frame pistol"],["img/overkill-routes.jpg","The three weapon routes, from conversion kit to full build, with silhouette checks"],["img/overkill-kit.jpg","Modular arena kit: wall set, wall-run pillar, floor tile and cover props"],["img/overkill-enemies.jpg","The enemy cast at one scale: Dummy, Big Dummy, Plinker and Drone"]]},
+  {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity",
+   genre:"Auto battler", platform:"PC", role:"Design and programming", team:"Solo project", length:"Pre-production",
+   desc:"A solo-first auto battler where you build a team of six tiny creatures and the miniature landscape they fight on: terrain tiles give buffs and trigger abilities, so where a creature stands matters as much as what it is. Fights run on a deterministic C# combat core with a seeded random number generator and a fixed tick, so every fight can be replayed for debugging and balancing. Pitch and v0.1 scope are done; the grey-box vertical slice is next.",
+   swDesc:"An auto battler in Unity, designed around a testable core: the combat engine is plain C# with no engine dependency, a seeded random number generator and a fixed tick, so any fight can be replayed exactly to reproduce a bug or check a balance change. Content is data-driven with ScriptableObjects. Pitch and v0.1 scope are done; the grey-box vertical slice is next.",
+   swOrder:3,
+   tags:["Unity","C#","ScriptableObjects","Game design","Systems design"], jam:"", play:"", trailer:"", code:"", image:""},
+  {title:"Contract games testing", kind:"Contract", swOrder:2, badge:"Ongoing", status:"current", year:"2025 – now", engine:"",
+   genre:"Games testing", platform:"", role:"Contract Games Tester", team:"Tencent", length:"Periodic contracts",
+   desc:"Tencent brings me in on contract, from time to time, to test different games. On each one I test gameplay features and systems, find, reproduce and document bugs with industry-standard tools, and keep detailed test reports under strict NDA.",
+   tags:["Gameplay testing","Bug reporting","Test reports"], jam:"", play:"", trailer:"", code:"", image:""},
+  {title:"Brick Breaker", status:"previous", year:"2023", engine:"TypeScript + Canvas",
+   genre:"Arcade", platform:"Web", role:"Design and programming", team:"Solo project", length:"About a week",
+   desc:"A browser brick breaker written from scratch in TypeScript on an HTML canvas: paddle and ball physics, collision with rows of bricks, score and lives, a reset button, and on-screen left and right buttons so it plays on touch screens.",
+   tags:["TypeScript","HTML Canvas","Game loop","Collision"], jam:"", play:"https://koji47.github.io/typescript-game-project/", trailer:"", code:"https://github.com/Koji47/typescript-game-project", image:""},
+  {title:"Ancient Greek mythological RPG", status:"previous", year:"2021 – 2023", engine:"",
+   genre:"Environment art", platform:"", role:"Environment Artist", team:"Perpetual Games", length:"2 years",
+   desc:"Created 3D environment assets for a mythological Ancient Greek RPG: modelled, UV unwrapped and textured them, set dressed scenes into cohesive, immersive spaces, and optimised them to meet performance budgets.",
+   tags:["Maya","Substance Painter","Set dressing","Optimisation"], jam:"", play:"", trailer:"", code:"", image:""}
+];
+
+/* SOFTWARE PROJECTS. status: "current" or "previous". */
+const PROJECTS = [
+  {title:"Strikers", status:"previous", year:"2023", type:"Full stack",
+   desc:"A full-stack app about striking in combat sports. A React and TypeScript front end talks to a REST API to list strikes and fighters, filter them by type and discipline, and create, edit and delete strikes. Each strike has two embedded videos: a pro fighter using it and a tutorial. Planned in Trello and designed in Figma first.",
+   swDesc:"A full-stack CRUD app: a React and TypeScript front end with React Router talks to a REST API for strikes and fighters, with create, edit and delete forms and filters by strike type and discipline. Planned in Trello, designed in Figma, and documented in a README that walks through how I debugged a data-shape problem in the fighter data.",
+   tags:["React","TypeScript","React Router","REST API","CRUD","Figma"], live:"", code:"https://github.com/Koji47/strikers"},
+  {title:"Morse Code Translator", status:"previous", year:"2023", type:"Testing",
+   desc:"A tech test: translate English into Morse code in the browser. I wrote Cypress end-to-end tests against the live site covering mixed letter case, multiple words and punctuation.",
+   tags:["TypeScript","Cypress","End-to-end tests","GitHub Pages"], live:"https://koji47.github.io/morse-code-tech-test/", code:"https://github.com/Koji47/morse-code-tech-test"},
+  {title:"Punk API Beer Browser", status:"previous", year:"2023", type:"Front end",
+   desc:"A React app that fetches 80 beers from the public Punk API and lets you search and browse them, with a details view for each beer. Components are unit tested with React Testing Library. (The Punk API has since been retired, so there's no live demo.)",
+   tags:["React","TypeScript","Fetch API","React Testing Library"], live:"", code:"https://github.com/Koji47/react-punk-api"},
+  {title:"Calculator", status:"previous", year:"2023", type:"Front end",
+   desc:"A working calculator in TypeScript with chained operations, decimals, delete and clear, and a light and dark mode toggle.",
+   tags:["TypeScript","SCSS","DOM"], live:"https://koji47.github.io/calculator-project/", code:"https://github.com/Koji47/calculator-project"},
+  {title:"Snap", status:"previous", year:"2023", type:"Java",
+   desc:"The card game Snap, played in the console. Built with object-oriented Java (cards, suits, values, players and game classes), with a timed version where you must type 'snap' within 2 seconds, using a scheduled executor.",
+   tags:["Java","OOP","Maven","Concurrency"], live:"", code:"https://github.com/Koji47/card-game"},
+  {title:"Hangman", status:"previous", year:"2023", type:"Java",
+   desc:"Console Hangman in Java, split into small classes that each handle one job: input, word choice, lives, instructions and the game loop.",
+   tags:["Java","OOP"], live:"", code:"https://github.com/Koji47/hangman"},
+  {title:"Ticket Tracker", status:"previous", year:"2023", type:"Front end",
+   desc:"A React dashboard for a team's support tickets: a card per team member with a counter to track tickets, built from reusable components and typed data.",
+   tags:["React","TypeScript","Components","State"], live:"https://koji47.github.io/ticket-tracker/", code:"https://github.com/Koji47/ticket-tracker"},
+  {title:"PokéDom", status:"previous", year:"2023", type:"Front end",
+   desc:"A tech test: render cards for the original 151 Pokémon from a data array using TypeScript DOM manipulation, hosted on GitHub Pages.",
+   tags:["TypeScript","DOM","GitHub Pages"], live:"https://koji47.github.io/pokemon-ts-tech-test/", code:"https://github.com/Koji47/pokemon-ts-tech-test"}
+];
+/* ===== END OF EDITABLE SECTION ===== */
+
+let view = "game-dev";
+const descOf = x => (view === "software-dev" && x.swDesc) || x.desc;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+for (const id of ["navName","heroName","footName"]) $(id).textContent = ME.name;
+document.title = ME.name + " – Portfolio";
+$("yr").textContent = new Date().getFullYear();
+$("copyEmail").firstElementChild.textContent = ME.email;
+const setLink = (id, url) => { const a = $(id); if (!url) { a.remove(); return; } a.href = url; a.lastElementChild.textContent = url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""); };
+setLink("lnLink", ME.linkedin); setLink("ghLink", ME.github); setLink("itchLink", ME.itch);
+$("gameSkills").innerHTML = GAME_SKILLS.map(s => `<span>${esc(s)}</span>`).join("");
+$("copyEmail").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(ME.email); $("copyMsg").textContent = "Copied"; }
+  catch { $("copyMsg").textContent = "Select to copy"; }
+  setTimeout(() => $("copyMsg").textContent = "Copy", 2000);
+});
+
+$("skills").innerHTML = SKILLS.map(s => `<span>${esc(s)}</span>`).join("");
+$("timeline").innerHTML = TIMELINE.map(t => `<li><b>${esc(t.what)}</b><small>${esc(t.when)}</small></li>`).join("");
+
+/* Two-ink cover, seeded from the project title so each one stays the same */
+const cover = (title, i) => {
+  let s = 1; for (const ch of title) s = (s * 31 + ch.charCodeAt(0)) % 2147483647; s = s || 7;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const style = i % 3; let p = "";
+  if (style === 0) {
+    for (let k = 0; k < 3; k++) p += `<circle class="a" cx="${120 + r()*160}" cy="${80 + r()*140}" r="${60 + r()*70}" fill="${k%2?"var(--blue)":"var(--pink)"}"/>`;
+  } else if (style === 1) {
+    for (let k = 0; k < 7; k++) { const h = 40 + r()*190; p += `<rect class="a" x="${30 + k*50}" y="${270-h}" width="${36}" height="${h}" rx="18" fill="${k%2?"var(--blue)":"var(--pink)"}"/>`; }
+    p += `<path class="a" d="M0 ${200 - r()*60} C 120 ${80 + r()*60}, 260 ${220 - r()*80}, 400 ${60 + r()*60} L400 300 L0 300Z" fill="var(--blue)" opacity=".55"/>`;
+  } else {
+    const a = r()*40;
+    p += `<rect class="a" x="70" y="40" width="190" height="190" rx="20" fill="var(--pink)" transform="rotate(${a-20} 165 135)"/>`;
+    p += `<rect class="a" x="150" y="80" width="190" height="190" rx="95" fill="var(--blue)"/>`;
+    for (let k = 0; k < 9; k++) p += `<line class="a" x1="${20+k*44}" y1="290" x2="${60+k*44}" y2="250" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  const initials = title.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0,2).map(w => w[0]).join("").toUpperCase();
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p}</svg>`;
+};
+
+const links = p => {
+  const l = [];
+  if (p.live) l.push(`<a href="${esc(p.live)}">View live ↗</a>`);
+  if (p.code) l.push(`<a href="${esc(p.code)}">Source code ↗</a>`);
+  return l.length ? `<div class="links">${l.join("")}</div>` : "";
+};
+const card = (p, i, isCur) => `
+  <article class="card">
+    <div class="cover">${cover(p.title, i)}${isCur ? `<span class="badge">In progress</span>` : ""}</div>
+    <div class="body">
+      <div class="meta">${[p.type,p.year].filter(Boolean).map(esc).join(" · ")}</div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(descOf(p))}</p>
+      ${isCur && Number.isFinite(p.progress) ? `<div class="progl"><span>Progress</span><span>${Math.max(0,Math.min(100,p.progress))}%</span></div><div class="prog"><i style="width:${Math.max(0,Math.min(100,p.progress))}%"></i></div>` : ""}
+      ${links(p)}
+      <div class="tags">${(p.tags||[]).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`;
+
+/* Pixel-art two-ink game cover: blocky hills, a sun and a little hero sprite */
+const gameCover = (title, isCur) => {
+  let s = 3; for (const ch of title) s = (s * 37 + ch.charCodeAt(0)) % 2147483647; s = s || 11;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const U = 16, cols = 25; let p = "";
+  p += `<circle class="a" cx="${80 + r()*240}" cy="${60 + r()*30}" r="${34 + r()*18}" fill="var(--pink)"/>`;
+  let h = 5 + Math.floor(r()*3);
+  for (let c = 0; c < cols; c++) { h = Math.max(3, Math.min(8, h + Math.round(r()*2 - 1))); p += `<rect class="a" x="${c*U}" y="${225 - h*U}" width="${U}" height="${h*U}" fill="var(--blue)" opacity=".55"/>`; }
+  let g = 2 + Math.floor(r()*2);
+  for (let c = 0; c < cols; c++) { if (r() < .25) g = Math.max(1, Math.min(4, g + (r() < .5 ? -1 : 1))); p += `<rect class="a" x="${c*U}" y="${225 - g*U}" width="${U}" height="${g*U}" fill="var(--blue)"/>`; }
+  const px = 3 + Math.floor(r()*4), py = 225 - 3*U - 4*U;
+  const plat = 225 - 4*U - 8;
+  p += `<rect class="a" x="${(px+6)*U}" y="${plat - 2*U}" width="${U*4}" height="${U/2}" fill="var(--pink)"/>`;
+  p += `<rect class="a" x="${(px+12)*U}" y="${plat - 3.5*U}" width="${U*3}" height="${U/2}" fill="var(--pink)"/>`;
+  const hx = (px + 7) * U, hy = plat - 2*U - 32, k = 4;
+  const sprite = ["..##..",".####.","#.##.#","..##..",".#..#.",".#..#."];
+  sprite.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === "#") p += `<rect x="${hx + x*k}" y="${hy + y*k + 8}" width="${k}" height="${k}" fill="var(--ink)"/>`; }));
+  for (let k2 = 0; k2 < 3; k2++) p += `<rect class="a" x="${(px+13+k2)*U + 4}" y="${plat - 3.5*U - 22}" width="8" height="8" fill="var(--pink)" transform="rotate(45 ${(px+13+k2)*U + 8} ${plat - 3.5*U - 18})"/>`;
+  if (/diorama/i.test(title)) {
+    const cols = ["var(--blue)","var(--pink)","var(--blue)","var(--pink)","var(--blue)","var(--pink)"];
+    const tone = [1,.55,.55,1,1,.55];
+    let t = `<ellipse cx="200" cy="200" rx="170" ry="14" fill="var(--ink)" opacity=".12"/>`;
+    const cells = [];
+    for (let rr = 0; rr < 2; rr++) for (let c = 0; c < 3; c++) cells.push([c, rr]);
+    cells.sort((a,b) => (a[0]+a[1]) - (b[0]+b[1]));
+    cells.forEach(([c, rr]) => {
+      const i = rr*3 + c, cx = 200 + (c - rr)*58 - 30, cy = 92 + (c + rr)*32, w = 58, hh = 32, d = 18;
+      const col = cols[i], op = tone[i];
+      t += `<path d="M${cx-w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx-w} ${cy+d}Z" fill="${col}" opacity="${op}" />`;
+      t += `<path d="M${cx-w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx-w} ${cy+d}Z" fill="var(--ink)" opacity=".28"/>`;
+      t += `<path d="M${cx+w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx+w} ${cy+d}Z" fill="${col}" opacity="${op}"/>`;
+      t += `<path d="M${cx+w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx+w} ${cy+d}Z" fill="var(--ink)" opacity=".12"/>`;
+      t += `<path d="M${cx} ${cy-hh} L${cx+w} ${cy} L${cx} ${cy+hh} L${cx-w} ${cy}Z" fill="${col}" opacity="${op}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+      if (i === 1 || i === 3) t += `<path d="M${cx-14} ${cy-2} l7 -22 l7 22z M${cx+4} ${cy+4} l6 -18 l6 18z" fill="var(--ink)" opacity=".55"/>`;
+      if (i === 0 || i === 4) t += `<ellipse cx="${cx+16}" cy="${cy+6}" rx="14" ry="6" fill="#fff" opacity=".55"/>`;
+      const by = cy - 4, bx = cx - 4, rr2 = 13 + (i % 3) * 2;
+      t += `<ellipse cx="${bx}" cy="${by+rr2*.75}" rx="${rr2*.9}" ry="4" fill="var(--ink)" opacity=".25"/>`;
+      t += `<circle cx="${bx}" cy="${by}" r="${rr2}" fill="${i%2 ? "var(--blue)" : "var(--pink)"}" stroke="var(--ink)" stroke-width="2.5"/>`;
+      t += `<path d="M${bx-rr2*.7} ${by-rr2*.6} l-4 -9 l9 5z M${bx+rr2*.7} ${by-rr2*.6} l4 -9 l-9 5z" fill="var(--ink)"/>`;
+      t += `<circle cx="${bx-4}" cy="${by-2}" r="2.4" fill="var(--ink)"/><circle cx="${bx+4}" cy="${by-2}" r="2.4" fill="var(--ink)"/>`;
+    });
+    t += `<path d="M300 38 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2z" fill="var(--pink)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${t}</svg>`;
+  }
+  if (/greek|temple|myth/i.test(title)) {
+    p = `<circle class="a" cx="300" cy="70" r="44" fill="var(--pink)"/>`;
+    p += `<path class="a" d="M0 225 L0 170 Q 120 140 200 150 T 400 160 L400 225Z" fill="var(--blue)" opacity=".55"/>`;
+    p += `<path class="a" d="M0 225 L0 196 Q 160 176 400 190 L400 225Z" fill="var(--blue)"/>`;
+    const tx = 92, tw = 190, base = 176;
+    p += `<rect class="a" x="${tx-8}" y="${base}" width="${tw+16}" height="10" fill="var(--pink)"/>`;
+    p += `<rect class="a" x="${tx-4}" y="${base-8}" width="${tw+8}" height="8" fill="var(--pink)"/>`;
+    for (let c = 0; c < 6; c++) { const x = tx + 6 + c * ((tw - 26) / 5); p += `<rect class="a" x="${x}" y="${base-80}" width="14" height="72" fill="var(--blue)"/><rect class="a" x="${x-3}" y="${base-84}" width="20" height="5" fill="var(--blue)"/>`; }
+    p += `<rect class="a" x="${tx-6}" y="${base-98}" width="${tw+12}" height="14" fill="var(--pink)"/>`;
+    p += `<path class="a" d="M${tx-10} ${base-98} L${tx+tw/2} ${base-134} L${tx+tw+10} ${base-98}Z" fill="var(--blue)"/>`;
+    for (let k2 = 0; k2 < 3; k2++) { const x = 20 + k2*14 + r()*6; p += `<path class="a" d="M${x} 200 q -8 -40 6 -70 q 10 30 -2 70Z" fill="var(--blue)"/>`; }
+    for (let k2 = 0; k2 < 2; k2++) { const x = 340 + k2*20; p += `<path class="a" d="M${x} 200 q -8 -46 6 -80 q 10 34 -2 80Z" fill="var(--blue)"/>`; }
+    return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${p}</svg>`;
+  }
+  if (isCur) {
+    const bx = 250, by = 110;
+    p += `<rect x="${bx-38}" y="${by-38}" width="76" height="76" rx="38" fill="var(--bg)" stroke="var(--ink)" stroke-width="8"/>`;
+    p += `<line x1="${bx+26}" y1="${by+26}" x2="${bx+60}" y2="${by+60}" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>`;
+    const bug = ["#....#",".####.","######",".####.","#.##.#"];
+    bug.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === "#") p += `<rect x="${bx-15 + x*5}" y="${by-13 + y*5}" width="5" height="5" fill="var(--pink)"/>`; }));
+  }
+  return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges">${p}</svg>`;
+};
+
+const gameLinks = g => {
+  const l = [];
+  if (g.play) l.push(`<a class="play" href="${esc(g.play)}">▶ Play</a>`);
+  if (g.trailer) l.push(`<a href="${esc(g.trailer)}">Watch trailer ↗</a>`);
+  if (g.code) l.push(`<a href="${esc(g.code)}">Source code ↗</a>`);
+  for (const [label, url] of (g.more || [])) l.push(`<a href="${esc(url)}">${esc(label)} ↗</a>`);
+  return l.length ? `<div class="links" style="align-items:center">${l.join("")}</div>` : "";
+};
+const facts = g => {
+  const f = [["My role",g.role],["Studio / team",g.team],["Platform",g.platform],["Engine",g.engine],["Time on project",g.length]].filter(x => x[1]);
+  return f.length ? `<dl class="facts">${f.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "";
+};
+const pct = v => Math.max(0, Math.min(100, v));
+const gameCard = (g, isCur) => `
+  <article class="card${g.featured ? " feature" : ""}">
+    <div class="cover">${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title)} screenshot" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : gameCover(g.title, isCur)}${isCur ? `<span class="badge">${esc(g.badge || "In progress")}</span>` : ""}${isCur ? `<span class="kind">${esc(g.kind || "Game")}</span>` : (g.jam ? `<span class="jam">${esc(g.jam)}</span>` : "")}</div>
+    <div class="body">
+      <div class="meta">${[g.genre,g.engine,g.year].filter(Boolean).map(esc).join(" · ")}</div>
+      <h3>${esc(g.title)}</h3>
+      <p>${esc(descOf(g))}</p>
+      ${facts(g)}
+      ${isCur && Number.isFinite(g.progress) ? `<div class="progl"><span>Progress</span><span>${pct(g.progress)}%</span></div><div class="prog"><i style="width:${pct(g.progress)}%"></i></div>` : ""}
+      ${g.gallery && g.gallery.length ? `<div class="gal" aria-label="Screenshots">${g.gallery.map(([src,cap],i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Open image: ${esc(cap)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      ${gameLinks(g)}
+      <div class="tags">${(g.tags||[]).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`;
+
+const curGames = GAMES.filter(g => g.status === "current");
+const prevGames = GAMES.filter(g => g.status !== "current");
+const cur = PROJECTS.filter(p => p.status === "current");
+const prev = PROJECTS.filter(p => p.status !== "current");
+const drawCur = () => {
+  const sw = view === "software-dev";
+  const list = [...curGames].sort((a, b) => (sw ? (a.swOrder ?? 9) - (b.swOrder ?? 9) : 0));
+  const curHTML = list.map(g => gameCard(g, true)).join("") + cur.map((p,i) => card(p, i, true).replace('<span class="badge">In progress</span>', '<span class="badge">In progress</span><span class="kind">Software</span>')).join("");
+  $("curList").classList.toggle("solo", curGames.length + cur.length === 1);
+  $("curList").innerHTML = curHTML || `<p class="empty">Nothing in progress right now.</p>`;
+};
+const nCur = curGames.length + cur.length;
+$("curCount").textContent = nCur + (nCur === 1 ? " project" : " projects");
+
+const engines = ["All", ...new Set(prevGames.map(g => g.engine).filter(Boolean))];
+let eng = "All";
+const drawGames = () => {
+  const list = eng === "All" ? prevGames : prevGames.filter(g => g.engine === eng);
+  $("gameList").classList.toggle("solo", list.length === 1);
+  $("gameList").innerHTML = list.length ? list.map(g => gameCard(g, false)).join("") : `<p class="empty">No games made with this engine yet.</p>`;
+  $("gameCount").textContent = list.length + (list.length === 1 ? " game" : " games");
+  $("gameFilters").hidden = engines.length < 3;
+  $("gameFilters").innerHTML = engines.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === eng}">${esc(t)}</button>`).join("");
+};
+$("gameFilters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  eng = b.dataset.t; drawGames();
+
+/* Lightbox for project galleries */
+let lb = null, lbList = [], lbI = 0;
+const lbShow = () => {
+  const [src, cap] = lbList[lbI];
+  lb.querySelector("img").src = src; lb.querySelector("img").alt = cap;
+  lb.querySelector(".cap").textContent = `${cap} (${lbI + 1} of ${lbList.length})`;
+};
+const lbClose = () => { if (lb) { lb.remove(); lb = null; } };
+document.addEventListener("click", e => {
+  const b = e.target.closest(".gal button");
+  if (!b) return;
+  const g = GAMES.find(x => x.title === b.dataset.g); if (!g) return;
+  lbList = g.gallery; lbI = +b.dataset.i;
+  lbClose();
+  lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
+  lb.innerHTML = `<img alt=""><div class="bar"><span class="cap"></span><span style="display:flex;gap:8px"><button type="button" data-a="-1">← Previous</button><button type="button" data-a="1">Next →</button><button type="button" data-a="x">Close</button></span></div>`;
+  lb.addEventListener("click", ev => {
+    const a = ev.target.closest("button")?.dataset.a;
+    if (a === "x" || ev.target === lb) return lbClose();
+    if (a) { lbI = (lbI + +a + lbList.length) % lbList.length; lbShow(); }
+  });
+  document.body.appendChild(lb); lbShow(); lb.querySelector('[data-a="x"]').focus();
+});
+document.addEventListener("keydown", e => {
+  if (!lb) return;
+  if (e.key === "Escape") lbClose();
+  if (e.key === "ArrowRight") { lbI = (lbI + 1) % lbList.length; lbShow(); }
+  if (e.key === "ArrowLeft") { lbI = (lbI - 1 + lbList.length) % lbList.length; lbShow(); }
+});
+  const nb = [...$("gameFilters").children].find(x => x.dataset.t === eng); if (nb) nb.focus();
+});
+drawGames();
+
+/* Lightbox for project galleries */
+let lb = null, lbList = [], lbI = 0;
+const lbShow = () => {
+  const [src, cap] = lbList[lbI];
+  lb.querySelector("img").src = src; lb.querySelector("img").alt = cap;
+  lb.querySelector(".cap").textContent = `${cap} (${lbI + 1} of ${lbList.length})`;
+};
+const lbClose = () => { if (lb) { lb.remove(); lb = null; } };
+document.addEventListener("click", e => {
+  const b = e.target.closest(".gal button");
+  if (!b) return;
+  const g = GAMES.find(x => x.title === b.dataset.g); if (!g) return;
+  lbList = g.gallery; lbI = +b.dataset.i;
+  lbClose();
+  lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
+  lb.innerHTML = `<img alt=""><div class="bar"><span class="cap"></span><span style="display:flex;gap:8px"><button type="button" data-a="-1">← Previous</button><button type="button" data-a="1">Next →</button><button type="button" data-a="x">Close</button></span></div>`;
+  lb.addEventListener("click", ev => {
+    const a = ev.target.closest("button")?.dataset.a;
+    if (a === "x" || ev.target === lb) return lbClose();
+    if (a) { lbI = (lbI + +a + lbList.length) % lbList.length; lbShow(); }
+  });
+  document.body.appendChild(lb); lbShow(); lb.querySelector('[data-a="x"]').focus();
+});
+document.addEventListener("keydown", e => {
+  if (!lb) return;
+  if (e.key === "Escape") lbClose();
+  if (e.key === "ArrowRight") { lbI = (lbI + 1) % lbList.length; lbShow(); }
+  if (e.key === "ArrowLeft") { lbI = (lbI - 1 + lbList.length) % lbList.length; lbShow(); }
+});
+
+const types = ["All", ...new Set(prev.map(p => p.type))];
+let active = "All";
+const drawPrev = () => {
+  let list = active === "All" ? prev : prev.filter(p => p.type === active);
+  if (view === "software-dev") list = [...list].sort((a, b) => (a.type === "Testing" ? -1 : 0) - (b.type === "Testing" ? -1 : 0));
+  $("prevList").classList.toggle("solo", list.length === 1);
+  $("prevList").innerHTML = list.length ? list.map((p,i) => card(p, i + cur.length, false)).join("") : `<p class="empty">No projects of this kind yet.</p>`;
+  $("prevCount").textContent = list.length + (list.length === 1 ? " project" : " projects");
+  $("filters").hidden = types.length < 3;
+  $("filters").innerHTML = types.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === active}">${esc(t)}</button>`).join("");
+};
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  active = b.dataset.t; drawPrev();
+  const nb = [...$("filters").children].find(x => x.dataset.t === active); if (nb) nb.focus();
+});
+drawPrev();
+
+/* Two versions of the site: #game-dev (default) and #software-dev */
+const VIEWS = {
+  "game-dev": {title: "Game Developer"},
+  "software-dev": {title: "Developer and Tester"}
+};
+function applyView() {
+  const h = location.hash.slice(1);
+  if (VIEWS[h]) view = h;
+  document.body.dataset.view = view;
+  document.title = `${ME.name} – ${VIEWS[view].title}`;
+  document.querySelectorAll(".views a").forEach(a => a.setAttribute("aria-current", a.dataset.view === view));
+  const games = $("games"), prevS = $("previous");
+  if (view === "software-dev") games.before(prevS); else prevS.before(games);
+  const nav = document.querySelector('nav a[href="#games"]').parentElement, navS = document.querySelector('nav a[href="#previous"]').parentElement;
+  if (view === "software-dev") nav.before(navS); else navS.before(nav);
+  drawCur(); drawGames(); drawPrev();
+}
+document.querySelector(".views").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault(); location.hash = a.dataset.view;
+});
+addEventListener("hashchange", () => { if (VIEWS[location.hash.slice(1)]) { applyView(); scrollTo({top: 0}); } });
+applyView();
+}
+</script>
+</body>
