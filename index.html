@@ -423,7 +423,7 @@ const AVATAR_GLB = "models/boxer.glb"; /* or "models/chulong-avatar.glb", "model
    Leave as null for the A-pose defaults. Models with their own skeleton ignore this. */
 const AVATAR_JOINTS = AVATAR_GLB.includes("boxer") ? {neck: [0, .735, -.015], headBlend: [.70, .79], headTop: .795, faceFront: [.035, .772], chest: [0, .6, 0], spine: [0, .46, 0], shoulder: [.14, .645, -.03], elbow: [.26, .645, -.03], hand: [.36, .65, 0]} : null;
 /* Guard and punch, Muay Thai style: high guard with palms facing each other, straight punches down the centre line. */
-const GUARD = AVATAR_GLB.includes("boxer") ? {up: [.05, -.15, .99], fore: [-.15, .97, .15], roll: Math.PI * 1.25, target: [0, .8, .62]} : {up: [.28, -.72, .62], fore: [-.18, .95, .28], roll: 0, target: [0, .8, .62]};
+const GUARD = AVATAR_GLB.includes("boxer") ? {up: [.08, -.55, .83], fore: [-.14, .93, .34], roll: Math.PI * 1.25, target: [0, .8, .62]} : {up: [.28, -.72, .62], fore: [-.18, .95, .28], roll: 0, target: [0, .8, .62]};
 const TURN_FRAMES = {pattern:"", count:45};
 /* What the fighter says. */
 const LINES = ["Hi! I'm Chu-long.", "Jab!", "Cross!", "I teach Muay Thai, by the way.", "Overkill's gun grows 40 parts.", "Psst. Scroll down.", "Hook!", "SumiRush is all about flow.", "Want to see my games?", "Uppercut!"];
