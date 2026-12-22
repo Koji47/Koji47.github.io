@@ -364,7 +364,7 @@ const GAMES = [
    swDesc:"A first-person roguelike shooter prototype in Unreal Engine 5, written largely in C++. Part data is defined in code, a socket-tree attachment system recomputes weapon stats as parts are added, stages are generated from a seed, and a spawn director scales enemies on a difficulty clock. I also added debug commands, such as giving 40 random parts at once, to stress-test the systems.",
    swOrder:2,
    tags:["Unreal Engine 5","C++","Blueprints","Procedural generation","Gameplay systems","Art direction","Environment kit"],
-   jam:"", play:"", trailer:"", code:"", image:"img/overkill-ingame.jpg",
+   jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-ingame.jpg",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
    gallery:[["img/overkill-ingame.jpg","In game: a Scattergun build in the scrapyard arena"],["img/overkill-arena.jpg","The arena at the start of a run, with the bare Test Frame pistol"],["img/overkill-routes.jpg","The three weapon routes, from conversion kit to full build, with silhouette checks"],["img/overkill-kit.jpg","Modular arena kit: wall set, wall-run pillar, floor tile and cover props"],["img/overkill-enemies.jpg","The enemy cast at one scale: Dummy, Big Dummy, Plinker and Drone"]]},
   {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity 6",
@@ -574,7 +574,7 @@ const gameCover = (title, isCur) => {
 const featured = () => GAMES.filter(g => g.status === "current").sort((a, b) => view === "software-dev" ? (a.swOrder ?? 9) - (b.swOrder ?? 9) : 0);
 const linkHTML = (g, cls) => {
   const l = [];
-  if (g.play) l.push(`<a class="play" href="${esc(g.play)}">▶ Play</a>`);
+  if (g.play) l.push(`<a class="play" href="${esc(g.play)}">▶ ${esc(g.playLabel || "Play")}</a>`);
   if (g.live) l.push(`<a href="${esc(g.live)}">View live ↗</a>`);
   if (g.trailer) l.push(`<a href="${esc(g.trailer)}">Trailer ↗</a>`);
   if (g.code) l.push(`<a href="${esc(g.code)}">Source code ↗</a>`);
