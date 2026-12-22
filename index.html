@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F2EBDD">
 <title>Chu-long Lam</title>
+<meta name="description" content="Chu-long Lam, game developer and tester in London. Games in Unreal and Unity, plus software projects in TypeScript, React and Java.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koji47.github.io/">
+<meta property="og:title" content="Chu-long Lam · Game developer and tester">
+<meta property="og:description" content="Games in Unreal and Unity, from the code underneath to the art on top.">
+<meta property="og:image" content="https://koji47.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B21E14'/%3E%3Cpath d='M14 10 a6 6 0 1 0 0 12 M19 9 v13 h6' fill='none' stroke='%23F2EBDD' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -17,15 +25,17 @@
    LAYOUT text column on open paper beside the painted stage; sections divided by brush edges, not boxes */
 :root{color-scheme:light;--paper:#F2EBDD;--paper2:#E9E0CE;--ink:#141416;--wash:#737378;--wash2:#3A3A3E;--red:#B21E14;--gold:#E0B34A;--pink:#B21E14;--blue:#3A3A3E;--bg:#F2EBDD;--blend:multiply}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+/* one dial for the whole layout: 16px up to small laptops, 18px at 1080p, 23px at 1440p */
+html{scroll-behavior:smooth;font-size:clamp(100%,3px + .78125vw,162.5%);-webkit-text-size-adjust:100%;text-size-adjust:100%;--wrap:87.5rem;--gut:max(5vw,18px)}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+body{margin:0;color:var(--ink);font:1.0625rem/1.7 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
   background-color:var(--paper);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .55 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 h1,h2,h3{font-family:"Reggae One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;margin:0}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding-inline:var(--gut)}
 button{font:inherit}
-.label{font:700 13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.02em}
+.label{font:700 0.8125rem/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.02em}
 :focus-visible{outline:2px dashed var(--red);outline-offset:4px}
 .rough{filter:url(#rough)}
 .btn-ink,.hint,.bubble,.links a.play,.mnav button,.ab button,.pad,.views,.seal,.badge,.pad .scr{isolation:isolate}
@@ -36,7 +46,7 @@ button{font:inherit}
 .stroke-red{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3Cpath d='M30 11 C 120 9, 250 10, 380 11' stroke='%23F2EBDD' stroke-width='.8' opacity='.45' fill='none'/%3E%3C/svg%3E") no-repeat}
 </style>
 </head>
-<body data-view="game-dev">
+<body data-view="game-dev" data-sec="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
   <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -44,13 +54,14 @@ button{font:inherit}
 </svg>
 
 <style>
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);pointer-events:none}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.875rem max(4vw,1rem);pointer-events:none}
+.top{transition:transform .28s ease}.top.away:not(:focus-within){transform:translateY(-120%)}
 .top>*{pointer-events:auto}
-.seal{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;color:var(--paper);font:400 18px/1 "Reggae One",sans-serif;text-decoration:none}
+.seal{position:relative;display:inline-grid;place-items:center;width:3rem;height:3rem;color:var(--paper);font:400 1.125rem/1 "Reggae One",sans-serif;text-decoration:none}
 .seal::before{content:"";position:absolute;inset:0;background:var(--red);box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 6px var(--paper);filter:url(#rough);z-index:-1}
-.views{position:relative;display:flex;gap:18px;padding:8px 18px 10px}
+.views{position:relative;display:flex;gap:1.125rem;padding:0.5rem 1.125rem 0.625rem}
 .views::before{content:"";position:absolute;inset:0;background:var(--paper);border:2px solid var(--ink);filter:url(#rough);z-index:-1}
-.views a{position:relative;text-decoration:none;font:700 15px "Zen Kaku Gothic New",sans-serif;padding:2px 2px 6px;white-space:nowrap}
+.views a{position:relative;text-decoration:none;font:700 0.9375rem "Zen Kaku Gothic New",sans-serif;padding:2px 2px 6px;white-space:nowrap}
 .views a[aria-current=true]{background-position:0 100%;background-size:100% 7px}
 </style>
 <header class="top">
@@ -63,40 +74,44 @@ button{font:inherit}
 <style>.views a:not([aria-current=true]){background:none}</style>
 
 <style>
-.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden}
-.hero .copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:110px max(2vw,16px) 64px max(5vw,18px)}
-.hero .handle{display:inline-flex;align-items:center;gap:10px;margin:0;color:var(--wash2)}
-.hero .handle i{width:12px;height:12px;background:var(--red);filter:url(#rough2)}
-.hero h1{font-size:clamp(52px,6.2vw,100px);line-height:1;letter-spacing:-.01em}
+.hero{position:relative;min-height:clamp(600px,100svh,1600px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden}
+.hero .copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:1.25rem;padding:6rem max(2vw,1rem) 4rem calc(max(0px,(100vw - var(--wrap))/2) + var(--gut))}
+.hero .handle{display:inline-flex;align-items:center;gap:0.625rem;margin:0;color:var(--wash2)}
+.hero .handle i{width:0.75rem;height:0.75rem;background:var(--red);filter:url(#rough2)}
+.hero h1{font-size:clamp(3.25rem,6.2vw,6.25rem);line-height:1;letter-spacing:-.01em}
 .hero h1 span{display:block;white-space:nowrap}
-.hero .under{width:min(380px,80%);height:20px;margin-top:-6px;background-size:100% 100%}
-.hero .statement{font-size:clamp(20px,1.9vw,25px);line-height:1.5;margin:0;max-width:24ch}
-.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:4px}
-.btn-ink{position:relative;display:inline-flex;align-items:center;min-height:54px;padding:0 30px;color:var(--paper);text-decoration:none;font:700 16px "Zen Kaku Gothic New",sans-serif}
+.hero .under{width:min(23.75rem,80%);height:1.25rem;margin-top:-6px;background-size:100% 100%}
+.hero .statement{font-size:clamp(1.25rem,1.9vw,1.5625rem);line-height:1.5;margin:0;max-width:30ch}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1.375rem;margin-top:4px}
+.btn-ink{position:relative;display:inline-flex;align-items:center;min-height:3.375rem;padding:0 1.875rem;color:var(--paper);text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif}
 .btn-ink::before{content:"";position:absolute;inset:0;background:var(--ink);filter:url(#rough);z-index:-1;transition:transform .2s}
 .btn-ink:hover::before{transform:scale(1.04) rotate(-1deg)}
-.btn-line{display:inline-flex;align-items:center;min-height:54px;text-decoration:none;font:700 16px "Zen Kaku Gothic New",sans-serif;padding-bottom:4px;background-position:0 78%;background-size:100% 8px}
-.hero .stage{position:relative;min-height:540px}
-.scape{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 62% 68% at 55% 52%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 62% 68% at 55% 52%,#000 50%,transparent 100%)}
-.enso{position:absolute;left:50%;top:45%;width:min(70%,600px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg)}
-#stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
-.hint{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%) rotate(-2deg);z-index:2;margin:0;color:var(--paper);padding:9px 20px;white-space:nowrap;pointer-events:none}
+.btn-line{display:inline-flex;align-items:center;min-height:3.375rem;text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif;padding-bottom:4px;background-position:0 78%;background-size:100% 0.5rem}
+.hero .stage{position:relative;min-height:33.75rem}
+.scape{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%)}
+.enso{position:absolute;left:50%;top:45%;width:min(78%,max(61svh,366px));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg)}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y;opacity:0;transition:opacity .5s}
+#stage.ready{opacity:1}
+.hint{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%) rotate(-2deg);z-index:2;margin:0;color:var(--paper);padding:0.5625rem 1.25rem;white-space:nowrap;pointer-events:none}
 .hint::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1}
-.bubble{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-100%);padding:9px 16px;font:700 16px "Zen Kaku Gothic New",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
-.bubble::before{content:"";position:absolute;inset:0;background:var(--paper);border:2.5px solid var(--ink);border-radius:18px 22px 16px 24px;filter:url(#rough2);z-index:-1}
+.bubble{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-100%);padding:0.5625rem 1rem;font:700 1rem "Zen Kaku Gothic New",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.bubble::before{content:"";position:absolute;inset:0;background:var(--paper);border:2.5px solid var(--ink);border-radius:1.125rem 1.375rem 1rem 1.5rem;filter:url(#rough2);z-index:-1}
 .bubble.on{opacity:1}
-.bubble::after{content:"";position:absolute;left:24px;bottom:-12px;border:8px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.bubble::after{content:"";position:absolute;left:1.5rem;bottom:-0.75rem;border:0.5rem solid transparent;border-top:0.75rem solid var(--ink);border-bottom:0}
 .fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;width:80%}
 .turnimg{position:absolute;left:50%;bottom:6%;height:88%;transform:translateX(-50%);display:none}
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto minmax(460px,1fr);min-height:auto}
-  .hero .copy{padding:96px 18px 8px;gap:14px}
-  .hero h1{font-size:clamp(56px,16vw,84px)}
-  .hero .statement{font-size:19px}
-  .hero .stage{min-height:470px}
-  .enso{width:min(86%,400px);top:46%}
-  .hint{left:18px;transform:rotate(-2deg);font-size:13px}
+@media(max-width:860px) and (max-aspect-ratio:11/10){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-height:0}
+  .hero .copy{padding:5.5rem var(--gut) 0;gap:.8rem}
+  .hero h1{font-size:clamp(3.4rem,16.5vw,6rem)}
+  .hero .statement{font-size:1.125rem;max-width:36ch}
+  .hero .ctas{margin-top:0}
+  .hero .stage{min-height:0;height:clamp(360px,56svh,560px)}
+  .enso{width:min(84%,340px,48svh);top:46%}
+  .hint{bottom:2%;font-size:.875rem}
 }
+/* phones held sideways and short windows: keep both halves on screen */
+@media(max-height:640px) and (min-aspect-ratio:11/10){.hero{min-height:max(100svh,330px)}.hero .stage{min-height:0}.enso{width:min(78%,61svh)}.hero .copy{padding-top:4.2rem;padding-bottom:1rem;gap:.55rem}.hero h1{font-size:clamp(2.4rem,13svh,4.4rem)}.hero .statement{font-size:clamp(.95rem,4.2svh,1.25rem);line-height:1.45}.hero .under{height:.8rem;margin-top:-2px}.btn-ink,.btn-line{min-height:44px}}
 </style>
 <section class="hero" id="home" aria-label="Chu-long Lam">
   <div class="copy">
@@ -109,12 +124,12 @@ button{font:inherit}
   </div>
   <div class="stage">
     <svg class="scape" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2EBDD" stop-opacity="0"/><stop offset="1" stop-color="#F2EBDD"/></linearGradient></defs>
+      <defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE5D5" stop-opacity="0"/><stop offset=".55" stop-color="#EDE5D5" stop-opacity=".85"/><stop offset="1" stop-color="#EDE5D5" stop-opacity="0"/></linearGradient></defs>
       <g filter="url(#wash)">
         <path d="M-40 430 L60 330 L120 360 L210 250 L290 340 L350 300 L430 380 L520 280 L600 330 L700 230 L840 360 L840 520 L-40 520Z" fill="#CFC6B4" opacity=".55"/>
         <path d="M-40 500 L70 420 L150 455 L240 370 L320 440 L420 400 L520 470 L640 380 L760 450 L840 420 L840 600 L-40 600Z" fill="#9A958C" opacity=".45"/>
       </g>
-      <rect x="-40" y="420" width="900" height="120" fill="url(#mist)"/>
+      <rect x="-40" y="400" width="900" height="220" fill="url(#mist)"/>
       <g filter="url(#wash)"><path d="M-40 640 C 120 600, 260 610, 400 618 S 660 600, 840 612 L840 720 L-40 720Z" fill="#3A3A3E" opacity=".35"/></g>
       <path d="M90 640 C 230 624, 420 632, 700 622" stroke="#141416" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#rough)" opacity=".85"/>
       <path d="M180 662 C 330 652, 480 660, 610 654" stroke="#141416" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#rough)" opacity=".5"/>
@@ -132,93 +147,96 @@ button{font:inherit}
     <img class="turnimg" id="turnimg" alt="Chu-long, looking towards your cursor">
     <p class="fallback" id="fallback">Your browser can't show the 3D fighter, but the rest of the site is below.</p>
     <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
-    <p class="hint label">Click me. I don't bite, I punch.</p>
+    <p class="hint label"><span id="hintVerb">Click</span> me. I don't bite, I punch.</p>
   </div>
 </section>
 
 <style>
 [data-v]{display:none}
 body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=software-dev]{display:revert}
-.hello{position:relative;height:240vh}
+.hello{position:relative;height:210vh}
 .hello .pin{position:sticky;top:0;height:100svh;display:grid;align-items:center}
-.reveal{font-size:clamp(26px,3vw,42px);line-height:1.4;font-weight:700;max-width:27ch;margin:0}
-.reveal .w{opacity:.13;transition:opacity .3s}
+.reveal{font-size:clamp(1.4rem,min(3vw,5svh),3.1rem);line-height:1.42;font-weight:700;max-width:35ch;margin:0;text-wrap:wrap}
+.reveal .w{opacity:.16;transition:opacity .3s}
 .reveal .w.lit{opacity:1}
 .reveal .ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .06em;filter:url(#rough2)}
 .reveal .ic svg{width:100%;height:100%;display:block}
 .reveal em{font-style:normal;color:var(--red)}
 .reveal .chip{font-size:.9em;padding:0 .1em .08em;background-position:0 95%;background-size:100% .28em}
-@media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:96px 0}.reveal .w{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:6rem 0}.reveal .w{opacity:1}}
 </style>
 <section class="hello" id="hello" aria-label="Hello">
   <div class="pin"><div class="wrap"><p class="reveal" id="reveal"></p></div></div>
 </section>
 
 <style>
-.edge{display:block;width:100%;height:70px;margin-bottom:-2px}
+.edge{display:block;width:100%;height:4.375rem;margin-bottom:-2px}
 .edge.btm{transform:scaleY(-1);margin:-2px 0 0}
 .dark{background:var(--ink);color:var(--paper);position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 .86 0 0 0 .5 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
-.dark .wrap{padding-block:clamp(40px,6vw,90px)}
-.sec-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36ch);align-items:end;gap:16px 32px;margin-bottom:clamp(28px,4vw,56px)}
-.sec-title h2{font-size:clamp(48px,7vw,100px)}
-.sec-title .sw{grid-column:1;width:min(320px,70%);height:16px;margin-top:6px;background-size:100% 100%}
-.sec-title p{margin:0;font-size:17px;opacity:.82;grid-row:1}
+.dark .wrap{padding-block:clamp(4.5rem,6vw,6rem)}
+.sec-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36ch);align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.75rem,4vw,3.5rem)}
+.sec-title h2{font-size:clamp(3rem,7vw,6.25rem)}
+.sec-title .sw{grid-column:1;width:min(20rem,70%);height:1rem;margin-top:6px;background-size:100% 100%}
+.sec-title p{margin:0;font-size:1.0625rem;opacity:.82;grid-row:1}
 .sec-title p{grid-column:2}
 @media(max-width:760px){.sec-title{grid-template-columns:1fr}.sec-title p{grid-column:1;grid-row:auto}}
-.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(30px,4.5vw,56px)}
-.feat+.feat{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 200 2, 420 7, 640 4 S 900 6, 1000 4' stroke='%23F2EBDD' stroke-width='1.6' fill='none' opacity='.35'/%3E%3C/svg%3E") top/100% 10px no-repeat}
-.feat:nth-child(even) .media{order:2}
-.media{position:relative;aspect-ratio:16/10;background:#1c1c20;outline:none}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:start;padding-block:clamp(1.875rem,4.5vw,3.5rem)}
+.feat+.feat{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 200 2, 420 7, 640 4 S 900 6, 1000 4' stroke='%23F2EBDD' stroke-width='1.6' fill='none' opacity='.35'/%3E%3C/svg%3E") top/100% 0.625rem no-repeat}
+.feat:nth-child(even) .shots{order:2}
+.feat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.media{position:relative;aspect-ratio:16/9;background:#1c1c20;touch-action:pan-y}
+.media img.fit{object-fit:contain}
 .media::after{content:"";position:absolute;inset:-6px;border:3px solid var(--paper);filter:url(#rough);pointer-events:none;opacity:.9}
 .media>img,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .18s}
 .media .a{mix-blend-mode:multiply}
-.badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;color:var(--paper);font:700 13px "Zen Kaku Gothic New",sans-serif;transform:rotate(-4deg)}
+.badge{position:absolute;top:0.875rem;left:0.875rem;z-index:2;padding:6px 0.75rem;color:var(--paper);font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;transform:rotate(-4deg)}
 .badge::before{content:"";position:absolute;inset:0;background:var(--red);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px var(--paper);filter:url(#rough2);z-index:-1}
-.media .cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:30px 126px 12px 14px;font-size:14.5px;color:var(--paper);background:linear-gradient(transparent,rgba(20,20,22,.88))}
-.mnav{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;z-index:2}
-.mnav button{position:relative;width:42px;height:42px;border:0;background:none;color:var(--ink);font-weight:700;font-size:18px;cursor:pointer}
+.capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-top:1.1rem;min-height:3.2rem}
+.cap{margin:0;font-size:.95rem;line-height:1.5;opacity:.85}
+.mnav{display:flex;align-items:center;gap:.4rem;flex:none}
+.mnav button{position:relative;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--ink);font-weight:700;font-size:1.125rem;cursor:pointer}
 .mnav button::before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:50%;filter:url(#rough2);z-index:-1}
 .mnav button:hover::before{background:var(--red)}.mnav button:hover{color:var(--paper)}
-.mnav span{font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--paper);min-width:34px;text-align:center}
-.feat h3{font-size:clamp(44px,5vw,72px)}
-.feat .meta{font:700 13.5px "Zen Kaku Gothic New",sans-serif;color:#E46B5E;margin:0 0 8px}
-.feat .desc{margin:14px 0 18px;opacity:.9}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:0 0 18px;font-size:15px}
-.facts span{display:flex;flex-direction:column}.facts b{font:700 12.5px "Zen Kaku Gothic New",sans-serif;opacity:.6}
-.tags{font:500 13.5px/1.7 "Zen Kaku Gothic New",sans-serif;opacity:.7}
+.mnav span{font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;color:var(--paper);min-width:2.125rem;text-align:center}
+.feat h3{font-size:clamp(2.75rem,5vw,4.5rem)}
+.feat .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:#E46B5E;margin:0 0 0.5rem}
+.feat .lead{margin:.875rem 0 .7rem;font-size:1.25rem;line-height:1.5;font-weight:500}
+.feat .desc{margin:0 0 1.25rem;opacity:.85;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem 1.375rem;margin:0 0 1.125rem;font-size:0.9375rem}
+.facts span{display:flex;flex-direction:column}.facts b{font:700 0.7812rem "Zen Kaku Gothic New",sans-serif;opacity:.6}
+.tags{font:500 0.8438rem/1.7 "Zen Kaku Gothic New",sans-serif;opacity:.7}
 .tags span+span::before{content:" / ";opacity:.6}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 14px}
-.links a{font:700 15px "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
-.links a.play{position:relative;color:var(--paper);background:none;padding:10px 22px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem 1.375rem;margin:0 0 0.875rem}
+.links a{font:700 0.9375rem "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
+.links a.play{position:relative;color:var(--paper);background:none;padding:0.625rem 1.375rem}
 .links a.play::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1}
-.gal{display:flex;gap:10px;overflow-x:auto;margin:0 0 16px;padding:6px 4px 8px;scroll-snap-type:x mandatory}
-.gal button{position:relative;flex:none;width:92px;aspect-ratio:16/10;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
+.gal{display:flex;gap:.7rem;overflow-x:auto;margin:.4rem 0 0;padding:6px 4px 0.5rem;scroll-snap-type:x mandatory}
+.gal button{position:relative;flex:none;width:6.25rem;aspect-ratio:16/9;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
 .gal button::after{content:"";position:absolute;inset:-3px;border:2px solid var(--paper);filter:url(#rough2)}
 .gal button[aria-current=true],.gal button:hover{opacity:1}
 .gal button[aria-current=true]::after{border-color:#E46B5E;border-width:3px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(even) .media{order:0}}
-@media(max-width:520px){.media .cap{padding-right:14px;padding-bottom:60px}.facts{grid-template-columns:1fr}}
+@media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:1.1rem;padding-block:2.4rem}.feat:nth-child(even) .shots{order:0}.feat .lead{font-size:1.125rem}.gal button{width:5.4rem}}
 </style>
-<svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 38 C 90 30, 160 46, 260 36 C 360 26, 420 44, 540 34 C 650 24, 720 48, 840 36 C 950 26, 1040 42, 1120 30 C 1160 24, 1190 32, 1200 30 L1200 70Z" fill="#141416" filter="url(#rough)"/><path d="M40 26 C 200 18, 380 24, 520 20" stroke="#141416" stroke-width="2" fill="none" opacity=".5" filter="url(#rough)"/></svg>
+<svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 38 C 90 30, 160 46, 260 36 C 360 26, 420 44, 540 34 C 650 24, 720 48, 840 36 C 950 26, 1040 42, 1120 30 C 1160 24, 1190 32, 1200 30 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/><path d="M40 26 C 200 18, 380 24, 520 20" stroke="#141416" stroke-width="2" fill="none" opacity=".5" filter="url(#rough)"/></svg>
 <section class="dark" id="work" aria-label="Now making">
   <div class="wrap">
     <div class="sec-title"><h2>Now making</h2><p data-v="game-dev">Three games I'm building on my own, from the code to the look.</p><p data-v="software-dev">Three games I'm building on my own. Under the hood they're serious software: networking, deterministic simulation and tooling.</p><div class="sw stroke-red rough" aria-hidden="true"></div></div>
     <div id="featList"></div>
   </div>
 </section>
-<svg class="edge btm" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 34 C 120 44, 220 26, 330 36 C 450 46, 560 24, 680 34 C 800 44, 900 28, 1010 38 C 1100 46, 1160 34, 1200 38 L1200 70Z" fill="#141416" filter="url(#rough)"/></svg>
+<svg class="edge btm" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 34 C 120 44, 220 26, 330 36 C 450 46, 560 24, 680 34 C 800 44, 900 28, 1010 38 C 1100 46, 1160 34, 1200 38 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/></svg>
 
 <style>
-.light .wrap{padding-block:clamp(56px,8vw,120px)}
-.filters{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 30px}
-.filters button{border:0;background:none;padding:4px 2px 8px;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer;color:var(--wash2)}
-.filters button[aria-pressed=true]{color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E") 0 100%/100% 8px no-repeat}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
-.item{padding:26px 0 30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 80 3, 200 6, 320 5 S 520 4, 598 7 C 560 10, 420 8, 300 9 S 80 10, 2 7Z' fill='%23141416'/%3E%3C/svg%3E") top/100% 9px no-repeat}
-.item h3{font-size:clamp(30px,3vw,40px)}
-.item .meta{font:700 13.5px "Zen Kaku Gothic New",sans-serif;color:var(--red);margin:0 0 6px}
-.item p{margin:10px 0 14px}
+.light .wrap{padding-block:clamp(3.5rem,8vw,7.5rem)}
+.filters{display:flex;flex-wrap:wrap;gap:6px 1.5rem;margin:0 0 1.875rem}
+.filters button{border:0;background:none;padding:4px 2px 0.5rem;font:700 1rem "Zen Kaku Gothic New",sans-serif;cursor:pointer;color:var(--wash2)}
+.filters button[aria-pressed=true]{color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E") 0 100%/100% 0.5rem no-repeat}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.75rem,5vw,4.5rem)}
+.item{padding:1.625rem 0 1.875rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 80 3, 200 6, 320 5 S 520 4, 598 7 C 560 10, 420 8, 300 9 S 80 10, 2 7Z' fill='%23141416'/%3E%3C/svg%3E") top/100% 0.5625rem no-repeat}
+.item h3{font-size:clamp(1.875rem,3vw,2.5rem)}
+.item .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:var(--red);margin:0 0 6px}
+.item p{margin:0.625rem 0 0.875rem}
 @media(max-width:760px){.list{grid-template-columns:1fr}}
 </style>
 <section class="light" id="more" aria-label="Also made">
@@ -230,32 +248,32 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 </section>
 
 <style>
-.me .wrap{padding-block:clamp(56px,8vw,120px)}
+.me .wrap{padding-block:clamp(3.5rem,8vw,7.5rem)}
 .wash-band{position:relative}
-.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 clamp(48px,6vw,84px)}
-.fact{padding:6px clamp(14px,2vw,28px) 10px}
-.fact+.fact{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 400' preserveAspectRatio='none'%3E%3Cpath d='M5 2 C 3 80, 7 200, 4 300 S 6 380, 5 398 C 7 380, 8 200, 6 100 S 6 20, 5 2Z' fill='%23141416'/%3E%3C/svg%3E") left center/8px 100% no-repeat}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 clamp(3rem,6vw,5.25rem)}
+.fact{padding:6px clamp(0.875rem,2vw,1.75rem) 0.625rem}
+.fact+.fact{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 400' preserveAspectRatio='none'%3E%3Cpath d='M5 2 C 3 80, 7 200, 4 300 S 6 380, 5 398 C 7 380, 8 200, 6 100 S 6 20, 5 2Z' fill='%23141416'/%3E%3C/svg%3E") left center/0.5rem 100% no-repeat}
 .fact:first-child{padding-left:0}
-.fact .ico{width:58px;height:58px;margin-bottom:14px;filter:url(#rough2)}
+.fact .ico{width:3.625rem;height:3.625rem;margin-bottom:0.875rem;filter:url(#rough2)}
 .fact .ico svg{width:100%;height:100%}
-.fact h3{font-size:30px;margin-bottom:8px}
-.fact p{margin:0;font-size:16.5px;line-height:1.6}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
-.two h3{font-size:36px;margin-bottom:16px}
+.fact h3{font-size:1.875rem;margin-bottom:0.5rem}
+.fact p{margin:0;font-size:1.0312rem;line-height:1.6}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem)}
+.two h3{font-size:2.25rem;margin-bottom:1rem}
 .time{list-style:none;margin:0;padding:0}
-.time li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 80 3, 200 6, 320 5 S 520 4, 598 7 C 560 10, 420 8, 300 9 S 80 10, 2 7Z' fill='%23141416'/%3E%3C/svg%3E") top/100% 7px no-repeat}
+.time li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 1rem;padding:0.875rem 0 0.75rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 80 3, 200 6, 320 5 S 520 4, 598 7 C 560 10, 420 8, 300 9 S 80 10, 2 7Z' fill='%23141416'/%3E%3C/svg%3E") top/100% 7px no-repeat}
 .time b{font-weight:700}
-.time span{font:700 13.5px "Zen Kaku Gothic New",sans-serif;color:var(--wash2);white-space:nowrap}
-.time small{grid-column:1/-1;font-size:15px;color:var(--wash2)}
-.skills h4{margin:4px 0 8px;font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--red)}
-.pills{margin:0 0 22px;font-size:17px;line-height:1.9}
+.time span{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:var(--wash2);white-space:nowrap}
+.time small{grid-column:1/-1;font-size:0.9375rem;color:var(--wash2)}
+.skills h4{margin:4px 0 0.5rem;font:700 0.875rem "Zen Kaku Gothic New",sans-serif;color:var(--red)}
+.pills{margin:0 0 1.375rem;font-size:1.0625rem;line-height:1.9}
 .pills span{white-space:nowrap}
-.pills span+span::before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 3px;background:var(--ink);border-radius:50%;filter:url(#rough2)}
+.pills span:not(:last-child)::after{content:"";display:inline-block;width:6px;height:6px;margin:0 .55rem 3px;background:var(--ink);border-radius:50%;filter:url(#rough2)}
 .skg{display:flex;flex-direction:column}
 body[data-view=software-dev] .skg .sw2{order:-1}
-@media(max-width:960px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.fact:nth-child(3){background:none;padding-left:0}}
+@media(max-width:960px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}.fact:nth-child(3){background:none;padding-left:0}}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-@media(max-width:480px){.facts4{grid-template-columns:1fr}.fact{background:none!important;padding-left:0}}
+@media(max-width:480px){.facts4{grid-template-columns:1fr;row-gap:1.6rem}.fact{display:grid;grid-template-columns:3.4rem 1fr;column-gap:1rem;background:none!important;padding:0}.fact .ico{width:3.2rem;height:3.2rem;margin:0;grid-row:1/3}.fact h3{font-size:1.6rem}}
 </style>
 <section class="me" id="me" aria-label="About me">
   <div class="wrap">
@@ -275,19 +293,19 @@ body[data-view=software-dev] .skg .sw2{order:-1}
 
 <style>
 .contact{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
-.contact .wrap{position:relative;padding-block:clamp(64px,9vw,130px)}
-.contact h2{font-size:clamp(56px,9.5vw,140px);max-width:10ch}
-.contact .line{font-size:19px;max-width:44ch;margin:22px 0 30px;opacity:.9}
-.email{display:inline-flex;align-items:baseline;gap:16px;flex-wrap:wrap;font:400 clamp(26px,3.8vw,50px)/1.2 "Reggae One",sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E") 0 100%/100% 12px no-repeat;border:0;color:var(--paper);padding:0 0 10px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
-.email small{font:700 14px "Zen Kaku Gothic New",sans-serif;opacity:.75}
-.clinks{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}
-.clinks a{font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
-.bigseal{position:absolute;right:max(5vw,18px);top:50%;width:clamp(120px,18vw,240px);aspect-ratio:1;transform:translateY(-50%) rotate(7deg);opacity:.95}
-@media(max-width:760px){.bigseal{top:auto;bottom:40px;transform:rotate(7deg);width:96px;opacity:.85}}
-footer{background:var(--ink);color:var(--paper);font:500 14px "Zen Kaku Gothic New",sans-serif;padding:0 0 90px;opacity:.95}
-footer .wrap{padding-top:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 200 2, 420 7, 640 4 S 900 6, 1000 4' stroke='%23F2EBDD' stroke-width='1.4' fill='none' opacity='.35'/%3E%3C/svg%3E") top/100% 10px no-repeat;background-origin:content-box}
+.contact .wrap{position:relative;padding-block:clamp(4rem,9vw,8.125rem)}
+.contact h2{font-size:clamp(3.5rem,9.5vw,8.75rem);max-width:10ch}
+.contact .line{font-size:1.1875rem;max-width:44ch;margin:1.375rem 0 1.875rem;opacity:.9}
+.email{display:inline-flex;align-items:baseline;gap:1rem;flex-wrap:wrap;font:400 clamp(1.625rem,3.8vw,3.125rem)/1.2 "Reggae One",sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E") 0 100%/100% 0.75rem no-repeat;border:0;color:var(--paper);padding:0 0 0.625rem;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.email small{font:700 0.875rem "Zen Kaku Gothic New",sans-serif;opacity:.75}
+.clinks{display:flex;gap:1.75rem;flex-wrap:wrap;margin-top:2.25rem}
+.clinks a{font:700 1rem "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
+.bigseal{position:absolute;right:max(5vw,1.125rem);top:50%;width:clamp(7.5rem,18vw,15rem);aspect-ratio:1;transform:translateY(-50%) rotate(7deg);opacity:.95}
+@media(max-width:760px){.bigseal{top:auto;bottom:.6rem;transform:rotate(7deg);width:4.6rem;opacity:.9}}
+footer{background:var(--ink);color:var(--paper);font:500 0.875rem "Zen Kaku Gothic New",sans-serif;padding:0 0 1.6rem}
+footer .wrap{padding-top:1.125rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 200 2, 420 7, 640 4 S 900 6, 1000 4' stroke='%23F2EBDD' stroke-width='1.4' fill='none' opacity='.35'/%3E%3C/svg%3E") top/100% 0.625rem no-repeat;background-origin:content-box}
 </style>
-<svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 140 28, 250 44, 380 34 C 520 24, 610 46, 760 36 C 900 26, 1000 44, 1200 32 L1200 70Z" fill="#141416" filter="url(#rough)"/></svg>
+<svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 40 C 140 28, 250 44, 380 34 C 520 24, 610 46, 760 36 C 900 26, 1000 44, 1200 32 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/></svg>
 <section class="contact" id="contact" aria-label="Contact">
   <svg class="bigseal" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rough)"><rect x="6" y="6" width="88" height="88" fill="#B21E14"/><rect x="13" y="13" width="74" height="74" fill="none" stroke="#141416" stroke-width="2.5"/><text x="50" y="66" text-anchor="middle" font-family="Reggae One, sans-serif" font-size="44" fill="#141416">CL</text></g></svg>
   <div class="wrap">
@@ -301,23 +319,31 @@ footer .wrap{padding-top:18px;background:url("data:image/svg+xml,%3Csvg xmlns='h
 <footer><div class="wrap">© <span id="yr"></span> Chu-long Lam</div></footer>
 
 <style>
-.pad{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:30;width:132px;padding:12px 12px 14px;user-select:none}
-.pad::before{content:"";position:absolute;inset:0;background:var(--paper);border:2.5px solid var(--ink);border-radius:18px 18px 28px 28px;filter:url(#rough);z-index:-1}
-.pad .scr{position:relative;height:48px;display:grid;place-items:center;font:700 12px/1.25 "Zen Kaku Gothic New",sans-serif;text-align:center;padding:2px 4px;color:var(--ink)}
+.pad{position:fixed;right:max(2vw,0.75rem);bottom:max(2vw,0.75rem);z-index:30;width:8.25rem;padding:0.75rem 0.75rem 0.875rem;user-select:none}
+.pad::before{content:"";position:absolute;inset:0;background:var(--paper);border:2.5px solid var(--ink);border-radius:1.125rem 1.125rem 1.75rem 1.75rem;filter:url(#rough);z-index:-1}
+.pad .scr{position:relative;height:3rem;display:grid;place-items:center;font:700 0.75rem/1.25 "Zen Kaku Gothic New",sans-serif;text-align:center;padding:2px 4px;color:var(--ink)}
 .pad .scr::before{content:"";position:absolute;inset:0;background:#E2D7C1;border:2px solid var(--ink);filter:url(#rough2);z-index:-1}
-.pad .ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.dpad{display:grid;grid-template-columns:repeat(3,16px);grid-template-rows:repeat(3,16px);filter:url(#rough2)}
-.dpad button{width:16px;height:16px;padding:0;border:0;background:var(--ink);cursor:pointer}
+.pad .ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:0.625rem}
+.dpad{display:grid;grid-template-columns:repeat(3,1.15rem);grid-template-rows:repeat(3,1.15rem);filter:url(#rough2)}
+.dpad button{position:relative;width:100%;height:100%;padding:0;border:0;background:var(--ink);cursor:pointer}
+.dpad button::after{content:"";position:absolute;inset:-.35rem -.6rem 0}.dpad button:nth-child(2)::after{inset:0 -.6rem -.35rem}
 .dpad button:nth-child(1){grid-area:1/2}.dpad button:nth-child(2){grid-area:3/2}.dpad span{grid-area:2/2;background:var(--ink)}
 .dpad i{grid-area:2/1;background:var(--ink)}.dpad u{grid-area:2/3;background:var(--ink)}
-.ab{display:flex;gap:8px;transform:rotate(-18deg)}
-.ab button{position:relative;width:25px;height:25px;border:0;background:none;color:var(--paper);font:700 10px sans-serif;cursor:pointer;padding:0}
+.dpad button:hover,.dpad button:active{background:var(--red)}
+.ab{display:flex;gap:.35rem;transform:rotate(-18deg)}
+.ab button{position:relative;width:1.75rem;height:1.75rem;border:0;background:none;color:var(--paper);font:700 .7rem sans-serif;cursor:pointer;padding:0}
 .ab button::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);filter:url(#rough2);z-index:-1}
 .ab button+button::before{background:var(--ink)}
-@media(max-width:760px){.pad{transform:scale(.7);transform-origin:bottom right}}
+.ab button:active{transform:translateY(2px)}
+/* the handheld needs a free corner; where text would run under it, leave it out */
+.pad{transition:opacity .25s,visibility .25s}
+@media(max-width:1560px){body:not([data-sec=home]) .pad{opacity:0;visibility:hidden}}
+@media(max-width:1100px),(max-height:560px){.pad{display:none}}
+/* finger-sized targets on touch screens */
+@media(pointer:coarse){.links a,.clinks a,.filters button{display:inline-flex;align-items:center;min-height:44px;background-position:0 calc(50% + .85em)}.filters button[aria-pressed=true]{background-position:0 calc(50% + 1em)}.links a.play{background:none}.views{padding-block:2px 4px}.views a{display:inline-flex;align-items:center;min-height:42px}.links{column-gap:26px}}
 </style>
 <div class="pad" id="pad" aria-label="Section navigator">
-  <div class="scr" id="padScr" aria-live="polite">1/6<br>home</div>
+  <div class="scr" id="padScr">1/6<br>home</div>
   <div class="ctrl">
     <div class="dpad"><button type="button" id="padUp" aria-label="Previous section"></button><button type="button" id="padDown" aria-label="Next section"></button><span></span><i></i><u></u></div>
     <div class="ab"><button type="button" id="padB" aria-label="Back to top">B</button><button type="button" id="padA" aria-label="Next section">A</button></div>
@@ -355,25 +381,25 @@ const GAMES = [
    swDesc:"A 3v3 online parkour brawler in Unreal Engine 5.8, with all gameplay in a single C++ plugin. I built a custom Character Movement Component with client-predicted wall runs, slides, mantles and ledge hangs, server-authoritative combat with parry timing, a replicated round, lives and respawn system over Steam P2P, a HUD drawn entirely in code, and editor Python scripts that generate assets, input mappings and greybox test maps. I profiled it at about 290 fps on desktop, added a stress-test console command, and wrote an art and performance budget (draw calls, instancing, Nanite) for every asset going in.",
    swOrder:1,
    tags:["Unreal Engine 5","C++","Multiplayer networking","Character movement","Niagara","Editor Python tools","Level design","Performance profiling"],
-   jam:"", play:"", trailer:"", code:"", image:"img/sumirush-pagoda.jpg",
-   gallery:[["img/sumirush-pagoda.jpg","Ink Abyss: the pagoda island, with the Pilgrim's Stair route signposted as easy"],["img/sumirush-dragongate.jpg","Ink Rapids: the Dragon Gate, a torii on a waterfall tower above the islands"],["img/sumirush-rapids.jpg","Ink Rapids from above, with ink waterfalls running between the islands"],["img/sumirush-gate.jpg","The Dragon Gate route sign: up the falls, through the ensō"]]},
+   jam:"", play:"", trailer:"", code:"", image:"img/sumirush-pagoda.webp",
+   gallery:[["img/sumirush-pagoda.webp","Ink Abyss: the pagoda island, with the Pilgrim's Stair route signposted as easy"],["img/sumirush-dragongate.webp","Ink Rapids: the Dragon Gate, a torii on a waterfall tower above the islands"],["img/sumirush-rapids.webp","Ink Rapids from above, with ink waterfalls running between the islands"],["img/sumirush-gate.webp","The Dragon Gate route sign: up the falls, through the ensō"]]},
 
   {title:"Overkill", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5",
-   genre:"Roguelike FPS", platform:"PC", role:"Design, programming and 3D art", team:"Solo project", length:"Playable prototype",
-   desc:"A first-person roguelike shooter where every upgrade bolts onto your gun where you can see it, so a bare pistol grows into a 40-part monster over a run. The prototype has seeded 160 m scrapyard stages, a spawn director on a rising difficulty clock, three weapon routes (Scattergun, Autorifle, Longshot) with a socket-tree attachment system, and slide, dash and wall-run movement. I also wrote the art direction: an inked, cel-shaded comic look with custom outline and halftone shader targets.",
-   swDesc:"A first-person roguelike shooter prototype in Unreal Engine 5, written largely in C++. Part data is defined in code, a socket-tree attachment system recomputes weapon stats as parts are added, stages are generated from a seed, and a spawn director scales enemies on a difficulty clock. I also added debug commands, such as giving 40 random parts at once, to stress-test the systems.",
+   genre:"Roguelike FPS", platform:"PC, with a browser version", role:"Design, programming and 3D art", team:"Solo project", length:"Playable prototype",
+   desc:"A first-person roguelike shooter where every upgrade bolts onto your gun where you can see it, so a bare pistol grows into a 40-part monster over a run. The prototype has seeded 160 m scrapyard stages, a spawn director on a rising difficulty clock, three weapon routes (Scattergun, Autorifle, Longshot) with a socket-tree attachment system, and slide, dash and wall-run movement. I also wrote the art direction: an inked, cel-shaded comic look with custom outline and halftone shader targets. There's a version you can play right now in your browser, on a computer or a phone.",
+   swDesc:"A first-person roguelike shooter prototype in Unreal Engine 5, written largely in C++. Part data is defined in code, a socket-tree attachment system recomputes weapon stats as parts are added, stages are generated from a seed, and a spawn director scales enemies on a difficulty clock. I also added debug commands, such as giving 40 random parts at once, to stress-test the systems. A browser version is playable now, on a computer or a phone.",
    swOrder:2,
    tags:["Unreal Engine 5","C++","Blueprints","Procedural generation","Gameplay systems","Art direction","Environment kit"],
-   jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-ingame.jpg",
+   jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-wheel.webp",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
-   gallery:[["img/overkill-ingame.jpg","In game: a Scattergun build in the scrapyard arena"],["img/overkill-arena.jpg","The arena at the start of a run, with the bare Test Frame pistol"],["img/overkill-routes.jpg","The three weapon routes, from conversion kit to full build, with silhouette checks"],["img/overkill-kit.jpg","Modular arena kit: wall set, wall-run pillar, floor tile and cover props"],["img/overkill-enemies.jpg","The enemy cast at one scale: Dummy, Big Dummy, Plinker and Drone"]]},
+   gallery:[["img/overkill-wheel.webp","Browser version: a 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard stage, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
   {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity 6",
    genre:"Auto battler", platform:"PC", role:"Design and programming", team:"Solo project", length:"Playable grey-box prototype",
    desc:"An anime-flavoured auto battler. Each day you buy creatures from a five-slot shop, merge copies to level them up, equip trinkets and dress them in gear, then watch your team fight automatically: win 12 fights before you lose 3 lives. Four factions (Duskblade, Gravewarden, Ascendant and Gifted) are plain tags with no set bonuses, so mixing teams is a real choice. The prototype is playable today, with a main menu, shop screen and a battle viewer that replays each day's fight; the art is placeholder for now.",
    swDesc:"An auto battler in Unity built around a testable core: the combat engine, shop and run loop are plain C# with no engine dependency, a seeded random number generator and a fixed tick, so any fight can be replayed exactly. The core is tested twice over, in a .NET 8 console sandbox and with Unity Edit Mode tests, and the Unity side is a thin layer that draws the shop and replays fights. Playable grey-box prototype with placeholder art.",
    swOrder:3,
-   tags:["Unity","C#","Deterministic simulation","Edit Mode tests",".NET 8","Game design"], jam:"", play:"", trailer:"", code:"", image:"img/diorama-roster.jpg",
-   gallery:[["img/diorama-roster.jpg","All 12 creatures in the prototype (placeholder art)"],["img/diorama-fight.jpg","The fight arena backdrop, where each day's battle is replayed (placeholder art)"],["img/diorama-shop.jpg","The shop backdrop (placeholder art)"],["img/diorama-menu.jpg","The main menu backdrop (placeholder art)"]]},
+   tags:["Unity","C#","Deterministic simulation","Edit Mode tests",".NET 8","Game design"], jam:"", play:"", trailer:"", code:"", image:"img/diorama-roster.webp",
+   gallery:[["img/diorama-roster.webp","All 12 creatures in the prototype (placeholder art)"],["img/diorama-fight.webp","The fight arena backdrop, where each day's battle is replayed (placeholder art)"],["img/diorama-shop.webp","The shop backdrop (placeholder art)"],["img/diorama-menu.webp","The main menu backdrop (placeholder art)"]]},
   {title:"Brick Breaker", status:"previous", year:"2023", engine:"TypeScript + Canvas",
    genre:"Arcade", platform:"Web", role:"Design and programming", team:"Solo project", length:"About a week",
    desc:"A browser brick breaker written from scratch in TypeScript on an HTML canvas: paddle and ball physics, collision with rows of bricks, score and lives, a reset button, and on-screen left and right buttons so it plays on touch screens.",
@@ -581,19 +607,29 @@ const linkHTML = (g, cls) => {
   for (const [label, url] of (g.more || [])) l.push(`<a href="${esc(url)}">${esc(label)} ↗</a>`);
   return l.length ? `<div class="links">${l.join("")}</div>` : "";
 };
+/* every screenshot has a 640px copy for phones and thumbnails: name.webp and name-s.webp */
+const small = src => src.replace(/\.webp$/, "-s.webp");
+const shotImg = ([src, cap]) => `<img src="${esc(src)}" srcset="${esc(small(src))} 640w, ${esc(src)} 1400w" sizes="(max-width:860px) 92vw, 48vw" alt="${esc(cap)}" loading="lazy" decoding="async">`;
+/* wide or tall art sheets are shown whole instead of cropped */
+document.addEventListener("load", e => { const i = e.target; if (i.tagName === "IMG" && i.closest(".media")) { const r = i.naturalWidth / i.naturalHeight; i.classList.toggle("fit", r > 2.1 || r < 1.4); } }, true);
+const splitDesc = d => { const k = d.indexOf(". ") + 1; return k ? `<p class="lead">${esc(d.slice(0, k))}</p><p class="desc">${esc(d.slice(k + 1))}</p>` : `<p class="lead">${esc(d)}</p>`; };
 const drawFeat = () => {
   for (const k in shotI) delete shotI[k];
   $("featList").innerHTML = featured().map(g => {
     const facts = [["Role", g.role], ["Team", g.team], ["Platform", g.platform], ["Stage", g.length]].filter(x => x[1]);
     return `<article class="feat">
-      <div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? `<img src="${esc(g.gallery[0][0])}" alt="${esc(g.gallery[0][1])}" loading="lazy"><p class="cap">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div>` : g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title)} screenshot" loading="lazy">` : gameCover(g.title, true)}<span class="badge">In progress</span></div>
+      <div class="shots"${g.gallery ? ` data-g="${esc(g.title)}"` : ""}>
+        <div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotImg(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}<span class="badge">In progress</span></div>
+        ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>
+        <div class="gal">${g.gallery.map(([src, cap], i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show screenshot: ${esc(cap)}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(small(src))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div>` : ""}
+      </div>
       <div>
         <p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p>
         <h3>${esc(g.title)}</h3>
-        <p class="desc">${esc(descOf(g))}</p>
+        ${splitDesc(descOf(g))}
+        ${g.play ? linkHTML(g) : ""}
         <div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
-        ${g.gallery ? `<div class="gal">${g.gallery.map(([src, cap], i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show screenshot: ${esc(cap)}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
-        ${linkHTML(g)}
+        ${g.play ? "" : linkHTML(g)}
         <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       </div>
     </article>`;
@@ -639,16 +675,16 @@ const setShot = (title, i) => {
   const n = g.gallery.length; i = (i + n) % n; shotI[title] = i;
   const media = [...document.querySelectorAll(".media[data-g]")].find(m => m.dataset.g === title); if (!media) return;
   const [src, cap] = g.gallery[i], img = media.querySelector("img");
-  img.style.opacity = .35; const pre = new Image(); pre.onload = pre.onerror = () => { img.src = src; img.alt = cap; img.style.opacity = 1; }; pre.src = src;
-  media.querySelector(".cap").textContent = cap;
-  media.querySelector(".mnav span").textContent = `${i + 1}/${n}`;
+  img.style.opacity = .35; const pre = new Image(); pre.onload = pre.onerror = () => { if (shotI[title] !== i) return; img.srcset = pre.srcset; img.src = src; img.alt = cap; img.style.opacity = 1; }; pre.sizes = img.sizes; pre.srcset = `${small(src)} 640w, ${src} 1400w`; pre.src = src;
+  media.closest(".shots").querySelector(".cap").textContent = cap;
+  media.closest(".shots").querySelector(".mnav span").textContent = `${i + 1}/${n}`;
   media.closest(".feat").querySelectorAll(".gal button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
 };
 document.addEventListener("click", e => {
   const t = e.target.closest(".gal button");
   if (t) { setShot(t.dataset.g, +t.dataset.i); return; }
   const s = e.target.closest(".mnav button");
-  if (s) { const m = s.closest(".media"); setShot(m.dataset.g, (shotI[m.dataset.g] || 0) + +s.dataset.step); }
+  if (s) { const m = s.closest(".shots"); setShot(m.dataset.g, (shotI[m.dataset.g] || 0) + +s.dataset.step); }
 });
 document.addEventListener("keydown", e => {
   const m = e.target.closest && e.target.closest(".media[data-g]"); if (!m) return;
@@ -687,16 +723,23 @@ $("padA").onclick = () => goSec(cur + 1);
 $("padB").onclick = () => goSec(0);
 document.querySelector('[data-go="home"]').addEventListener("click", e => { e.preventDefault(); goSec(0); });
 document.querySelectorAll('.ctas [data-go]').forEach(el => el.addEventListener("click", e => { e.preventDefault(); goSec(SECS.findIndex(s => s[0] === el.dataset.go)); }));
-const secIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { cur = SECS.findIndex(s => s[0] === en.target.id); padShow(); } }, {rootMargin: "-45% 0px -50% 0px"});
+const secIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { cur = SECS.findIndex(s => s[0] === en.target.id); document.body.dataset.sec = en.target.id; padShow(); } }, {rootMargin: "-45% 0px -50% 0px"});
 SECS.forEach(([id]) => secIO.observe($(id)));
 
+/* ---------- top bar: slides away going down, comes back going up ---------- */
+{ const bar = document.querySelector(".top"); let last = scrollY;
+  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - last) < 6) return; bar.classList.toggle("away", y > last && y > 120); last = y; }, {passive: true}); }
+
 /* ---------- the fighter ---------- */
+const touch = matchMedia("(hover: none)").matches; let lastLook = -1e9;
+if (touch) $("hintVerb").textContent = "Tap";
 const hero = $("home"), canvas = $("stage"), bubble = $("bubble");
 let nx = 0, ny = 0, heroOn = true;
 addEventListener("pointermove", e => { setLook(e.clientX, e.clientY); }, {passive: true});
 addEventListener("touchmove", e => { const t = e.touches[0]; if (t) setLook(t.clientX, t.clientY); }, {passive: true});
 let headScreen = {x: innerWidth / 2, y: innerHeight * .35};
 function setLook(x, y) {
+  lastLook = performance.now();
   nx = Math.max(-1, Math.min(1, (x - headScreen.x) / (innerWidth * .45)));
   ny = Math.max(-1, Math.min(1, (y - headScreen.y) / (innerHeight * .45)));
 }
@@ -889,9 +932,10 @@ if (useFrames) {
   const setWorldQ = (b, wq) => { b.parent.getWorldQuaternion(qA); b.quaternion.copy(qA.invert().multiply(wq)); b.updateMatrixWorld(true); };
   const rotWorld = (b, y, x) => { b.getWorldQuaternion(qB); eul.set(x, y, 0); qC.setFromEuler(eul); setWorldQ(b, qC.multiply(qB)); };
   const aimWorld = (b, child, dir) => { b.getWorldPosition(vA); child.getWorldPosition(vB); vB.sub(vA).normalize(); qC.setFromUnitVectors(vB, dir.clone().normalize()); b.getWorldQuaternion(qB); setWorldQ(b, qC.multiply(qB)); };
+  if (!AVATAR_GLB) canvas.classList.add("ready");
   if (AVATAR_GLB) {
     hips.visible = false; root.children.forEach(c => { if (c !== shadow) c.visible = false; });
-    const showFallback = () => { hips.visible = true; root.children.forEach(c => c.visible = true); };
+    const showFallback = () => { canvas.classList.add("ready"); hips.visible = true; root.children.forEach(c => c.visible = true); };
     const s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js";
     s.onerror = showFallback;
@@ -920,7 +964,7 @@ if (useFrames) {
           side: {L: S(1, pick(/^upperarm_l$/i, /^(mixamorig:)?leftarm$/i), pick(/^lowerarm_l$/i, /^(mixamorig:)?leftforearm$/i), pick(/^hand_l$/i, /^(mixamorig:)?lefthand$/i)),
                  R: S(-1, pick(/^upperarm_r$/i, /^(mixamorig:)?rightarm$/i), pick(/^lowerarm_r$/i, /^(mixamorig:)?rightforearm$/i), pick(/^hand_r$/i, /^(mixamorig:)?righthand$/i))}};
         rg.rest = skinned.skeleton.bones.map(b => [b, b.quaternion.clone()]);
-        root.add(custom);
+        root.add(custom); canvas.classList.add("ready");
         return;
       }
       rg = rigAvatar(T, src, Object.assign({texture: src.material.map}, AVATAR_JOINTS || {}));
@@ -933,7 +977,7 @@ if (useFrames) {
       const ol = new T.SkinnedMesh(rg.geo, olMat); ol.bind(rg.skeleton);
       sm.frustumCulled = ol.frustumCulled = false;
       custom = new T.Group(); custom.add(sm); custom.add(ol); custom.scale.setScalar(2.35);
-      root.add(custom);
+      root.add(custom); canvas.classList.add("ready");
     }, undefined, showFallback);
     document.head.appendChild(s);
   }
@@ -954,13 +998,14 @@ if (useFrames) {
     punchSide = -punchSide; punch = {side: punchSide, t: (performance.now() - t0) / 1000};
     lineI = (lineI % (LINES.length - 1)) + 1; say(LINES[lineI], 1300);
   });
-  setTimeout(() => say(LINES[0] + " Click me.", 2600), 700);
+  setTimeout(() => say(LINES[0] + (touch ? " Tap me." : " Click me."), 2600), 700);
 
   const headWorld = new T.Vector3();
   const frame = now => {
     requestAnimationFrame(frame);
     if (!heroOn || document.hidden) return;
     const t = (now - t0) / 1000;
+    if (touch && !reduce && now - lastLook > 2500) { nx = Math.sin(t * .55) * .55; ny = Math.sin(t * .37) * .2; }   /* no cursor on phones: he looks around */
     yaw += (nx * .75 - yaw) * .12; pitch += (ny * .42 - pitch) * .12;
     const bounce = reduce ? 0 : Math.abs(Math.sin(t * 2.6)) * .045;
     hips.position.y = .88 + bounce; hips.rotation.z = reduce ? 0 : Math.sin(t * 1.3) * .03;
