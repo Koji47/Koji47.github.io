@@ -102,6 +102,9 @@ button{font:inherit}
 .btn-red::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1;transition:transform .2s}
 .btn-red:hover::before{transform:scale(1.04) rotate(1deg)}
 body[data-view=game-dev] .btn-red[data-v]{display:inline-flex}
+body[data-view=game-dev] .btn-ink{color:var(--ink);padding:0 0 9px;min-height:2.75rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23141416'/%3E%3Cpath d='M30 11 C 120 9, 250 10, 380 11' stroke='%23F2EBDD' stroke-width='.8' opacity='.5' fill='none'/%3E%3Cpath d='M60 16 C 160 14, 280 16, 370 14' stroke='%23F2EBDD' stroke-width='.6' opacity='.45' fill='none'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat}
+body[data-view=game-dev] .btn-ink::before{display:none}body[data-view=game-dev] .btn-ink:hover{color:var(--red)}
+body[data-view=game-dev] .btn-red{order:-1;font-size:1.125rem;padding:0 2rem;min-height:3.75rem}
 .btn-line{display:inline-flex;align-items:center;min-height:3.375rem;text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif;padding-bottom:4px;background-position:0 78%;background-size:100% 0.5rem}
 .hero .stage{position:relative;min-height:33.75rem}
 .scape{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%)}
@@ -130,7 +133,7 @@ body[data-view=game-dev] .btn-red[data-v]{display:inline-flex}
   .hero .copy{padding:5.5rem var(--gut) 0;gap:.8rem}
   .hero h1{font-size:clamp(3.4rem,16.5vw,6rem)}
   .hero .statement{font-size:1.125rem;max-width:36ch}
-  .hero .ctas{margin-top:0;gap:.6rem .7rem}.btn-ink,.btn-red,.btn-line{font-size:.9rem;min-height:3rem}.btn-ink,.btn-red{padding-inline:.95rem}
+  .hero .ctas{margin-top:0;gap:.6rem .7rem}.btn-ink,.btn-red,.btn-line{font-size:.9rem;min-height:3rem}.btn-ink,.btn-red{padding-inline:.95rem}body[data-view=game-dev] .btn-red{font-size:1rem;padding:0 1.2rem;min-height:3.25rem}
   .hero .stage{min-height:0;height:clamp(360px,56svh,560px)}
   .enso{width:min(84%,340px,48svh);top:46%}
   .hint{bottom:2%;font-size:.875rem}
@@ -207,34 +210,36 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .sec-title p{margin:0;font-size:1.0625rem;opacity:.82;grid-row:1}
 .sec-title p{grid-column:2}
 @media(max-width:760px){.sec-title{grid-template-columns:1fr}.sec-title p{grid-column:1;grid-row:auto}}
-.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:start;padding-block:clamp(1.875rem,4.5vw,3.5rem)}
-.feat+.feat{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 200 2, 420 7, 640 4 S 900 6, 1000 4' stroke='%23F2EBDD' stroke-width='1.6' fill='none' opacity='.35'/%3E%3C/svg%3E") top/100% 0.625rem no-repeat}
-.feat:nth-child(even) .shots{order:2}
-.feat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-.media{position:relative;aspect-ratio:16/9;background:#1c1c20;touch-action:pan-y}
+.in{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.feat{padding-bottom:clamp(4.5rem,8vw,8rem)}
+.stagewide{position:relative;overflow:hidden}
+.inktop,.inkmass{position:absolute;left:0;width:100%;pointer-events:none;overflow:visible;display:block}
+.inktop{top:-1px;height:clamp(16px,2.6vw,48px)}
+.inkmass{bottom:-1px;height:34%}
+.head{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19.5rem);gap:1rem 2rem;align-items:end;margin-top:calc(clamp(3.25rem,7.4vw,7.25rem)*-1.02)}
+.media{position:relative;aspect-ratio:16/9;max-height:88svh;width:100%;background:#1c1c20;touch-action:pan-y;outline-offset:-10px}
+.media img{object-position:50% 2%}
 .media img.fit{object-fit:contain}
-.media::after{content:"";position:absolute;inset:-6px;border:3px solid var(--paper);filter:url(#rough);pointer-events:none;opacity:.9}
+@media(min-width:861px){.feat h3{white-space:nowrap}.feat:nth-child(3) .inkmass{height:21%}.feat:nth-child(3) .head{margin-top:-3.6rem}}
 .media>img,.media>video,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
 .media .a{mix-blend-mode:multiply}
-.badge{position:absolute;top:0.875rem;left:0.875rem;z-index:2;padding:6px 0.75rem;color:var(--paper);font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;transform:rotate(-4deg)}
-.badge::before{content:"";position:absolute;inset:0;background:var(--red);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px var(--paper);filter:url(#rough2);z-index:-1}
-.capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-top:1.1rem;min-height:3.2rem}
+.capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;min-height:3.2rem}
 .cap{margin:0;font-size:.95rem;line-height:1.5;opacity:.85}
 .mnav{display:flex;align-items:center;gap:.4rem;flex:none}
 .mnav button{position:relative;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--ink);font-weight:700;font-size:1.125rem;cursor:pointer}
 .mnav button::before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:50%;filter:url(#rough2);z-index:-1}
 .mnav button:hover::before{background:var(--red)}.mnav button:hover{color:var(--paper)}
 .mnav span{font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;color:var(--paper);min-width:2.125rem;text-align:center}
-.vbtn{position:absolute;right:.7rem;bottom:.7rem;z-index:3;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--paper);cursor:pointer;isolation:isolate;display:grid;place-items:center}
+.vbtn{position:absolute;right:calc(max(0px,(100vw - var(--wrap))/2) + var(--gut));bottom:22%;z-index:3;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--paper);cursor:pointer;isolation:isolate;display:grid;place-items:center}
 .vbtn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);opacity:.86;filter:url(#rough2);z-index:-1}
 .vbtn:hover::before{background:var(--red);opacity:1}.vbtn svg{width:1rem;height:1rem;display:block}
 .gal .mv::before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:.55rem solid transparent;border-left:.85rem solid var(--paper);border-right:0;z-index:1;filter:drop-shadow(0 0 3px #000)}
 .built{margin:0 0 1.2rem;max-width:62ch}
 .built summary{cursor:pointer;font:700 1rem "Zen Kaku Gothic New",sans-serif;list-style:none;display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem}
 .built summary::-webkit-details-marker{display:none}
-.built summary::before{content:"";width:.8rem;height:.8rem;background:#E46B5E;filter:url(#rough2);transition:transform .2s}
+.built summary::before{content:"";width:.8rem;height:.8rem;background:var(--paper);filter:url(#rough2);transition:transform .2s}
 .built[open] summary::before{transform:rotate(45deg)}
-.built summary:hover{color:#E46B5E}
+.built summary:hover{text-decoration:underline;text-underline-offset:.3em}
 .built ul{margin:.3rem 0 .9rem;padding:0;list-style:none;display:grid;gap:.55rem}
 .built li{padding-left:1.4rem;position:relative;opacity:.9}
 .built li::before{content:"";position:absolute;left:0;top:.75em;width:.8rem;height:3px;background:var(--paper);opacity:.6;filter:url(#rough2)}
@@ -242,10 +247,11 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .built th,.built td{text-align:left;padding:.45rem .6rem .45rem 0;border-bottom:1px solid rgba(242,235,221,.22);vertical-align:top}
 .built th{font-weight:700;font-size:.8125rem;opacity:.7}.built td:nth-child(n+2),.built th:nth-child(n+2){text-align:right;padding-right:0;padding-left:.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .built p{margin:0;opacity:.9}
-.feat h3{font-size:clamp(2.75rem,5vw,4.5rem)}
-.feat .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:#E46B5E;margin:0 0 0.5rem}
-.feat .lead{margin:.875rem 0 .7rem;font-size:1.375rem;line-height:1.45;font-weight:500}
-.feat .desc{margin:0 0 1.25rem;opacity:.85;max-width:62ch}
+.feat h3{font-size:clamp(3.25rem,7.4vw,7.25rem);line-height:1;margin:0}
+.feat .meta{font:700 .9375rem/1.4 "Zen Kaku Gothic New",sans-serif;margin:0 0 .35rem;opacity:.85}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);margin-top:clamp(2rem,3.4vw,3.25rem)}
+.feat .lead{margin:0 0 .9rem;font-size:clamp(1.375rem,2.1vw,2rem);line-height:1.35;font-weight:700}
+.feat .desc{margin:0 0 1.5rem;opacity:.88;max-width:58ch;font-size:1.0938rem}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem 1.375rem;margin:0 0 1.125rem;font-size:0.9375rem}
 .facts span{display:flex;flex-direction:column}.facts b{font:700 0.7812rem "Zen Kaku Gothic New",sans-serif;opacity:.6}
 .tags{font:500 0.8438rem/1.7 "Zen Kaku Gothic New",sans-serif;opacity:.7}
@@ -255,21 +261,20 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .links a.play{position:relative;color:var(--paper);background:none;padding:0.625rem 1.375rem}
 .links a.play::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1}
 .gal::-webkit-scrollbar{display:none}
-.gal{scrollbar-width:none;display:flex;gap:.7rem;overflow-x:auto;margin:.4rem 0 0;padding:6px 4px 0.5rem;scroll-snap-type:x mandatory}
-.gal button{position:relative;flex:none;width:6.25rem;aspect-ratio:16/9;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
+.gal{scrollbar-width:none;display:flex;gap:.9rem;overflow-x:auto;margin:1.4rem 0 0;padding:6px 4px 0.5rem;scroll-snap-type:x mandatory}
+.gal button{position:relative;flex:1 0 8.5rem;max-width:14rem;aspect-ratio:16/9;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
 .gal button::after{content:"";position:absolute;inset:-3px;border:2px solid var(--paper);filter:url(#rough2)}
 .gal button[aria-current=true],.gal button:hover{opacity:1}
-.gal button[aria-current=true]::after{border-color:#E46B5E;border-width:3px}
+.gal button[aria-current=true]::after{border-width:4px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:861px) and (min-height:620px){.shots{position:sticky;top:2rem}}
-@media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:1.1rem;padding-block:2.4rem}.feat:nth-child(even) .shots{order:0}.feat .lead{font-size:1.125rem}.gal button{width:5.4rem}}
+@media(max-width:860px){.media{aspect-ratio:4/3.3}.inkmass{height:27%}.head{grid-template-columns:1fr;margin-top:-2.1rem;gap:.9rem}.feat h3{font-size:clamp(2.9rem,14.4vw,5.5rem)}.body{grid-template-columns:1fr;gap:1.4rem}.gal{margin-top:.6rem}.gal button{flex:none;width:6.6rem}.vbtn{bottom:30%}.feat{padding-bottom:4rem}}
 </style>
 <svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 38 C 90 30, 160 46, 260 36 C 360 26, 420 44, 540 34 C 650 24, 720 48, 840 36 C 950 26, 1040 42, 1120 30 C 1160 24, 1190 32, 1200 30 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/><path d="M40 26 C 200 18, 380 24, 520 20" stroke="#141416" stroke-width="2" fill="none" opacity=".5" filter="url(#rough)"/></svg>
 <section class="dark" id="work" aria-label="Now making">
   <div class="wrap">
     <div class="sec-title"><h2>Now making</h2><p data-v="game-dev">Three games I'm building on my own, from the code to the look.</p><p data-v="software-dev">Three games I'm building on my own. Under the hood they're serious software: networking, deterministic simulation and tooling.</p><div class="sw stroke-red rough" aria-hidden="true"></div></div>
-    <div id="featList"></div>
   </div>
+  <div id="featList"></div>
 </section>
 <svg class="edge btm" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 34 C 120 44, 220 26, 330 36 C 450 46, 560 24, 680 34 C 800 44, 900 28, 1010 38 C 1100 46, 1160 34, 1200 38 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/></svg>
 
@@ -281,7 +286,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.75rem,5vw,4.5rem)}
 .item{padding:1.625rem 0 1.875rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 80 3, 200 6, 320 5 S 520 4, 598 7 C 560 10, 420 8, 300 9 S 80 10, 2 7Z' fill='%23141416'/%3E%3C/svg%3E") top/100% 0.5625rem no-repeat}
 .item h3{font-size:clamp(1.875rem,3vw,2.5rem)}
-.item .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:var(--red);margin:0 0 6px}
+.item .meta{font:700 .875rem "Zen Kaku Gothic New",sans-serif;color:var(--wash2);margin:0 0 6px}
 .item p{margin:0.625rem 0 0.875rem}
 .mini{margin-top:clamp(1.5rem,3vw,2.5rem)}
 .mini h3{font-size:1.875rem;margin-bottom:.8rem}
@@ -330,7 +335,7 @@ body[data-view=software-dev] .skg .sw2{order:-1}
 </style>
 <section class="me" id="me" aria-label="About me">
   <div class="wrap">
-    <div class="sec-title"><h2>A bit more about me</h2><p>The person behind the projects.</p><div class="sw stroke-red rough" aria-hidden="true"></div></div>
+    <div class="sec-title"><h2>A bit more about me</h2><p>The person behind the projects.</p><div class="sw stroke-ink rough" aria-hidden="true"></div></div>
     <div class="facts4 wash-band">
       <div class="fact"><div class="ico" data-icon="glove"></div><h3>Muay Thai</h3><p>I train Muay Thai and teach it to others, which is where most of my patience comes from. It's also why my first full-stack app, Strikers, is all about kicks and punches.</p></div>
       <div class="fact"><div class="ico" data-icon="brush"></div><h3>Art, then code</h3><p>I could build worlds that looked right, but kept having ideas I couldn't make without code. That gap held me back, so I learned to close it.</p></div>
@@ -450,7 +455,7 @@ const GAMES = [
    tags:["Unreal Engine 5","C++","Blueprints","Procedural generation","Gameplay systems","Art direction","Environment kit"],
    jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-clip.webp",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
-   gallery:[["vid/overkill.mp4","Real gameplay from the browser version, in Overkill mode","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
+   gallery:[["vid/overkill.mp4","Real gameplay from the browser version, HUD hidden","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
   {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity 6",
    genre:"Auto battler", platform:"PC", role:"Design and programming", team:"Solo project", length:"Playable prototype",
    desc:"An auto battler with an anime streak. Buy creatures from the shop, merge copies to level them up, dress them in gear, then watch your team fight for itself. Win 12 fights before you lose 3 lives. There are 12 fighters in four factions, and factions give no set bonuses, so mixing your team is a real choice. The art is a first pass, made with AI tools driving Blender and vector scripts.",
@@ -671,7 +676,7 @@ const linkHTML = (g, cls) => {
 };
 /* every screenshot has a 640px copy for phones and thumbnails: name.webp and name-s.webp */
 const small = src => src.replace(/\.webp$/, "-s.webp");
-const shotImg = ([src, cap]) => `<img src="${esc(src)}" srcset="${esc(small(src))} 640w, ${esc(src)} 1400w" sizes="(max-width:860px) 92vw, 48vw" alt="${esc(cap)}" loading="lazy" decoding="async">`;
+const shotImg = ([src, cap]) => `<img src="${esc(src)}" srcset="${esc(small(src))} 640w, ${esc(src)} 1400w" sizes="100vw" alt="${esc(cap)}" loading="lazy" decoding="async">`;
 /* wide or tall art sheets are shown whole instead of cropped */
 document.addEventListener("load", e => { const i = e.target; if (i.tagName === "IMG" && i.closest(".media")) { const r = i.naturalWidth / i.naturalHeight; i.classList.toggle("fit", r > 2.1 || r < 1.4); } }, true);
 const mov = src => /\.mp4$/.test(src);
@@ -687,25 +692,25 @@ const wireClips = root => root.querySelectorAll("video:not([data-w])").forEach(v
 document.addEventListener("click", e => { const b = e.target.closest(".vbtn"); if (!b) return; const v = b.parentElement.querySelector("video"); if (v.paused) { delete v.dataset.off; vplay(v); } else { v.dataset.off = 1; v.pause(); } });
 const builtHTML = g => !g.built ? "" : `<details class="built"${view === "software-dev" ? " open" : ""}><summary>How it's built</summary><ul>${g.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${g.table ? `<table><thead><tr>${g.table.head.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p>${esc(g.table.note)}</p>` : ""}</details>`;
 const splitDesc = d => { const k = d.indexOf(". ") + 1; return k ? `<p class="lead">${esc(d.slice(0, k))}</p><p class="desc">${esc(d.slice(k + 1))}</p>` : `<p class="lead">${esc(d)}</p>`; };
+/* the black ink that tears each picture into the page, and pools under the title */
+const INK_TOP = '<svg class="inktop" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 -30 L1220 -30 L1220 16 C 1080 26, 980 10, 840 19 C 700 28, 600 12, 460 20 C 330 27, 200 11, 90 19 C 50 22, 10 16, -20 18Z" fill="#141416" filter="url(#rough)"/></svg>';
+const INK_MASS = '<svg class="inkmass" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 230 L-20 52 C 60 34, 150 62, 260 44 C 380 26, 470 60, 560 66 C 660 72, 700 92, 790 98 C 900 106, 1000 92, 1220 104 L1220 230Z" fill="#141416" filter="url(#rough)"/><path d="M40 30 C 170 14, 330 30, 520 40 C 600 44, 650 70, 700 98" stroke="#141416" stroke-width="3" fill="none" opacity=".75" filter="url(#rough)"/></svg>';
 const drawFeat = () => {
   for (const k in shotI) delete shotI[k];
   $("featList").innerHTML = featured().map(g => {
     const facts = [["Role", g.role], ["Team", g.team], ["Platform", g.platform], ["Stage", g.length]].filter(x => x[1]);
     return `<article class="feat">
       <div class="shots"${g.gallery ? ` data-g="${esc(g.title)}"` : ""}>
-        <div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}<span class="badge">In progress</span></div>
-        ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>
-        <div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div>` : ""}
+        <div class="stagewide"><div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}</div>${INK_TOP}${INK_MASS}</div>
+        <div class="in head"><div class="name"><p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p><h3>${esc(g.title)}</h3></div>
+          ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>` : ""}</div>
+        ${g.gallery ? `<div class="in"><div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div></div>` : ""}
       </div>
-      <div>
-        <p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p>
-        <h3>${esc(g.title)}</h3>
-        ${splitDesc(descOf(g))}
-        ${g.play ? linkHTML(g) : ""}
-        ${builtHTML(g)}
-        <div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
-        ${g.play ? "" : linkHTML(g)}
-        <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="in body">
+        <div>${splitDesc(descOf(g))}${linkHTML(g)}</div>
+        <div><div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
+          ${builtHTML(g)}
+          <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
       </div>
     </article>`;
   }).join("");
