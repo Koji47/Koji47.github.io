@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#F2EBDD">
 <title>Chu-long Lam</title>
 <meta name="description" content="Chu-long Lam, game developer and tester in London. Games in Unreal and Unity, plus software projects in TypeScript, React and Java.">
+<link rel="canonical" href="https://koji47.github.io/">
+<link rel="preload" href="models/boxer.glb" as="fetch" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Chu-long Lam","url":"https://koji47.github.io/","jobTitle":"Game developer","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://github.com/Koji47","https://www.linkedin.com/in/chulong-lam/"],"knowsAbout":["Unreal Engine","Unity","C++","C#","TypeScript","React","Java","Software testing"]}</script>
+<script>document.documentElement.classList.add("js");</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://koji47.github.io/">
 <meta property="og:title" content="Chu-long Lam · Game developer and tester">
@@ -38,7 +42,7 @@ button{font:inherit}
 .label{font:700 0.8125rem/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.02em}
 :focus-visible{outline:2px dashed var(--red);outline-offset:4px}
 .rough{filter:url(#rough)}
-.btn-ink,.hint,.bubble,.links a.play,.mnav button,.ab button,.pad,.views,.seal,.badge,.pad .scr{isolation:isolate}
+.btn-ink,.btn-red,.jump,.hint,.bubble,.links a.play,.mnav button,.ab button,.pad,.views,.seal,.badge,.pad .scr{isolation:isolate}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* brush strokes as reusable backgrounds */
@@ -63,9 +67,17 @@ button{font:inherit}
 .views::before{content:"";position:absolute;inset:0;background:var(--paper);border:2px solid var(--ink);filter:url(#rough);z-index:-1}
 .views a{position:relative;text-decoration:none;font:700 0.9375rem "Zen Kaku Gothic New",sans-serif;padding:2px 2px 6px;white-space:nowrap}
 .views a[aria-current=true]{background-position:0 100%;background-size:100% 7px}
+.jump{position:relative;display:flex;gap:1.35rem;margin-left:auto;padding:.5rem 1.125rem .625rem}
+.jump::before{content:"";position:absolute;inset:0;background:var(--paper);border:2px solid var(--ink);filter:url(#rough);z-index:-1}
+.jump a{text-decoration:none;font:700 .9375rem "Zen Kaku Gothic New",sans-serif;padding:2px 2px 6px}
+.jump a:hover{color:var(--red)}
+@media(max-width:760px){.jump{display:none}}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--ink);color:var(--paper);padding:.8rem 1.2rem}.skip:focus{left:1rem;top:1rem}
 </style>
+<a class="skip" href="#work">Skip to my work</a>
 <header class="top">
   <a class="seal" href="#home" data-go="home" aria-label="Back to top">CL</a>
+  <nav class="jump" aria-label="Sections"><a href="#work" data-go="work">Work</a><a href="#me" data-go="me">About</a><a href="#contact" data-go="contact">Contact</a></nav>
   <nav class="views" aria-label="Show my work for">
     <a href="#game-dev" data-view="game-dev" class="stroke-red">Game dev</a>
     <a href="#software-dev" data-view="software-dev" class="stroke-red">Software</a>
@@ -82,14 +94,19 @@ button{font:inherit}
 .hero h1 span{display:block;white-space:nowrap}
 .hero .under{width:min(23.75rem,80%);height:1.25rem;margin-top:-6px;background-size:100% 100%}
 .hero .statement{font-size:clamp(1.25rem,1.9vw,1.5625rem);line-height:1.5;margin:0;max-width:30ch}
-.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1.375rem;margin-top:4px}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;margin-top:4px}
 .btn-ink{position:relative;display:inline-flex;align-items:center;min-height:3.375rem;padding:0 1.875rem;color:var(--paper);text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif}
 .btn-ink::before{content:"";position:absolute;inset:0;background:var(--ink);filter:url(#rough);z-index:-1;transition:transform .2s}
 .btn-ink:hover::before{transform:scale(1.04) rotate(-1deg)}
+.btn-red{position:relative;align-items:center;min-height:3.375rem;padding:0 1.6rem;color:var(--paper);text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif}
+.btn-red::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1;transition:transform .2s}
+.btn-red:hover::before{transform:scale(1.04) rotate(1deg)}
+body[data-view=game-dev] .btn-red[data-v]{display:inline-flex}
 .btn-line{display:inline-flex;align-items:center;min-height:3.375rem;text-decoration:none;font:700 1rem "Zen Kaku Gothic New",sans-serif;padding-bottom:4px;background-position:0 78%;background-size:100% 0.5rem}
 .hero .stage{position:relative;min-height:33.75rem}
 .scape{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 48% at 50% 52%,#000 66%,transparent 100%)}
 .enso{position:absolute;left:50%;top:45%;width:min(78%,max(61svh,366px));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg)}
+#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y;opacity:0;transition:opacity .5s}
 #stage.ready{opacity:1}
 .hint{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%) rotate(-2deg);z-index:2;margin:0;color:var(--paper);padding:0.5625rem 1.25rem;white-space:nowrap;pointer-events:none}
@@ -99,13 +116,21 @@ button{font:inherit}
 .bubble.on{opacity:1}
 .bubble::after{content:"";position:absolute;left:1.5rem;bottom:-0.75rem;border:0.5rem solid transparent;border-top:0.75rem solid var(--ink);border-bottom:0}
 .fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;width:80%}
+@media(prefers-reduced-motion:no-preference){
+  .js .enso .brush{stroke-dasharray:1.02;stroke-dashoffset:1.02;animation:paint 1.15s .15s cubic-bezier(.5,.05,.2,1) forwards}
+  .js .enso path:not(.brush),.js .enso g+g{opacity:0;animation:show .35s 1.15s forwards}
+  .js .enso g+g{animation-name:stamp;animation-duration:.28s;animation-delay:1.3s;transform-origin:165px 165px}
+  .js .sw,.js .hero .under{clip-path:inset(-20px 100% -20px -10px);transition:clip-path .9s cubic-bezier(.5,.05,.2,1)}
+  .js .sw.seen,.js .hero .under.seen{clip-path:inset(-20px -10px -20px -10px)}
+}
+@keyframes paint{to{stroke-dashoffset:0}}@keyframes show{to{opacity:.55}}@keyframes stamp{0%{opacity:0;transform:scale(1.7)}100%{opacity:1;transform:none}}
 .turnimg{position:absolute;left:50%;bottom:6%;height:88%;transform:translateX(-50%);display:none}
 @media(max-width:860px) and (max-aspect-ratio:11/10){
   .hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-height:0}
   .hero .copy{padding:5.5rem var(--gut) 0;gap:.8rem}
   .hero h1{font-size:clamp(3.4rem,16.5vw,6rem)}
   .hero .statement{font-size:1.125rem;max-width:36ch}
-  .hero .ctas{margin-top:0}
+  .hero .ctas{margin-top:0;gap:.6rem .7rem}.btn-ink,.btn-red,.btn-line{font-size:.9rem;min-height:3rem}.btn-ink,.btn-red{padding-inline:.95rem}
   .hero .stage{min-height:0;height:clamp(360px,56svh,560px)}
   .enso{width:min(84%,340px,48svh);top:46%}
   .hint{bottom:2%;font-size:.875rem}
@@ -115,12 +140,12 @@ button{font:inherit}
 </style>
 <section class="hero" id="home" aria-label="Chu-long Lam">
   <div class="copy">
-    <p class="handle label"><i></i>@koji47 · London</p>
+    <p class="handle label"><i></i><span data-v="game-dev">Open to junior game dev roles, London or remote</span><span data-v="software-dev">Open to junior dev and tester roles, London or remote</span></p>
     <h1><span>Chu-long</span><span>Lam</span></h1>
     <div class="under stroke-red rough" aria-hidden="true"></div>
     <p class="statement" data-v="game-dev">I make games in Unreal and Unity, from the code underneath to the art on top. I also playtest other studios' games before they ship.</p>
     <p class="statement" data-v="software-dev">I build and test software, and make my own games in Unreal and Unity.</p>
-    <div class="ctas"><a class="btn-ink" href="#work" data-go="work">See my work</a><a class="btn-line stroke-red" href="#contact" data-go="contact">Get in touch</a></div>
+    <div class="ctas"><a class="btn-ink" href="#work" data-go="work">See my work</a><a class="btn-red" data-v="game-dev" href="https://koji47.github.io/overkill/">▶ Play Overkill</a><a class="btn-line stroke-red" href="#contact" data-go="contact">Get in touch</a></div>
   </div>
   <div class="stage">
     <svg class="scape" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -137,13 +162,14 @@ button{font:inherit}
     </svg>
     <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
       <g filter="url(#rough)">
-        <path d="M100 18 C 150 16, 186 54, 184 102 C 182 150, 144 184, 98 182 C 52 180, 18 146, 20 100 C 22 66, 42 38, 70 26" fill="none" stroke="#141416" stroke-width="15" stroke-linecap="round" opacity=".92"/>
+        <path class="brush" pathLength="1" d="M100 18 C 150 16, 186 54, 184 102 C 182 150, 144 184, 98 182 C 52 180, 18 146, 20 100 C 22 66, 42 38, 70 26" fill="none" stroke="#141416" stroke-width="15" stroke-linecap="round" opacity=".92"/>
         <path d="M110 24 C 156 28, 178 66, 176 104 C 172 146, 140 174, 100 175" fill="none" stroke="#F2EBDD" stroke-width="2" opacity=".55"/>
         <path d="M62 34 C 40 48, 28 74, 28 100 C 28 140, 58 172, 96 176" fill="none" stroke="#F2EBDD" stroke-width="1.4" opacity=".5"/>
       </g>
       <g filter="url(#rough2)"><rect x="150" y="150" width="30" height="30" fill="#B21E14" transform="rotate(8 165 165)"/><text x="165" y="171" text-anchor="middle" font-family="Reggae One, sans-serif" font-size="15" fill="#F2EBDD" transform="rotate(8 165 165)">CL</text></g>
     </svg>
-    <canvas id="stage" aria-label="An inked 3D cartoon of Chu-long in Muay Thai gear. He watches your cursor. Click or tap to make him punch."></canvas>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <canvas id="stage" role="button" tabindex="0" aria-label="An inked 3D cartoon of Chu-long in boxing gloves. He watches your cursor. Press to make him throw a jab, cross, hook combination."></canvas>
     <img class="turnimg" id="turnimg" alt="Chu-long, looking towards your cursor">
     <p class="fallback" id="fallback">Your browser can't show the 3D fighter, but the rest of the site is below.</p>
     <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
@@ -154,9 +180,9 @@ button{font:inherit}
 <style>
 [data-v]{display:none}
 body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=software-dev]{display:revert}
-.hello{position:relative;height:210vh}
+.hello{position:relative;height:180vh}
 .hello .pin{position:sticky;top:0;height:100svh;display:grid;align-items:center}
-.reveal{font-size:clamp(1.4rem,min(3vw,5svh),3.1rem);line-height:1.42;font-weight:700;max-width:35ch;margin:0;text-wrap:wrap}
+.reveal{font-size:clamp(1.4rem,min(3.1vw,5.4svh),3.25rem);line-height:1.42;font-weight:700;max-width:46ch;margin:0;text-wrap:wrap}
 .reveal .w{opacity:.16;transition:opacity .3s}
 .reveal .w.lit{opacity:1}
 .reveal .ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .06em;filter:url(#rough2)}
@@ -165,6 +191,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .reveal .chip{font-size:.9em;padding:0 .1em .08em;background-position:0 95%;background-size:100% .28em}
 @media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:6rem 0}.reveal .w{opacity:1}}
 </style>
+<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
 <section class="hello" id="hello" aria-label="Hello">
   <div class="pin"><div class="wrap"><p class="reveal" id="reveal"></p></div></div>
 </section>
@@ -187,7 +214,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .media{position:relative;aspect-ratio:16/9;background:#1c1c20;touch-action:pan-y}
 .media img.fit{object-fit:contain}
 .media::after{content:"";position:absolute;inset:-6px;border:3px solid var(--paper);filter:url(#rough);pointer-events:none;opacity:.9}
-.media>img,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .18s}
+.media>img,.media>video,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
 .media .a{mix-blend-mode:multiply}
 .badge{position:absolute;top:0.875rem;left:0.875rem;z-index:2;padding:6px 0.75rem;color:var(--paper);font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;transform:rotate(-4deg)}
 .badge::before{content:"";position:absolute;inset:0;background:var(--red);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px var(--paper);filter:url(#rough2);z-index:-1}
@@ -198,9 +225,26 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .mnav button::before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:50%;filter:url(#rough2);z-index:-1}
 .mnav button:hover::before{background:var(--red)}.mnav button:hover{color:var(--paper)}
 .mnav span{font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;color:var(--paper);min-width:2.125rem;text-align:center}
+.vbtn{position:absolute;right:.7rem;bottom:.7rem;z-index:3;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--paper);cursor:pointer;isolation:isolate;display:grid;place-items:center}
+.vbtn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);opacity:.86;filter:url(#rough2);z-index:-1}
+.vbtn:hover::before{background:var(--red);opacity:1}.vbtn svg{width:1rem;height:1rem;display:block}
+.gal .mv::before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:.55rem solid transparent;border-left:.85rem solid var(--paper);border-right:0;z-index:1;filter:drop-shadow(0 0 3px #000)}
+.built{margin:0 0 1.2rem;max-width:62ch}
+.built summary{cursor:pointer;font:700 1rem "Zen Kaku Gothic New",sans-serif;list-style:none;display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem}
+.built summary::-webkit-details-marker{display:none}
+.built summary::before{content:"";width:.8rem;height:.8rem;background:#E46B5E;filter:url(#rough2);transition:transform .2s}
+.built[open] summary::before{transform:rotate(45deg)}
+.built summary:hover{color:#E46B5E}
+.built ul{margin:.3rem 0 .9rem;padding:0;list-style:none;display:grid;gap:.55rem}
+.built li{padding-left:1.4rem;position:relative;opacity:.9}
+.built li::before{content:"";position:absolute;left:0;top:.75em;width:.8rem;height:3px;background:var(--paper);opacity:.6;filter:url(#rough2)}
+.built table{width:100%;border-collapse:collapse;font-size:.9375rem;margin:.4rem 0 .7rem}
+.built th,.built td{text-align:left;padding:.45rem .6rem .45rem 0;border-bottom:1px solid rgba(242,235,221,.22);vertical-align:top}
+.built th{font-weight:700;font-size:.8125rem;opacity:.7}.built td:nth-child(n+2),.built th:nth-child(n+2){text-align:right;padding-right:0;padding-left:.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.built p{margin:0;opacity:.9}
 .feat h3{font-size:clamp(2.75rem,5vw,4.5rem)}
 .feat .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:#E46B5E;margin:0 0 0.5rem}
-.feat .lead{margin:.875rem 0 .7rem;font-size:1.25rem;line-height:1.5;font-weight:500}
+.feat .lead{margin:.875rem 0 .7rem;font-size:1.375rem;line-height:1.45;font-weight:500}
 .feat .desc{margin:0 0 1.25rem;opacity:.85;max-width:62ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem 1.375rem;margin:0 0 1.125rem;font-size:0.9375rem}
 .facts span{display:flex;flex-direction:column}.facts b{font:700 0.7812rem "Zen Kaku Gothic New",sans-serif;opacity:.6}
@@ -217,6 +261,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .gal button[aria-current=true],.gal button:hover{opacity:1}
 .gal button[aria-current=true]::after{border-color:#E46B5E;border-width:3px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:861px) and (min-height:620px){.shots{position:sticky;top:2rem}}
 @media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:1.1rem;padding-block:2.4rem}.feat:nth-child(even) .shots{order:0}.feat .lead{font-size:1.125rem}.gal button{width:5.4rem}}
 </style>
 <svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 38 C 90 30, 160 46, 260 36 C 360 26, 420 44, 540 34 C 650 24, 720 48, 840 36 C 950 26, 1040 42, 1120 30 C 1160 24, 1190 32, 1200 30 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/><path d="M40 26 C 200 18, 380 24, 520 20" stroke="#141416" stroke-width="2" fill="none" opacity=".5" filter="url(#rough)"/></svg>
@@ -238,13 +283,20 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .item h3{font-size:clamp(1.875rem,3vw,2.5rem)}
 .item .meta{font:700 0.8438rem "Zen Kaku Gothic New",sans-serif;color:var(--red);margin:0 0 6px}
 .item p{margin:0.625rem 0 0.875rem}
-@media(max-width:760px){.list{grid-template-columns:1fr}}
+.mini{margin-top:clamp(1.5rem,3vw,2.5rem)}
+.mini h3{font-size:1.875rem;margin-bottom:.8rem}
+.mini ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.75rem,5vw,4.5rem)}
+.mini li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:baseline;padding:.75rem 0;border-top:1.5px solid rgba(20,20,22,.22)}
+.mini b{font-size:1.0625rem}.mini li p{margin:0;font-size:.9688rem;color:var(--wash2);grid-column:1/-1}
+.mini .links{margin:0;gap:.2rem 1rem}
+@media(max-width:760px){.list,.mini ul{grid-template-columns:1fr}}
 </style>
 <section class="light" id="more" aria-label="Also made">
   <div class="wrap">
-    <div class="sec-title"><h2>Also made</h2><p>Earlier games, studio work and the software I built while training as a developer.</p><div class="sw stroke-ink rough" aria-hidden="true"></div></div>
+    <div class="sec-title"><h2>Also made</h2><p>Studio work, an earlier game and the software I built while training as a developer.</p><div class="sw stroke-ink rough" aria-hidden="true"></div></div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="list" id="moreList"></div>
+    <div class="mini" id="miniList"></div>
   </div>
 </section>
 
@@ -298,6 +350,8 @@ body[data-view=software-dev] .skg .sw2{order:-1}
 .contact h2{font-size:clamp(3.5rem,9.5vw,8.75rem);max-width:10ch}
 .contact .line{font-size:1.1875rem;max-width:44ch;margin:1.375rem 0 1.875rem;opacity:.9}
 .email{display:inline-flex;align-items:baseline;gap:1rem;flex-wrap:wrap;font:400 clamp(1.625rem,3.8vw,3.125rem)/1.2 "Reggae One",sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E") 0 100%/100% 0.75rem no-repeat;border:0;color:var(--paper);padding:0 0 0.625rem;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.6rem}.email{text-decoration:none}
+.copybtn{border:0;background:none;color:var(--paper);cursor:pointer;font:700 1rem "Zen Kaku Gothic New",sans-serif;min-height:2.75rem;padding:0;opacity:.85;text-decoration:underline;text-underline-offset:.3em}  .copybtn:hover{opacity:1;color:#E46B5E}
 .email small{font:700 0.875rem "Zen Kaku Gothic New",sans-serif;opacity:.75}
 .clinks{display:flex;gap:1.75rem;flex-wrap:wrap;margin-top:2.25rem}
 .clinks a{font:700 1rem "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
@@ -313,7 +367,7 @@ footer .wrap{padding-top:1.125rem;background:url("data:image/svg+xml,%3Csvg xmln
     <h2>Let's make something.</h2>
     <p class="line" data-v="game-dev">Open to junior game developer and gameplay programmer roles, in London or remote. Happy to talk about any of my projects.</p>
     <p class="line" data-v="software-dev">Open to junior software developer and software tester roles, in London or remote. Happy to talk about any of my work.</p>
-    <button class="email" id="copyEmail" type="button"><span id="emailText"></span><small id="copyMsg">Copy</small></button>
+    <div class="mailrow"><a class="email" id="emailLink"><span id="emailText"></span></a><button class="copybtn" id="copyEmail" type="button"><span id="copyMsg" aria-live="polite">Copy address</span></button></div>
     <div class="clinks" id="clinks"></div>
   </div>
 </section>
@@ -377,27 +431,31 @@ const TIMELINE = [
    image: path to a screenshot or render, e.g. "images/temple.jpg" (works once you host the site yourself). */
 const GAMES = [
   {title:"SumiRush", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5.8",
-   genre:"3v3 parkour brawler", platform:"PC, Steam Deck, mobile", role:"Design, programming and art direction", team:"Solo project", length:"Playable greybox",
-   desc:"A 3v3 parkour brawler painted in black sumi-e ink. Teams race through lanes, steal the enemy core and fight with blades, shurikens and animal abilities across three classes: the Fox runner, Crow striker and Bear brawler. The newest arenas, Ink Abyss and Ink Rapids, are floating islands linked by torii gates, pagodas and ink waterfalls, with routes signposted by difficulty. Movement is the core skill: momentum running, dashes, slides, wall runs, ledge hangs and a mid-air aim glide all chain into each other, and a parry rewards timing over health. It's built for PC, Steam Deck and mobile, with every action mapped to keyboard, gamepad and touch.",
-   swDesc:"A 3v3 online parkour brawler in Unreal Engine 5.8, with all gameplay in a single C++ plugin. I built a custom Character Movement Component with client-predicted wall runs, slides, mantles and ledge hangs, server-authoritative combat with parry timing, a replicated round, lives and respawn system over Steam P2P, a HUD drawn entirely in code, and editor Python scripts that generate assets, input mappings and greybox test maps. I profiled it at about 290 fps on desktop, added a stress-test console command, and wrote an art and performance budget (draw calls, instancing, Nanite) for every asset going in.",
+   genre:"3v3 parkour brawler", platform:"PC, Steam Deck, mobile", role:"Design, programming and art direction", team:"Solo project", length:"Playable prototype",
+   desc:"A 3v3 parkour brawler painted in black sumi-e ink. Race through rooftops, bamboo and floating islands, steal the enemy core and get it home. You play as a Fox, Crow or Bear, each with their own skills. Running, dashing, sliding, wall-running and gliding all chain together, and a well-timed parry beats a bigger health bar. There are six maps so far, playable online or against bots.",
+   swDesc:"A 3v3 online parkour brawler, with all its gameplay in a single C++ plugin. It has predicted movement, server-side combat, lobbies, bots and a HUD drawn entirely in code. I profile it on every pass and keep a written performance budget for anything that goes into a map.",
+   built:["A custom movement component in C++. Wall runs, slides, mantles and ledge hangs are predicted on the player's machine, so they feel instant online.","Combat runs on the server, parry timing included. Rounds, lives and respawns are replicated over Steam.","The ink look is a post-process with outlines, plus brush strokes and speed lines that react to how you move.","Editor tools in Python generate assets, input mappings and test maps."],
+   table:{head:["Measured on my desktop, 1080p","Frame","Speed"], rows:[["Greybox map, just me","3.4 ms","290 fps"],["Same map with 5 bots","3.9 ms","255 fps"],["Ink Rapids, painted, 5 bots, constant dashing","5.6 ms","178 fps"]], note:"Best find: refraction in the ink materials cost 2.9 ms a frame near 4K, so I took it out."},
    swOrder:1,
    tags:["Unreal Engine 5","C++","Multiplayer networking","Character movement","Niagara","Editor Python tools","Level design","Performance profiling"],
-   jam:"", play:"", trailer:"", code:"", image:"img/sumirush-pagoda.webp",
-   gallery:[["img/sumirush-pagoda.webp","Ink Abyss: the pagoda island, with the Pilgrim's Stair route signposted as easy"],["img/sumirush-dragongate.webp","Ink Rapids: the Dragon Gate, a torii on a waterfall tower above the islands"],["img/sumirush-rapids.webp","Ink Rapids from above, with ink waterfalls running between the islands"],["img/sumirush-gate.webp","The Dragon Gate route sign: up the falls, through the ensō"]]},
+   jam:"", play:"", trailer:"", code:"", image:"img/sumirush-clip.webp",
+   gallery:[["vid/sumirush.mp4","In motion: sprint, ink dash, launch and the Bear's roar, slowed down","img/sumirush-clip.webp"],["img/sumirush-dash.webp","Bamboo Grove: the Fox's dash leaves brush strokes behind it"],["img/sumirush-roar.webp","The Bear's roar slams ink across the rooftops"],["img/sumirush-flame.webp","Dashing with fire on Ink Rapids"],["img/sumirush-run.webp","Sprinting past the red wall on Lantern Rooftops"],["img/sumirush-crossing.webp","Ink Crossing: a torii gate marks the way over"],["img/sumirush-classes.webp","Pick a map and a class: Fox, Crow or Bear"],["img/sumirush-pagoda.webp","Ink Abyss, the pagoda island"]]},
 
   {title:"Overkill", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5",
    genre:"Roguelike FPS", platform:"PC, with a browser version", role:"Design, programming and 3D art", team:"Solo project", length:"Playable prototype",
-   desc:"A first-person roguelike shooter where every upgrade bolts onto your gun where you can see it, so a bare pistol grows into a 40-part monster over a run. The prototype has seeded 160 m scrapyard stages, a spawn director on a rising difficulty clock, three weapon routes (Scattergun, Autorifle, Longshot) with a socket-tree attachment system, and slide, dash and wall-run movement. I also wrote the art direction: an inked, cel-shaded comic look with custom outline and halftone shader targets. There's a version you can play right now in your browser, on a computer or a phone.",
-   swDesc:"A first-person roguelike shooter prototype in Unreal Engine 5, written largely in C++. Part data is defined in code, a socket-tree attachment system recomputes weapon stats as parts are added, stages are generated from a seed, and a spawn director scales enemies on a difficulty clock. I also added debug commands, such as giving 40 random parts at once, to stress-test the systems. A browser version is playable now, on a computer or a phone.",
+   desc:"A roguelike shooter where every upgrade bolts onto your gun, and you can see all of it. You start with a bare pistol and end the run holding a 40-part monster. Slide, dash and wall-run through a scrapyard that's different every time, while the enemies get tougher by the minute. You can play it right now in your browser, on a computer or a phone.",
+   swDesc:"A roguelike shooter built around a weapon you assemble while you play. The Unreal version is mostly C++, and there's a browser version you can play right now, on a computer or a phone.",
+   built:["Guns are a tree of sockets. Add a part and the weapon works out its stats again from everything attached.","Stages are 160 m scrapyards generated from a seed, so any run can be repeated exactly.","A spawn director watches a rising difficulty clock and decides who turns up next.","Debug commands stress-test the systems, like bolting on 40 random parts at once.","I wrote the art direction too: an inked comic look with its own outline and halftone shaders."],
    swOrder:2,
    tags:["Unreal Engine 5","C++","Blueprints","Procedural generation","Gameplay systems","Art direction","Environment kit"],
-   jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-wheel.webp",
+   jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-clip.webp",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
-   gallery:[["img/overkill-wheel.webp","Browser version: a 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard stage, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
+   gallery:[["vid/overkill.mp4","Real gameplay from the browser version, in Overkill mode","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
   {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity 6",
    genre:"Auto battler", platform:"PC", role:"Design and programming", team:"Solo project", length:"Playable prototype",
-   desc:"An anime-flavoured auto battler. Each day you buy creatures from a five-slot shop, merge copies to level them up, equip trinkets and dress them in gear, then watch your team fight automatically: win 12 fights before you lose 3 lives. Four factions (Duskblade, Gravewarden, Ascendant and Gifted) are plain tags with no set bonuses, so mixing teams is a real choice. The prototype is playable today, from the main menu through the shop to a battle viewer that replays each day's fight. It has just had its first full art pass: all 12 fighters, three power-up forms, the arena, the shop and the interface, made with AI tools driving Blender and vector scripts.",
-   swDesc:"An auto battler in Unity built around a testable core: the combat engine, shop and run loop are plain C# with no engine dependency, a seeded random number generator and a fixed tick, so any fight can be replayed exactly. The core is tested twice over, in a .NET 8 console sandbox and with Unity Edit Mode tests, and the Unity side is a thin layer that draws the shop and replays fights. Playable prototype with its first full art pass, made with AI tools driving Blender and vector scripts.",
+   desc:"An auto battler with an anime streak. Buy creatures from the shop, merge copies to level them up, dress them in gear, then watch your team fight for itself. Win 12 fights before you lose 3 lives. There are 12 fighters in four factions, and factions give no set bonuses, so mixing your team is a real choice. The art is a first pass, made with AI tools driving Blender and vector scripts.",
+   swDesc:"An auto battler built around a core I can test without opening Unity. The rules are plain C#, and the Unity side only draws the shop and replays the fights. The art is a first pass, made with AI tools driving Blender and vector scripts.",
+   built:["Combat, the shop and the run loop are plain C# with no Unity code in them. The project settings enforce it.","A seeded random generator and a fixed tick mean the same seed always gives the same fight.","The viewer plays back a log of what happened, so it can never change a result.","It's tested twice: in a .NET 8 console app that plays full runs with bots, and with Edit Mode tests in Unity."],
    swOrder:3,
    tags:["Unity","C#","Deterministic simulation","Edit Mode tests",".NET 8","Game design"], jam:"", play:"", trailer:"", code:"", image:"img/diorama-keyart.webp",
    gallery:[["img/diorama-keyart.webp","Key art: the cast in front of the arena gate"],["img/diorama-battle.webp","A six-on-six fight, mocked up from the game's own art and battle formation"],["img/diorama-fighters.webp","All 12 fighters across the four factions"],["img/diorama-powerups.webp","Ascendants build charge in battle, then transform"],["img/diorama-shopfront.webp","The shop, where each day starts"]]},
@@ -420,22 +478,22 @@ const PROJECTS = [
   {title:"Morse Code Translator", status:"previous", year:"2023", type:"Testing",
    desc:"A tech test: translate English into Morse code in the browser. I wrote Cypress end-to-end tests against the live site covering mixed letter case, multiple words and punctuation.",
    tags:["TypeScript","Cypress","End-to-end tests","GitHub Pages"], live:"https://koji47.github.io/morse-code-tech-test/", code:"https://github.com/Koji47/morse-code-tech-test"},
-  {title:"Punk API Beer Browser", status:"previous", year:"2023", type:"Front end",
+  {title:"Punk API Beer Browser", mini:"Search 80 beers from a public API, with unit-tested React components.", status:"previous", year:"2023", type:"Front end",
    desc:"A React app that fetches 80 beers from the public Punk API and lets you search and browse them, with a details view for each beer. Components are unit tested with React Testing Library. (The Punk API has since been retired, so there's no live demo.)",
    tags:["React","TypeScript","Fetch API","React Testing Library"], live:"", code:"https://github.com/Koji47/react-punk-api"},
-  {title:"Calculator", status:"previous", year:"2023", type:"Front end",
+  {title:"Calculator", mini:"Chained sums, decimals and a dark mode, in TypeScript.", status:"previous", year:"2023", type:"Front end",
    desc:"A working calculator in TypeScript with chained operations, decimals, delete and clear, and a light and dark mode toggle.",
    tags:["TypeScript","SCSS","DOM"], live:"https://koji47.github.io/calculator-project/", code:"https://github.com/Koji47/calculator-project"},
-  {title:"Snap", status:"previous", year:"2023", type:"Java",
+  {title:"Snap", mini:"The card game in the console, with a two-second timer to beat.", status:"previous", year:"2023", type:"Java",
    desc:"The card game Snap, played in the console. Built with object-oriented Java (cards, suits, values, players and game classes), with a timed version where you must type 'snap' within 2 seconds, using a scheduled executor.",
    tags:["Java","OOP","Maven","Concurrency"], live:"", code:"https://github.com/Koji47/card-game"},
-  {title:"Hangman", status:"previous", year:"2023", type:"Java",
+  {title:"Hangman", mini:"Console Hangman, split into small single-job classes.", status:"previous", year:"2023", type:"Java",
    desc:"Console Hangman in Java, split into small classes that each handle one job: input, word choice, lives, instructions and the game loop.",
    tags:["Java","OOP"], live:"", code:"https://github.com/Koji47/hangman"},
-  {title:"Ticket Tracker", status:"previous", year:"2023", type:"Front end",
+  {title:"Ticket Tracker", mini:"A React board that counts support tickets per person.", status:"previous", year:"2023", type:"Front end",
    desc:"A React dashboard for a team's support tickets: a card per team member with a counter to track tickets, built from reusable components and typed data.",
    tags:["React","TypeScript","Components","State"], live:"https://koji47.github.io/ticket-tracker/", code:"https://github.com/Koji47/ticket-tracker"},
-  {title:"PokéDom", status:"previous", year:"2023", type:"Front end",
+  {title:"PokéDom", mini:"151 cards drawn from a data array with plain DOM code.", status:"previous", year:"2023", type:"Front end",
    desc:"A tech test: render cards for the original 151 Pokémon from a data array using TypeScript DOM manipulation, hosted on GitHub Pages.",
    tags:["TypeScript","DOM","GitHub Pages"], live:"https://koji47.github.io/pokemon-ts-tech-test/", code:"https://github.com/Koji47/pokemon-ts-tech-test"}
 ];
@@ -451,9 +509,12 @@ const AVATAR_GLB = "models/boxer.glb"; /* or "models/chulong-avatar.glb", "model
 const AVATAR_JOINTS = AVATAR_GLB.includes("boxer") ? {neck: [0, .735, -.015], headBlend: [.70, .79], headTop: .795, faceFront: [.035, .772], chest: [0, .6, 0], spine: [0, .46, 0], shoulder: [.14, .645, -.03], elbow: [.26, .645, -.03], hand: [.36, .65, 0]} : null;
 /* Guard and punch, Muay Thai style: high guard with palms facing each other, straight punches down the centre line. */
 const GUARD = AVATAR_GLB.includes("boxer") ? {up: [.08, -.55, .83], fore: [-.14, .93, .34], roll: Math.PI * 1.25, target: [0, .8, .62]} : {up: [.28, -.72, .62], fore: [-.18, .95, .28], roll: 0, target: [0, .8, .62]};
+const HOOK_ROLL = Math.PI * 1.5;
 const TURN_FRAMES = {pattern:"", count:45};
 /* What the fighter says. */
-const LINES = ["Hi! I'm Chu-long.", "Jab!", "Cross!", "I teach Muay Thai, by the way.", "Overkill's gun grows 40 parts.", "Psst. Scroll down.", "Hook!", "SumiRush is all about flow.", "Want to see my games?", "Uppercut!"];
+const LINES = ["Hi! I'm Chu-long.", "I teach Muay Thai, by the way.", "Overkill's gun grows 40 parts.", "SumiRush is all about flow.", "Hands back to your chin.", "Psst. Scroll down."];
+/* He throws this combination in order, then says one of the lines above. side: -1 = left hand, 1 = right hand. */
+const COMBO = [{say: "Jab!", side: -1}, {say: "Cross!", side: 1}, {say: "Hook!", side: -1, hook: true}];
 /* ===== END OF EDITABLE SECTION ===== */
 
 const $ = id => document.getElementById(id);
@@ -613,6 +674,18 @@ const small = src => src.replace(/\.webp$/, "-s.webp");
 const shotImg = ([src, cap]) => `<img src="${esc(src)}" srcset="${esc(small(src))} 640w, ${esc(src)} 1400w" sizes="(max-width:860px) 92vw, 48vw" alt="${esc(cap)}" loading="lazy" decoding="async">`;
 /* wide or tall art sheets are shown whole instead of cropped */
 document.addEventListener("load", e => { const i = e.target; if (i.tagName === "IMG" && i.closest(".media")) { const r = i.naturalWidth / i.naturalHeight; i.classList.toggle("fit", r > 2.1 || r < 1.4); } }, true);
+const mov = src => /\.mp4$/.test(src);
+const ICO = {pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>', play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z" fill="currentColor"/></svg>'};
+/* gallery item: [image or .mp4, caption, poster for clips] */
+const shotHTML = s => mov(s[0]) ? `<video src="${esc(s[0])}" poster="${esc(s[2])}" muted loop playsinline preload="none" aria-label="${esc(s[1])}"></video><button type="button" class="vbtn" aria-label="Play clip">${ICO.play}</button>` : shotImg(s);
+const thumbOf = s => small(mov(s[0]) ? s[2] : s[0]);
+/* clips play only while they're on screen, and stay paused if you pause them */
+const vset = (v, on) => { const b = v.parentElement && v.parentElement.querySelector(".vbtn"); if (b) { b.innerHTML = on ? ICO.pause : ICO.play; b.setAttribute("aria-label", on ? "Pause clip" : "Play clip"); } };
+const vplay = v => { v.muted = true; const p = v.play(); if (p) p.catch(() => vset(v, false)); };
+const vio = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: on}) => { if (!on) v.pause(); else if (!reduce && !v.dataset.off) vplay(v); }), {threshold: .35});
+const wireClips = root => root.querySelectorAll("video:not([data-w])").forEach(v => { v.dataset.w = 1; v.onplay = () => vset(v, true); v.onpause = () => vset(v, false); vio.observe(v); });
+document.addEventListener("click", e => { const b = e.target.closest(".vbtn"); if (!b) return; const v = b.parentElement.querySelector("video"); if (v.paused) { delete v.dataset.off; vplay(v); } else { v.dataset.off = 1; v.pause(); } });
+const builtHTML = g => !g.built ? "" : `<details class="built"${view === "software-dev" ? " open" : ""}><summary>How it's built</summary><ul>${g.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${g.table ? `<table><thead><tr>${g.table.head.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p>${esc(g.table.note)}</p>` : ""}</details>`;
 const splitDesc = d => { const k = d.indexOf(". ") + 1; return k ? `<p class="lead">${esc(d.slice(0, k))}</p><p class="desc">${esc(d.slice(k + 1))}</p>` : `<p class="lead">${esc(d)}</p>`; };
 const drawFeat = () => {
   for (const k in shotI) delete shotI[k];
@@ -620,26 +693,28 @@ const drawFeat = () => {
     const facts = [["Role", g.role], ["Team", g.team], ["Platform", g.platform], ["Stage", g.length]].filter(x => x[1]);
     return `<article class="feat">
       <div class="shots"${g.gallery ? ` data-g="${esc(g.title)}"` : ""}>
-        <div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotImg(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}<span class="badge">In progress</span></div>
+        <div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}<span class="badge">In progress</span></div>
         ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>
-        <div class="gal">${g.gallery.map(([src, cap], i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show screenshot: ${esc(cap)}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(small(src))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div>` : ""}
+        <div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
       <div>
         <p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p>
         <h3>${esc(g.title)}</h3>
         ${splitDesc(descOf(g))}
         ${g.play ? linkHTML(g) : ""}
+        ${builtHTML(g)}
         <div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
         ${g.play ? "" : linkHTML(g)}
         <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       </div>
     </article>`;
   }).join("");
+  wireClips($("featList"));
 };
 
 /* ---------- also made ---------- */
 const MORE = [
-  ...GAMES.filter(g => g.status !== "current").map(g => ({...g, kind: "Games", type: g.genre, live: ""})),
+  ...GAMES.filter(g => g.status !== "current").reverse().map(g => ({...g, kind: "Games", type: g.genre, live: ""})),
   ...PROJECTS.map(p => ({...p, kind: p.type}))
 ];
 let filt = "All";
@@ -648,7 +723,9 @@ const drawMore = () => {
   $("filters").innerHTML = kinds.map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === filt}">${esc(k)}</button>`).join("");
   let list = MORE.filter(m => filt === "All" || m.kind === filt);
   if (view === "software-dev") list = [...list].sort((a, b) => (a.kind === "Games") - (b.kind === "Games") || (b.type === "Testing") - (a.type === "Testing"));
-  $("moreList").innerHTML = list.map(m => `<article class="item">
+  const full = filt === "All" ? list.filter(m => !m.mini) : list, mini = filt === "All" ? list.filter(m => m.mini) : [];
+  $("miniList").innerHTML = mini.length ? `<h3>Smaller builds</h3><ul>${mini.map(m => `<li><b>${esc(m.title)}</b>${linkHTML(m)}<p>${esc(m.mini)}</p></li>`).join("")}</ul>` : "";
+  $("moreList").innerHTML = full.map(m => `<article class="item">
     <p class="meta">${[m.type, m.year].filter(Boolean).map(esc).join(" · ")}</p>
     <h3>${esc(m.title)}</h3>
     <p>${esc(descOf(m))}</p>
@@ -662,12 +739,12 @@ $("filters").addEventListener("click", e => { const b = e.target.closest("button
 $("timeline").innerHTML = TIMELINE.map(t => { const [when, ...rest] = t.when.split(" · "); return `<li><b>${esc(t.what)}</b><span>${esc(when)}</span>${rest.length ? `<small>${esc(rest.join(" · "))}</small>` : ""}</li>`; }).join("");
 $("gameSkills").innerHTML = GAME_SKILLS.map(s => `<span>${esc(s)}</span>`).join("");
 $("swSkills").innerHTML = SKILLS.map(s => `<span>${esc(s)}</span>`).join("");
-$("emailText").textContent = ME.email;
+$("emailText").textContent = ME.email; $("emailLink").href = "mailto:" + ME.email;
 $("clinks").innerHTML = [["LinkedIn", ME.linkedin], ["GitHub", ME.github], ["itch.io", ME.itch]].filter(x => x[1]).map(([l, u]) => `<a href="${esc(u)}">${l} ↗</a>`).join("");
 $("yr").textContent = new Date().getFullYear();
 $("copyEmail").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(ME.email); $("copyMsg").textContent = "Copied"; } catch { $("copyMsg").textContent = "Select to copy"; }
-  setTimeout(() => $("copyMsg").textContent = "Copy", 2000);
+  try { await navigator.clipboard.writeText(ME.email); $("copyMsg").textContent = "Copied"; } catch { $("copyMsg").textContent = "Couldn't copy, sorry"; }
+  setTimeout(() => $("copyMsg").textContent = "Copy address", 2000);
 });
 
 /* ---------- in-place screenshot gallery ---------- */
@@ -675,11 +752,18 @@ const setShot = (title, i) => {
   const g = GAMES.find(x => x.title === title); if (!g || !g.gallery) return;
   const n = g.gallery.length; i = (i + n) % n; shotI[title] = i;
   const media = [...document.querySelectorAll(".media[data-g]")].find(m => m.dataset.g === title); if (!media) return;
-  const [src, cap] = g.gallery[i], img = media.querySelector("img");
-  img.style.opacity = .35; const pre = new Image(); pre.onload = pre.onerror = () => { if (shotI[title] !== i) return; img.srcset = pre.srcset; img.src = src; img.alt = cap; img.style.opacity = 1; }; pre.sizes = img.sizes; pre.srcset = `${small(src)} 640w, ${src} 1400w`; pre.src = src;
+  const shot = g.gallery[i], cap = shot[1];
+  media.querySelectorAll("video").forEach(v => { vio.unobserve(v); v.pause(); });
+  media.querySelectorAll(".vbtn").forEach(b => b.remove());
+  const old = [...media.querySelectorAll("img,video")], box = document.createElement("template");
+  box.innerHTML = shotHTML(shot).replace(' loading="lazy"', "");
+  const el = box.content.firstElementChild; el.style.opacity = 0;
+  const done = () => { el.style.opacity = 1; setTimeout(() => old.forEach(o => o.remove()), 260); };
+  if (el.tagName === "IMG") { el.onload = el.onerror = done; } else requestAnimationFrame(done);
+  media.insertBefore(box.content, media.querySelector(".badge")); wireClips(media);
   media.closest(".shots").querySelector(".cap").textContent = cap;
   media.closest(".shots").querySelector(".mnav span").textContent = `${i + 1}/${n}`;
-  media.closest(".feat").querySelectorAll(".gal button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  media.closest(".feat").querySelectorAll(".gal button").forEach((b, k) => { if (k !== i) return b.removeAttribute("aria-current"); b.setAttribute("aria-current", "true"); const s = b.parentElement; s.scrollTo({left: b.offsetLeft - s.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? "auto" : "smooth"}); });
 };
 document.addEventListener("click", e => {
   const t = e.target.closest(".gal button");
@@ -723,9 +807,13 @@ $("padDown").onclick = () => goSec(cur + 1);
 $("padA").onclick = () => goSec(cur + 1);
 $("padB").onclick = () => goSec(0);
 document.querySelector('[data-go="home"]').addEventListener("click", e => { e.preventDefault(); goSec(0); });
-document.querySelectorAll('.ctas [data-go]').forEach(el => el.addEventListener("click", e => { e.preventDefault(); goSec(SECS.findIndex(s => s[0] === el.dataset.go)); }));
+document.querySelectorAll('.ctas [data-go],.jump [data-go]').forEach(el => el.addEventListener("click", e => { e.preventDefault(); goSec(SECS.findIndex(s => s[0] === el.dataset.go)); }));
 const secIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { cur = SECS.findIndex(s => s[0] === en.target.id); document.body.dataset.sec = en.target.id; padShow(); } }, {rootMargin: "-45% 0px -50% 0px"});
 SECS.forEach(([id]) => secIO.observe($(id)));
+
+/* ---------- brush strokes paint in as you reach them ---------- */
+{ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), {threshold: 0, rootMargin: "0px 0px -8% 0px"});
+  document.querySelectorAll(".sw,.hero .under").forEach(e => io.observe(e.parentElement.classList.contains("copy") ? e : e)); }
 
 /* ---------- top bar: slides away going down, comes back going up ---------- */
 { const bar = document.querySelector(".top"); let last = scrollY;
@@ -746,7 +834,7 @@ function setLook(x, y) {
 }
 new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(hero);
 
-let lineI = 0, bubbleT = 0;
+let lineI = 0, bubbleT = 0;   /* lineI: which line he said last */
 const say = (txt, ms = 1600) => { bubble.textContent = txt; bubble.classList.add("on"); clearTimeout(bubbleT); bubbleT = setTimeout(() => bubble.classList.remove("on"), ms); };
 
 const useFrames = !!TURN_FRAMES.pattern;
@@ -994,11 +1082,43 @@ if (useFrames) {
 
   let yaw = 0, pitch = 0, punch = null, punchSide = 1, nextBlink = 2, blinkT = -1, t0 = performance.now();
   const ease = x => 1 - (1 - x) ** 3;
-  canvas.addEventListener("pointerdown", e => {
-    setLook(e.clientX, e.clientY);
-    punchSide = -punchSide; punch = {side: punchSide, t: (performance.now() - t0) / 1000};
-    lineI = (lineI % (LINES.length - 1)) + 1; say(LINES[lineI], 1300);
-  });
+  let step = 0;
+  const strike = () => {
+    if (step === COMBO.length) { step = 0; lineI = (lineI % (LINES.length - 1)) + 1; say(LINES[lineI], 2000); }
+    else say(COMBO[step].say, 900);
+    const c = COMBO[step++]; punch = {side: c.side, hook: !!c.hook, t: (performance.now() - t0) / 1000, hit: false};
+  };
+  canvas.addEventListener("pointerdown", e => { setLook(e.clientX, e.clientY); strike(); });
+  canvas.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) strike(); } });
+
+  /* each hit throws brush strokes and drops of ink onto the paper behind him, like the roar in SumiRush */
+  const inkC = $("ink"), ix = inkC.getContext("2d"), hits = [];
+  const splash = hook => {
+    const w = inkC.clientWidth, H = inkC.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (inkC.width !== Math.round(w * d)) { inkC.width = Math.round(w * d); inkC.height = Math.round(H * d); }
+    const u = Math.min(w, H), n = 8 + Math.floor(Math.random() * 3), a0 = Math.random() * 6.28, strokes = [], drops = [];
+    for (let i = 0; i < n; i++) { const a = a0 + (i + Math.random() * .55) * 6.283 / n; strokes.push({a, r0: u * (.2 + Math.random() * .04), r1: u * (.36 + Math.random() * .15), w: u * (.009 + Math.random() * .013), c: (Math.random() - .5) * .3, dry: Math.random(), red: hook && i % 4 === 0}); }
+    for (let i = 0; i < 16; i++) { const a = Math.random() * 6.283, r = u * (.27 + Math.random() * .24); drops.push({x: Math.cos(a) * r, y: Math.sin(a) * r, r: u * (.002 + Math.random() ** 2 * .012), s: .6 + Math.random() * .7, a, red: hook && i % 5 === 0}); }
+    hits.push({t: performance.now(), strokes, drops, x: w * .5, y: H * .43}); if (hits.length > 3) hits.shift();
+  };
+  const drawInk = now => {
+    if (!inkC.width || (!hits.length && !inkC.dataset.d)) return;
+    const d = inkC.width / inkC.clientWidth; ix.setTransform(d, 0, 0, d, 0, 0); ix.clearRect(0, 0, inkC.clientWidth, inkC.clientHeight); inkC.dataset.d = hits.length ? 1 : "";
+    for (let i = hits.length - 1; i >= 0; i--) if (now - hits[i].t > 1900) hits.splice(i, 1);
+    for (const s of hits) {
+      const p = (now - s.t) / 1000, g = 1 - (1 - Math.min(1, p / .16)) ** 3, fade = p < .7 ? 1 : 1 - (p - .7) / 1.2;
+      ix.save(); ix.translate(s.x, s.y); ix.globalAlpha = Math.max(0, fade) * .9;
+      for (const k of s.strokes) {
+        const r1 = k.r0 + (k.r1 - k.r0) * g, m = (k.r0 + r1) / 2, nx2 = -Math.sin(k.a), ny2 = Math.cos(k.a), ca = Math.cos(k.a), sa = Math.sin(k.a), b = k.c * (r1 - k.r0);
+        const P = (r, o) => [ca * r + nx2 * o, sa * r + ny2 * o];
+        ix.fillStyle = k.red ? "#B21E14" : "#141416"; ix.beginPath(); ix.moveTo(...P(k.r0, 0));
+        ix.quadraticCurveTo(...P(m, b + k.w), ...P(r1, b * .4)); ix.quadraticCurveTo(...P(m, b - k.w), ...P(k.r0, 0)); ix.fill();
+        if (k.dry > .4) { ix.strokeStyle = "#EDE5D5"; ix.lineWidth = Math.max(.6, k.w * .13); ix.beginPath(); ix.moveTo(...P(m, b * .8 + k.w * .2)); ix.lineTo(...P(k.r0 + (r1 - k.r0) * .9, b * .5)); ix.stroke(); }
+      }
+      for (const o of s.drops) { ix.fillStyle = o.red ? "#B21E14" : "#141416"; ix.beginPath(); ix.ellipse(o.x * (.6 + .4 * g), o.y * (.6 + .4 * g), o.r * (1 + o.s * .8), o.r, o.a, 0, 6.283); ix.fill(); }
+      ix.restore();
+    }
+  };
   setTimeout(() => say(LINES[0] + (touch ? " Tap me." : " Click me."), 2600), 700);
 
   const headWorld = new T.Vector3();
@@ -1010,8 +1130,8 @@ if (useFrames) {
     yaw += (nx * .75 - yaw) * .12; pitch += (ny * .42 - pitch) * .12;
     const bounce = reduce ? 0 : Math.abs(Math.sin(t * 2.6)) * .045;
     hips.position.y = .88 + bounce; hips.rotation.z = reduce ? 0 : Math.sin(t * 1.3) * .03;
-    let ext = 0, side = 0;
-    if (punch) { const p = (t - punch.t) / .34; if (p >= 1) punch = null; else { ext = p < .35 ? ease(p / .35) : 1 - ease((p - .35) / .65); side = punch.side; } }
+    let ext = 0, side = 0, hook = false;
+    if (punch) { const p = (t - punch.t) / (punch.hook ? .46 : .36); if (p >= 1) punch = null; else { ext = p < .35 ? ease(p / .35) : 1 - ease((p - .35) / .65); side = punch.side; hook = punch.hook; if (p > .16 && !punch.hit) { punch.hit = true; if (!reduce) splash(hook); } } }
     torso.rotation.y = yaw * .3 - side * ext * .6;
     torso.rotation.x = pitch * .15 + ext * .08;
     head.rotation.y = yaw * .75 + side * ext * .3; head.rotation.x = pitch * .8;
@@ -1041,7 +1161,7 @@ if (useFrames) {
     } else if (rg) {
       custom.position.y = bounce * .6;
       const k0 = -side;                                    /* punching arm: +1 left, -1 right */
-      rg.chest.rotation.set(pitch * .08 + ext * .04, yaw * .22 - k0 * ext * .45 * (side ? 1 : 0), reduce ? 0 : Math.sin(t * 1.3) * .02);
+      rg.chest.rotation.set(pitch * .08 + ext * .04, yaw * .22 - k0 * ext * (hook ? .62 : .45) * (side ? 1 : 0), reduce ? 0 : Math.sin(t * 1.3) * .02);
       const lookP = Math.max(-.12, Math.min(.32, pitch * .75)) + .1;   /* chin tucked, eyes up under the brows */
       rg.head.rotation.set(lookP + ext * .1, yaw * .8 - k0 * ext * .12 * (side ? 1 : 0), k0 * ext * .06 * (side ? 1 : 0));
       const chestInv = rg.chest.quaternion.clone().invert();
@@ -1049,7 +1169,10 @@ if (useFrames) {
         const S = rg.side[n], k = S.s, bob = reduce ? 0 : Math.sin(t * 2.6 + k) * .02;
         const d1 = new T.Vector3(GUARD.up[0] * k, GUARD.up[1], GUARD.up[2]), d2 = new T.Vector3(GUARD.fore[0] * k, GUARD.fore[1] + bob, GUARD.fore[2]);
         let roll = k * GUARD.roll;
-        if (side && k === k0 && ext > 0) {
+        if (side && k === k0 && ext > 0 && hook) {          /* lead hook: elbow up level with the shoulder, forearm swings across */
+          d1.lerp(new T.Vector3(.74 * k, .02, .67), ext).normalize(); d2.lerp(new T.Vector3(-.9 * k, .12, .42), ext).normalize();
+          roll = k * GUARD.roll * (1 - ext) + k * HOOK_ROLL * ext;
+        } else if (side && k === k0 && ext > 0) {
           const sh = S.up.userData.w, tg = new T.Vector3(GUARD.target[0] + nx * .12, GUARD.target[1] - ny * .06, GUARD.target[2]);
           const aim = tg.sub(sh).normalize().applyQuaternion(chestInv);
           d1.lerp(aim, ext).normalize(); d2.lerp(aim, Math.min(1, ext * 1.15)).normalize();
@@ -1060,7 +1183,7 @@ if (useFrames) {
         aimArm(T, S, d1, d2, roll);
       });
     }
-    renderer.render(scene, camera);
+    renderer.render(scene, camera); drawInk(now);
     const r = canvas.getBoundingClientRect();
     const toScr = v => ({x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - (v.y + 1) / 2) * r.height});
     const hb = rg ? rg.head : head, hOff = rg ? (rg.pre ? [.05, .42] : [.22, .5]) : [0, .78];
