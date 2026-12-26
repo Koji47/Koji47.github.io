@@ -2509,6 +2509,7 @@ if(this.result==null){return;
 InkUi.Interactive=true;
 Backdrop.Draw("bg_battle");
 let saved=GuiScale.Begin(1920,1080);
+this.DrawMoon();
 for(let i=0;(i<this.order.length);i++){this.DrawActor(this.order[i]);
 }
 for(let i=0;(i<this.hits.length);i++){this.DrawHit(this.hits[i]);
@@ -2704,12 +2705,20 @@ max=(max+this.actors[i].MaxHp);
 }
 return ((max>0)?U.Mathf.Clamp01((hp/max)):0);
 }
+ DrawMoon(){
+let fit=U.Mathf.Min((U.Screen.width/1920),(U.Screen.height/1080)),fill=U.Mathf.Max((U.Screen.width/1920),(U.Screen.height/1080));
+let grow=(fill/fit),x=960,y=(540+((-366)*grow));
+let top=(540-((U.Screen.height/fit)*0.5));
+let shift=U.Mathf.Max(0,((top+96)-y));
+let ink=InkUi.Fade(InkUi.Hex(2824781),0.9);
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x-150),((y+shift)-100),300,56),"Day",0,42,ink);
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x-152),((y+shift)-64),300,150),String(this.day),0,124,ink);
+let size=(264*grow);
+InkUi.Picture$Rect_Texture2D(new U.Rect((x-(size*0.5)),(y-(size*0.5)),size,size),ArtLibrary.Part("moon_clouds"));
+}
  DrawTop(){
 BattleViewer.DrawSide(20,"Your party",this.TeamShare(0),false,this.left.Trinkets);
 BattleViewer.DrawSide(1216,this.rivalName,this.TeamShare(8),true,this.right.Trinkets);
-InkUi.Brush(new U.Rect(862,(-14),196,196),"ink_circle",InkUi.Red);
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(860,24,196,44),"Day",0,36,InkUi.Paper);
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(858,60,196,100),String(this.day),0,82,InkUi.Paper);
 if(this.finished){return;
 }
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(1500,122,118,72),((this.speed>=4)?"4x":((this.speed>=2)?"2x":"1x")),32,false,2)){this.speed=((this.speed>=4)?1:((this.speed>=2)?4:2));
