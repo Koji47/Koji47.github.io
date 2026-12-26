@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shinobi Showdown</title>
+<meta name="claude:search" content="Shinobi Showdown, a playable anime auto battler for phones, like Batomon Showdown or Super Auto Pets. Draft ninja and samurai heroes in a shop, place them in front, middle and back lines, collect trinkets and gear, and watch the fights play out. Has a casual mode with a daily twist and a ranked mode with an Elo rating. Ink brush menus and chibi characters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="An anime auto battler that runs in your browser. Draft a team of ninja, samurai and legends, then watch them fight.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shinobi Showdown: play in your browser">
+<meta property="og:description" content="Draft a team of ninja, samurai and legends, then watch them fight. An anime auto battler for computers and phones, no install.">
+<meta property="og:url" content="https://koji47.github.io/shinobi-showdown/">
+<meta property="og:image" content="https://koji47.github.io/shinobi-showdown/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14111c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314111c'/%3E%3Cpath transform='translate(16 16) rotate(12)' d='M0-13 3.300-3.300 13 0 3.300 3.300 0 13-3.300 3.300-13 0-3.300-3.300Z' fill='%23e5322d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;height:100%;background:#14111c;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#front{position:fixed;inset:0;background:#14111c url(art/bg_menu.webp) 66% 50%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fbfaf7;font:20px/1.4 ShowdownTextBold,sans-serif;text-align:center}
+#front div.low{width:100%;box-sizing:border-box;padding:70px 24px 34px;background:linear-gradient(transparent,#14111c 45%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#front img{width:min(80vw,330px);max-height:38vh;object-fit:contain}
+#track{width:min(70vw,300px);height:12px;background:#5b5668;transform:skewX(-20deg)}#bar{height:100%;width:0;background:#e5322d}
+#go{font:32px/1 ShowdownBrush,sans-serif;color:#fbfaf7;background:none;border:0;min-height:76px;padding:0 48px;background:url(art/go.webp) center/100% 100% no-repeat}
+#go:disabled{background:none;font-size:22px;min-height:44px}.ready #track{display:none}#front p{margin:0;font-size:17px}
+@media(orientation:landscape){#tip{display:none}#front div.low{padding-top:20px}}
+</style></head><body>
+<canvas id="game"></canvas>
+<div id="front"><div class="low"><img src="art/logo.webp" alt="Shinobi Showdown"><div id="track"><div id="bar"></div></div><button id="go" disabled>Loading</button><p id="tip">Turn your phone sideways, top to the left.<br>Pinch to zoom in on small text.</p></div></div>
+<script src="art.js"></script><script src="runtime.js"></script><script src="game.js"></script><script src="web.js"></script>
+</body></html>

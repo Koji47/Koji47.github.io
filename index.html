@@ -194,7 +194,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .reveal .chip{font-size:.9em;padding:0 .1em .08em;background-position:0 95%;background-size:100% .28em}
 @media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:6rem 0}.reveal .w{opacity:1}}
 </style>
-<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
+<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a> or <a href="https://koji47.github.io/shinobi-showdown/">Shinobi Showdown</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
 <section class="hello" id="hello" aria-label="Hello">
   <div class="pin"><div class="wrap"><p class="reveal" id="reveal"></p></div></div>
 </section>
@@ -220,7 +220,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .media{position:relative;aspect-ratio:16/9;max-height:88svh;width:100%;background:#1c1c20;touch-action:pan-y;outline-offset:-10px}
 .media img{object-position:50% 2%}
 .media img.fit{object-fit:contain}
-@media(min-width:861px){.feat h3{white-space:nowrap}.feat:nth-child(3) .inkmass{height:21%}.feat:nth-child(3) .head{margin-top:-3.6rem}}
+@media(min-width:861px){.feat h3{white-space:nowrap}.feat h3.long{font-size:clamp(2.9rem,5.2vw,5.2rem);line-height:1.25}.feat:nth-child(3) .inkmass{height:21%}.feat:nth-child(3) .head{margin-top:-3.6rem}}
 .media>img,.media>video,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
 .media .a{mix-blend-mode:multiply}
 .capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;min-height:3.2rem}
@@ -456,14 +456,14 @@ const GAMES = [
    jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-clip.webp",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
    gallery:[["vid/overkill.mp4","Real gameplay from the browser version, HUD hidden","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
-  {title:"Diorama Duel", status:"current", year:"2026", engine:"Unity 6",
-   genre:"Auto battler", platform:"PC", role:"Design and programming", team:"Solo project", length:"Playable prototype",
-   desc:"An auto battler with an anime streak. Buy creatures from the shop, merge copies to level them up, dress them in gear, then watch your team fight for itself. Win 12 fights before you lose 3 lives. There are 12 fighters in four factions, and factions give no set bonuses, so mixing your team is a real choice. The art is a first pass, made with AI tools driving Blender and vector scripts.",
-   swDesc:"An auto battler built around a core I can test without opening Unity. The rules are plain C#, and the Unity side only draws the shop and replays the fights. The art is a first pass, made with AI tools driving Blender and vector scripts.",
-   built:["Combat, the shop and the run loop are plain C# with no Unity code in them. The project settings enforce it.","A seeded random generator and a fixed tick mean the same seed always gives the same fight.","The viewer plays back a log of what happened, so it can never change a result.","It's tested twice: in a .NET 8 console app that plays full runs with bots, and with Edit Mode tests in Unity."],
+  {title:"Shinobi Showdown", status:"current", year:"2026", engine:"Unity 6",
+   genre:"Anime auto battler", platform:"PC, with a browser version", role:"Design, programming and art direction", team:"Solo project", length:"Playable prototype",
+   desc:"An anime auto battler where you draft the team and they do the fighting. Hire heroes from a shop, merge copies to level them up, and place them in three lines so the tough ones shield the fragile ones. Save gold and hold your nerve, and late in a run a legend like Sun Wukong or Miyamoto Musashi might turn up. Every third day brings an event: hunt a boss, fight a duel, or gamble on haunted lanterns. There are 32 heroes, a daily twist mode and a ranked mode. You can play it right now in your browser, on a computer or a phone. The character art is made with AI image tools, which I direct, clean up and fit to the game.",
+   swDesc:"An auto battler built around a rules engine I can test without opening Unity. The rules are plain C#, the Unity side only draws them, and a browser version is generated from the same code. The character art is made with AI image tools.",
+   built:["Combat, the shop, events and the run loop are plain C# with no Unity code in them. The project settings enforce it.","A seeded random generator and a fixed tick mean the same seed always gives the same fight. The viewer plays back a log of what happened, so it can never change a result.","A Roslyn-based converter turns the C# into JavaScript for the browser version. 300 scripted runs check that both versions agree on every fight.","I balance with simulations: thousands of generated fights per hero and 1,500 full runs, so price, rarity and strength line up.","46 Edit Mode tests cover the rules."],
    swOrder:3,
-   tags:["Unity","C#","Deterministic simulation","Edit Mode tests",".NET 8","Game design"], jam:"", play:"", trailer:"", code:"", image:"img/diorama-keyart.webp",
-   gallery:[["img/diorama-keyart.webp","Key art: the cast in front of the arena gate"],["img/diorama-battle.webp","A six-on-six fight, mocked up from the game's own art and battle formation"],["img/diorama-fighters.webp","All 12 fighters across the four factions"],["img/diorama-powerups.webp","Ascendants build charge in battle, then transform"],["img/diorama-shopfront.webp","The shop, where each day starts"]]},
+   tags:["Unity","C#","Deterministic simulation","Balance simulation","Edit Mode tests","Roslyn","HTML Canvas","Game design"], jam:"", play:"https://koji47.github.io/shinobi-showdown/", playLabel:"Play in browser", trailer:"", code:"", image:"img/shinobi-clip.webp",
+   gallery:[["vid/shinobi.mp4","A boss hunt: three legends and their team against Shuten, the oni king","img/shinobi-clip.webp"],["img/shinobi-menu.webp","The main menu"],["img/shinobi-boss.webp","Orochi, the eight-headed serpent, is one of six bosses"],["img/shinobi-battle.webp","A late fight, with Halofang powering up mid-battle"],["img/shinobi-shop.webp","The shop late in a run, with two Mythical heroes for sale"],["img/shinobi-bosshunt.webp","Boss hunt: harder bosses pay better, and losing costs no life"],["img/shinobi-lanterns.webp","Ghost lanterns: keep lighting for bigger prizes, or take what you have"]]},
   {title:"Brick Breaker", status:"previous", year:"2023", engine:"TypeScript + Canvas",
    genre:"Arcade", platform:"Web", role:"Design and programming", team:"Solo project", length:"About a week",
    desc:"A browser brick breaker written from scratch in TypeScript on an HTML canvas: paddle and ball physics, collision with rows of bricks, score and lives, a reset button, and on-screen left and right buttons so it plays on touch screens.",
@@ -702,7 +702,7 @@ const drawFeat = () => {
     return `<article class="feat">
       <div class="shots"${g.gallery ? ` data-g="${esc(g.title)}"` : ""}>
         <div class="stagewide"><div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}</div>${INK_TOP}${INK_MASS}</div>
-        <div class="in head"><div class="name"><p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p><h3>${esc(g.title)}</h3></div>
+        <div class="in head"><div class="name"><p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p><h3${g.title.length > 12 ? ' class="long"' : ""}>${esc(g.title)}</h3></div>
           ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>` : ""}</div>
         ${g.gallery ? `<div class="in"><div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div></div>` : ""}
       </div>

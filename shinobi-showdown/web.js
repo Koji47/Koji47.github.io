@@ -1,0 +1,111 @@
+// Runs the game on a phone screen: drawing, touch, saving. Held upright, the game is drawn sideways to use the whole screen.
+{
+const canvas=document.getElementById('game'),g=canvas.getContext('2d',{alpha:false}),front=document.getElementById('front'),bar=document.getElementById('bar'),go=document.getElementById('go');
+const pics={},tinted=new Map(),TINTS=90;
+U.Resources.sizes=ART;
+let base=[1,0,0,1,0,0],ratio=1,zoom={k:1,x:0,y:0};
+
+// ---- screen ----
+function fit(){
+ const w=innerWidth,h=innerHeight;ratio=Math.min(devicePixelRatio||1,2.5);
+ const up=h>w;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ U.Screen.width=up?canvas.height:canvas.width;U.Screen.height=up?canvas.width:canvas.height;
+ base=up?[0,1,-1,0,canvas.width,0]:[1,0,0,1,0,0];hold();dirty=1;
+}
+/** Keeps a zoomed picture from being dragged off the screen. */
+function hold(){const W=U.Screen.width,H=U.Screen.height;zoom.k=Math.min(3,Math.max(1,zoom.k));zoom.x=Math.min(0,Math.max(W-W*zoom.k,zoom.x));zoom.y=Math.min(0,Math.max(H-H*zoom.k,zoom.y))}
+/** Finger position to the game's own screen pixels, before zoom. */
+function flat(e){const x=e.clientX*ratio,y=e.clientY*ratio;return base[0]?[x,y]:[y,canvas.width-x]}
+const real=p=>new U.Vector2((p[0]-zoom.x)/zoom.k,(p[1]-zoom.y)/zoom.k);
+
+// ---- drawing ----
+function place(m){g.setTransform(1,0,0,1,0,0);g.transform(...base);g.transform(zoom.k,0,0,zoom.k,zoom.x,zoom.y);g.transform(m.a,m.b,m.c,m.d,m.e,m.f)}
+const byte=v=>Math.round(Math.min(1,Math.max(0,v))*255);
+function paint(path,r,gr,b){
+ const q=path.startsWith('Art/Units')?v=>Math.round(v/24)*24:v=>v;   // fewer steps for the hurt flash, so the store stays small
+ const key=path+','+q(r)+','+q(gr)+','+q(b);let c=tinted.get(key);
+ if(c){tinted.delete(key);tinted.set(key,c);return c}
+ const i=pics[path];c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');
+ x.drawImage(i,0,0);x.globalCompositeOperation='multiply';x.fillStyle=`rgb(${q(r)},${q(gr)},${q(b)})`;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(i,0,0);
+ tinted.set(key,c);if(tinted.size>TINTS){const old=tinted.keys().next().value;const o=tinted.get(old);o.width=o.height=0;tinted.delete(old)}
+ return c}
+U.GUI.picture=(r,t,flip,c,m)=>{
+ const a=Math.min(1,c.a);if(a<=.003||r.width<=0||r.height<=0)return;
+ place(m);g.globalAlpha=a;const R=byte(c.r),G=byte(c.g),B=byte(c.b);
+ if(!t.path){g.fillStyle=`rgb(${R},${G},${B})`;g.fillRect(r.x,r.y,r.width,r.height);return}
+ const i=R+G+B>=762?pics[t.path]:paint(t.path,R,G,B);if(!i)return;
+ if(flip){g.translate(r.x+r.width,r.y);g.scale(-1,1);g.drawImage(i,0,0,r.width,r.height)}else g.drawImage(i,r.x,r.y,r.width,r.height)};
+const up={};   // letter height above the line, per font, for size 1
+const wide=new Map();
+function measure(s,font){const k=font+s;let w=wide.get(k);if(w===undefined){g.font=font;w=g.measureText(s).width;if(wide.size>4000)wide.clear();wide.set(k,w)}return w}
+U.GUI.measure=(s,st)=>measure(s,st.fontSize+'px '+st.font.family);
+U.GUI.text=(r,s,st,c,m)=>{
+ const a=Math.min(1,c.a);if(a<=.003||!s)return;
+ const size=st.fontSize,fam=st.font.family,font=size+'px '+fam,line=size*1.24;place(m);g.globalAlpha=a;g.font=font;g.fillStyle=`rgb(${byte(c.r)},${byte(c.g)},${byte(c.b)})`;
+ up[fam]??=(()=>{g.font='100px '+fam;const v=g.measureText('H').fontBoundingBoxAscent/100;g.font=font;return v})();
+ let rows=s.split('\n');
+ if(st.wordWrap)rows=rows.flatMap(p=>{const o=[];let cur='';for(const w of p.split(' ')){const t=cur?cur+' '+w:w;if(cur&&measure(t,font)>r.width){o.push(cur);cur=w}else cur=t}o.push(cur);return o});
+ g.font=font;const col=st.alignment%3,row=Math.floor(st.alignment/3),all=rows.length*line,top=r.y+(r.height-all)*row/2;
+ rows.forEach((t,i)=>{const w=col?measure(t,font):0;g.font=font;g.fillText(t,r.x+(r.width-w)*col/2,top+i*line+up[fam]*size)})};
+
+// ---- the game loop ----
+let root,flow,shop,dirty=0,last=0,wake=0,seen=null;
+const ev=U.Event.current,started=new Set();
+const live=()=>root.C.filter(c=>c.enabled);
+function gui(type){ev.type=type;for(const c of live()){U.GUI.matrix=U.Matrix4x4.identity;U.GUI.color=new U.Color(1,1,1,1);c.OnGUI?.()}}
+function frame(now){
+ requestAnimationFrame(frame);
+ const dt=Math.min(.1,(now-last)/1000);
+ const busy=!shop.enabled||shop.viewer?.enabled||now<wake||dirty;
+ if(!busy&&now-last<120||document.hidden)return;   // the shop hardly moves: save the battery
+ last=now;dirty=0;U.Time.deltaTime=dt;U.Time.time+=dt;
+ for(const c of live())if(!started.has(c)){started.add(c);c.Start?.()}
+ for(const c of live())c.Update?.();
+ const page=shop.enabled?(shop.viewer?.enabled?'fight':'shop'):'menu';if(page!=seen){seen=page;zoom={k:1,x:0,y:0}}
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#14111c';g.fillRect(0,0,canvas.width,canvas.height);gui(7);
+}
+
+// ---- touch: tap to press, two fingers to zoom, drag to look around while zoomed ----
+const fingers=new Map();let from=null,mode='';
+const send=(type,p)=>{ev.screen=p;gui(type);dirty=1};
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();try{canvas.setPointerCapture(e.pointerId)}catch{}wake=performance.now()+700;fingers.set(e.pointerId,flat(e));
+ if(fingers.size==1){from=flat(e);mode='tap';U.press=real(from);U.GUIUtility.hotControl=-1;send(0,U.press)}
+ else if(fingers.size==2){drop();mode='zoom'}});
+canvas.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId)){return}wake=performance.now()+700;const was=fingers.get(e.pointerId),p=flat(e);
+ if(mode=='zoom'&&fingers.size==2){const o=[...fingers].find(f=>f[0]!=e.pointerId)[1],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=a=>[(a[0]+o[0])/2,(a[1]+o[1])/2],k0=zoom.k,m0=mid(was),m1=mid(p);
+  zoom.k=Math.min(3,Math.max(1,zoom.k*d(p,o)/Math.max(1,d(was,o))));const f=zoom.k/k0;zoom.x=m1[0]-(m0[0]-zoom.x)*f;zoom.y=m1[1]-(m0[1]-zoom.y)*f;hold();dirty=1}
+ fingers.set(e.pointerId,p);
+ if(mode=='tap'){if(U.GUIUtility.hotControl>0)send(3,real(p));else if(zoom.k>1.02&&Math.hypot(p[0]-from[0],p[1]-from[1])>12*ratio){drop();mode='pan'}else{ev.screen=real(p);dirty=1}}
+ else if(mode=='pan'){zoom.x+=p[0]-was[0];zoom.y+=p[1]-was[1];hold();dirty=1}});
+function drop(){U.GUIUtility.hotControl=0;U.press=null;ev.screen=new U.Vector2(-9999,-9999)}
+function lift(e){if(!fingers.delete(e.pointerId))return;if(mode=='tap'){if(e.type=='pointerup'){const p=real(flat(e));send(1,p);U.GUIUtility.hotControl=0;U.press=null}else drop()}if(!fingers.size)mode='';else if(mode=='zoom')mode='rest';wake=performance.now()+700;dirty=1}
+canvas.addEventListener('pointerup',lift);canvas.addEventListener('pointercancel',lift);
+for(const n of['touchstart','touchmove','gesturestart','contextmenu','dblclick'])canvas.addEventListener(n,e=>e.preventDefault(),{passive:false});
+canvas.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!fingers.size){ev.screen=real(flat(e));wake=performance.now()+300}});
+
+canvas.addEventListener('wheel',e=>{e.preventDefault();ev.delta=new U.Vector2(0,Math.max(-12,Math.min(12,e.deltaY/(e.deltaMode?1:33))));send(6,real(flat(e)))},{passive:false});
+
+// ---- saving: a run is its seed plus every choice made, so it can be played back to the same point ----
+const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','DiscardShopItem','ResolvePendingTrinket','EndDay','ChooseEvent'];
+let save=null,quiet=false;
+ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
+const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
+const begin=ShopScreen.prototype.NewRun;ShopScreen.prototype.NewRun=function(){begin.call(this);save={v:RULES,seed:String(this.seed),mode:this.mode,rating:this.startRating,twist:this.twist?.Name??null,acts:[]};keep()};
+function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES)return;const tw=s.twist?Twists.All().find(t=>t.Name==s.twist):null;
+  quiet=true;const run=new RunState(BigInt(s.seed),s.mode==1?Ranked.ModsFor(s.rating):tw.Mods);for(const[i,...a]of s.acts)run[ACTS[i]](...a);
+  if(run.Status!=0)return;Object.assign(shop,{run,mode:s.mode,twist:tw,startRating:s.rating,seed:BigInt(s.seed),message:'Welcome back! Your team is ready.'});save=s}catch(e){console.warn('No saved run',e)}finally{quiet=false}}
+
+// ---- start ----
+async function load(){
+ const files=[...new Set(Object.values(ART).map(a=>a[2]))];let done=0;
+ const one=async f=>{const i=new Image(),src='art/'+f+'.webp';i.src=src;for(let t=0;;t++){try{await i.decode();break}catch(e){if(t>2)throw new Error('Could not load '+f);await new Promise(r=>setTimeout(r,600*(t+1)));i.src=src+'?'+t}}
+  for(const n in ART){const[,,s,x,y,w,h]=ART[n];if(s!=f)continue;if(f.startsWith('sheet')){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,x,y,w,h,0,0,w,h);pics[n]=c}else pics[n]=i}
+  bar.style.width=100*++done/files.length+'%'};
+ await Promise.all(files.map(one).concat(['ShowdownBrush','ShowdownNumbers','ShowdownText','ShowdownTextBold'].map(f=>document.fonts.load('20px '+f))));
+}
+function start(){front.remove();last=performance.now();requestAnimationFrame(frame)}
+fit();addEventListener('resize',fit);
+root=new U.GameObject();flow=root.AddComponent(GameFlow);shop=flow.shop;restore();
+window.game={root,flow,shop,zoom:()=>zoom};
+load().then(()=>{go.disabled=false;go.textContent='Tap to play';go.onclick=start;document.body.classList.add('ready')},e=>{go.textContent='Could not load. Check your connection and reopen.'});
+}
