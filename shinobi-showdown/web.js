@@ -91,7 +91,8 @@ let save=null,quiet=false;
 ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
 const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
 const begin=ShopScreen.prototype.NewRun;ShopScreen.prototype.NewRun=function(){begin.call(this);save={v:RULES,seed:String(this.seed),mode:this.mode,rating:this.startRating,twist:this.twist?.Name??null,acts:[]};keep()};
-function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES)return;const tw=s.twist?Twists.All().find(t=>t.Name==s.twist):null;
+function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES&&s.v!='94e4113b60')return;   // that older version plays by the same rules
+ const tw=s.twist?Twists.All().find(t=>t.Name==s.twist):null;
   quiet=true;const run=new RunState(BigInt(s.seed),s.mode==1?Ranked.ModsFor(s.rating):tw.Mods);for(const[i,...a]of s.acts)run[ACTS[i]](...a);
   if(run.Status!=0)return;Object.assign(shop,{run,mode:s.mode,twist:tw,startRating:s.rating,seed:BigInt(s.seed),message:'Welcome back! Your team is ready.'});save=s}catch(e){console.warn('No saved run',e)}finally{quiet=false}}
 

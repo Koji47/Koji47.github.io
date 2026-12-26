@@ -1814,6 +1814,7 @@ OwnedUnit.Combine(extra,b.AddedAbilities[j]);
 }
 let d=new UnitDef();
 d.Id=this.Base.Id;
+d.Level=this.Level;
 d.Faction=this.Base.Faction;
 d.MaxHp=hp;
 d.Attack=atk;
@@ -1947,6 +1948,7 @@ class UnitDef{
  Targeting=0;
  Strike=0;
  StrikePct=0;
+ Level=1;
  Abilities=new Array(0).fill(null);
  Transform=null;
 }
@@ -2041,6 +2043,9 @@ return ArtLibrary.Load(("UI/"+(name??'')));
  static Ink(name){
 return ArtLibrary.Load(("UI/Ink/"+(name??'')));
 }
+ static Fx(name){
+return ArtLibrary.Load(("UI/Fx/"+(name??'')));
+}
  static Part(name){
 return ArtLibrary.Load(("UI/Parts/"+(name??'')));
 }
@@ -2061,12 +2066,16 @@ U.GUI.DrawTexture(new U.Rect((((U.Screen.width-w))*0.5),(((U.Screen.height-h))*0
 }
 }
 class BattleViewer_Hit{
+ From=new U.Vector2();
  At=new U.Vector2();
  Faction=0;
+ Element=null;
  FromLeft=false;
+ Shot=false;
  Age=0;
  Tilt=0;
- $c(){const r=new BattleViewer_Hit();r.At=this.At.$c();r.Faction=this.Faction;r.FromLeft=this.FromLeft;r.Age=this.Age;r.Tilt=this.Tilt;return r}
+ Size=0;
+ $c(){const r=new BattleViewer_Hit();r.From=this.From.$c();r.At=this.At.$c();r.Faction=this.Faction;r.Element=this.Element;r.FromLeft=this.FromLeft;r.Shot=this.Shot;r.Age=this.Age;r.Tilt=this.Tilt;r.Size=this.Size;return r}
 }
 class BattleViewer_Popup{
  At=new U.Vector2();
@@ -2091,6 +2100,7 @@ class BattleViewer_Actor{
  Copy=false;
  Alive=false;
  Transformed=false;
+ ShownHp=0;
  Home=new U.Vector2();
  Aim=new U.Vector2();
  Lunge=9;
@@ -2147,13 +2157,14 @@ case "Twinsever":return 300;
 case "Warpiercer":return 304;
 case "Moonreaver":return 338;
 case "Cinderhide":return 292;
-case "Frostshackle":return 280;
-case "Venomcoil":return 254;
+case "Frostshackle":return 288;
+case "Voltneedle":return 294;
+case "Venomcoil":return 270;
 case "Silentdraw":return 280;
-case "Coinsnatch":return 246;
-case "Anchorjaw":return 306;
-case "Hullbreaker":return 282;
-case "Dreadmast":return 306;
+case "Coinsnatch":return 270;
+case "Anchorjaw":return 316;
+case "Hullbreaker":return 290;
+case "Dreadmast":return 326;
 case "Halofang Radiant":return 312;
 case "Dawnling Zenith":return 304;
 case "Stormcub Tempest":return 290;
@@ -2170,7 +2181,7 @@ default:return 274;
 return (BattleViewer.HeightOf(id)>500);
 }
  static BarHeight(look){
-return (look==="Moonreaver"?300:(look==="Sun Wukong"?326:(look==="Lu Bu"?346:(look==="Musashi"?316:BattleViewer.HeightOf(look)))));
+return (look==="Moonreaver"?300:(look==="Sun Wukong"?326:(look==="Lu Bu"?346:(look==="Musashi"?316:(look==="Dreadmast"?296:BattleViewer.HeightOf(look))))));
 }
  Start(){
 if(this.result==null){this.Rebuild();
@@ -2221,6 +2232,9 @@ this.order.push(id);
 this.order.sort(((x,y)=>(this.actors[x].Home.y-this.actors[y].Home.y)));
 this.ApplyTrinkets(this.left,0);
 this.ApplyTrinkets(this.right,8);
+for(let i=0;(i<this.actors.length);i++){if(this.actors[i]!=null){this.actors[i].ShownHp=this.actors[i].Hp;
+}
+}
 this.popups.length=0;
 this.hits.length=0;
 this.banners.length=0;
@@ -2281,6 +2295,11 @@ a.Hurt=(a.Hurt+dt);
 a.Death=(a.Death+dt);
 a.Glow=(a.Glow+dt);
 a.Flash=(a.Flash+dt);
+if((a.ShownHp<a.Hp)){a.ShownHp=a.Hp;
+}
+else {if((a.Hurt>0.12)){a.ShownHp=U.Mathf.MoveTowards(a.ShownHp,a.Hp,((a.MaxHp*1.6)*dt));
+}
+}
 }
 for(let i=(this.popups.length-1);(i>=0);i--){
 let p=this.popups[i].$c();
@@ -2293,7 +2312,7 @@ else {this.popups[i]=p.$c();
 for(let i=(this.hits.length-1);(i>=0);i--){
 let h=this.hits[i].$c();
 h.Age=(h.Age+dt);
-if((h.Age>0.26)){this.hits.splice(i,1);
+if((h.Age>0.39)){this.hits.splice(i,1);
 }
 else {this.hits[i]=h.$c();
 }
@@ -2307,8 +2326,10 @@ this.hits.length=0;
 this.banners.length=0;
 for(let i=0;(i<this.actors.length);i++){
 let a=this.actors[i];
-if(a!=null){a.Lunge=a.Hurt=a.Death=a.Glow=a.Flash=9;
+if(a==null){continue;
 }
+a.Lunge=a.Hurt=a.Death=a.Glow=a.Flash=9;
+a.ShownHp=a.Hp;
 }
 this.tick=this.result.Ticks;
 this.paused=false;
@@ -2334,19 +2355,19 @@ case 10:case 11:target.Hp=U.Mathf.Max(0,(target.Hp-e.Amount));
 if(!show){break;
 }
 let c=(e.Type===10?InkUi.Hex(16747051):InkUi.Hex(10215983)).$c();
-this.Pop(target,String(e.Amount),c,40);
+this.Pop(target,String(e.Amount),c,40,0);
 BattleViewer.Shine(target,c);
 break;
 case 12:if(!show){break;
 }
-this.Pop(source,(("+"+e.Amount)+" gold"),InkUi.Gold,34);
+this.Pop(source,(("+"+e.Amount)+" gold"),InkUi.Gold,34,0);
 BattleViewer.Shine(source,InkUi.Gold);
 break;
 case 13:source.MaxHp=(source.MaxHp+e.Amount);
 source.Hp=(source.Hp+e.Amount);
 if(!show){break;
 }
-this.Pop(source,(("+"+e.Amount)+" health"),InkUi.Green,28);
+this.Pop(source,(("+"+e.Amount)+" health"),InkUi.Green,28,0);
 BattleViewer.Shine(source,InkUi.Green);
 break;
 case 6:target.Burn=e.Amount;
@@ -2357,7 +2378,7 @@ case 8:target.Chill=e.Amount;
 break;
 case 9:target.Shock=e.Amount;
 break;
-case 14:let d=Object.assign(new BattleViewer_Actor(),{Def:source.Def,Look:source.Look,Hp:e.Amount,MaxHp:e.Amount,Alive:true,Copy:true});
+case 14:let d=Object.assign(new BattleViewer_Actor(),{Def:source.Def,Look:source.Look,Hp:e.Amount,MaxHp:e.Amount,ShownHp:e.Amount,Alive:true,Copy:true});
 let spot=BattleViewer.Spots[(e.TargetId%8)].$c();
 d.Home=((e.TargetId<8)?spot:new U.Vector2((1920-spot.x),spot.y)).$c();
 this.actors[e.TargetId]=d;
@@ -2365,7 +2386,7 @@ this.order.push(e.TargetId);
 this.order.sort(((x,y)=>(this.actors[x].Home.y-this.actors[y].Home.y)));
 if(show){
 d.Flash=0;
-this.Pop(source,"Doubles!",InkUi.Gold,44);
+this.Pop(source,"Doubles!",InkUi.Gold,44,0);
 }
 break;
 case 15:source.Hp=e.Amount;
@@ -2373,14 +2394,14 @@ source.Burn=source.Poison=source.Chill=source.Shock=source.Sleep=0;
 if(!show){break;
 }
 source.Flash=0;
-this.Pop(source,"Reborn!",InkUi.Gold,58);
+this.Pop(source,"Reborn!",InkUi.Gold,58,0);
 break;
 case 16:BattleViewer.AddCharge(source,true);
 if(!show){break;
 }
 source.Lunge=0;
 source.Aim=target.Home.$c();
-this.Pop(target,"Blocked!",InkUi.Hex(11128319),44);
+this.Pop(target,"Blocked!",InkUi.Hex(11128319),44,0);
 BattleViewer.Shine(target,InkUi.Hex(11128319));
 break;
 case 17:target.MaxHp=(target.MaxHp-e.Amount);
@@ -2389,31 +2410,31 @@ source.MaxHp=(source.MaxHp+e.Amount);
 source.Hp=(source.Hp+e.Amount);
 if(!show){break;
 }
-this.Pop(target,(("-"+e.Amount)+" health"),InkUi.Red,28);
-this.Pop(source,(("+"+e.Amount)+" health"),InkUi.Green,28);
+this.Pop(target,(("-"+e.Amount)+" health"),InkUi.Red,28,0);
+this.Pop(source,(("+"+e.Amount)+" health"),InkUi.Green,28,0);
 BattleViewer.Shine(source,InkUi.Red);
 break;
 case 18:target.Sleep=e.Amount;
 if((show&&(e.Amount>0))){
-this.Pop(target,"Asleep",InkUi.Hex(14861567),40);
+this.Pop(target,"Asleep",InkUi.Hex(14861567),40,0);
 BattleViewer.Shine(target,InkUi.Hex(12160255));
 }
 break;
 case 19:source.Tails=e.Amount;
 if((show&&e.Amount===9)){
-this.Pop(source,"Foxfire!",InkUi.Hex(14861567),58);
+this.Pop(source,"Foxfire!",InkUi.Hex(14861567),58,0);
 source.Flash=0;
 }
 break;
 case 1:target.Hp=U.Mathf.Min(target.MaxHp,(target.Hp+e.Amount));
 if(!show){break;
 }
-this.Pop(target,("+"+e.Amount),InkUi.Green,38);
+this.Pop(target,("+"+e.Amount),InkUi.Green,38,0);
 BattleViewer.Shine(target,InkUi.Green);
 break;
 case 2:if(!show){break;
 }
-this.Pop(target,(("+"+e.Amount)+" attack"),InkUi.Gold,28);
+this.Pop(target,(("+"+e.Amount)+" attack"),InkUi.Gold,28,0);
 BattleViewer.Shine(target,InkUi.Gold);
 break;
 case 5:source.Transformed=true;
@@ -2429,7 +2450,7 @@ this.banners.push(e.SourceId);
 break;
 case 4:source.Alive=false;
 source.Hp=0;
-source.Death=(show?0:9);
+source.Death=(show?U.Mathf.Min(0,source.Hurt):9);
 break;
 }
 }
@@ -2440,21 +2461,40 @@ if(((t==null||a.Transformed)||(a.Hp<=0))){return;
 a.Charge=U.Mathf.Min(t.ChargeNeeded,(a.Charge+((attacked?t.ChargePerAttack:t.ChargePerHit))));
 }
  Strike(e,source,target){
-target.Hurt=0;
+let shot=(source.Def.Role===1&&ArtLibrary.Fx(("shot_"+(BattleViewer.ElementOf(source.Def)??'')))!=null);
+let wait=(shot?0.2:0.1);
+target.Hurt=-wait;
 let h=new BattleViewer_Hit();
+h.Shot=shot;
+h.Age=-wait;
+h.Element=BattleViewer.ElementOf(source.Def);
+h.Size=((((BattleViewer.IsBoss(source.Def.Id)&&!source.Copy)?1.7:(source.Copy?0.8:1)))*(((e.Amount>=60)?1.3:((e.Amount>=30)?1.15:1))));
+h.From=new U.Vector2((source.Home.x+(((e.SourceId<8)?60:(-60)))),(source.Home.y-(BattleViewer.BarHeight(source.Look)*0.45)));
 h.At=new U.Vector2(target.Home.x,(target.Home.y-(BattleViewer.BarHeight(target.Look)*0.48)));
 h.Faction=source.Def.Faction;
 h.FromLeft=(e.SourceId<8);
 h.Tilt=(((((((e.Tick*7)+(e.SourceId*13)))%5)-2))*11);
 this.hits.push(h.$c());
-this.Pop(target,String(e.Amount),InkUi.Paper,((e.Amount>=30)?68:52));
+this.Pop(target,String(e.Amount),InkUi.Paper,((e.Amount>=30)?68:52),wait);
+}
+ static ElementOf(d){
+switch(d.Id){
+case "Cinderhide":return "fire";
+case "Frostshackle":return "ice";
+case "Venomcoil":return "poison";
+case "Voltneedle":return "lightning";
+}
+if(BattleViewer.IsBoss(d.Id)){return "demon";
+}
+return (d.Faction===0?"plain":InkUi.FactionKey(d.Faction));
 }
  static Shine(a,c){
 a.Glow=0;
 a.GlowColor=c.$c();
 }
- Pop(a,text,c,size){
+ Pop(a,text,c,size,wait){
 let p=new BattleViewer_Popup();
+p.Age=-wait;
 let side=BattleViewer.PopupSpots[(a.Popups++%BattleViewer.PopupSpots.length)].$c();
 p.At=new U.Vector2((a.Home.x+side.x),((a.Home.y-(BattleViewer.BarHeight(a.Look)*0.78))+side.y));
 p.Text=text;
@@ -2496,18 +2536,19 @@ if((a.Lunge<0.32)){
 let t=(a.Lunge/0.32);
 let reach=U.Mathf.Sin((t*3.141593));
 let dir=(U.Vector2.op_Subtraction(a.Aim,a.Home)).normalized.$c();
-feet=U.Vector2.op_Addition(feet,U.Vector2.op_Multiply(U.Vector2.op_Multiply(dir,78),reach));
-feet.y=(feet.y-(reach*20));
+let shooter=a.Def.Role===1;
+feet=U.Vector2.op_Addition(feet,U.Vector2.op_Multiply(U.Vector2.op_Multiply(dir,((shooter?26:78))),reach));
+feet.y=(feet.y-(reach*((shooter?8:20))));
 turn=((forward*reach)*10);
 }
 let tint=U.Color.white.$c();
-if((a.Hurt<0.3)){
+if(((a.Hurt>=0)&&(a.Hurt<0.3))){
 let k=(1-(a.Hurt/0.3));
 feet.x=(feet.x+(((U.Mathf.Sin((a.Hurt*70))*9)*k)-((forward*10)*k)));
 tint=U.Color.Lerp(U.Color.white,new U.Color(1,0.42,0.42),k);
 }
 if(!a.Alive){
-let k=(a.Death/0.55);
+let k=U.Mathf.Max(0,(a.Death/0.55));
 turn=((-forward*55)*k);
 feet.x=(feet.x-((forward*46)*k));
 alpha=(1-(k*k));
@@ -2546,6 +2587,49 @@ if((a.Flash<0.7)){InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect((feet.x-
 }
 }
  DrawHit(h){
+let swing=ArtLibrary.Fx(((((h.Shot?"shot_":"slash_"))??'')+(h.Element??''))),burst=ArtLibrary.Fx(("hit_"+(h.Element??'')));
+if((swing==null||burst==null)){
+this.DrawPlainHit(h);
+return;
+}
+let old=U.GUI.matrix.$c();
+let way=(h.FromLeft?1:(-1));
+if(h.Shot){
+if((h.Age<0)){
+let t=(1+(h.Age/0.2));
+let path=U.Vector2.op_Subtraction(h.At,h.From);
+let angle=(U.Mathf.Atan2((path.y*way),(path.x*way))*57.29578);
+let at=U.Vector2.op_Addition(h.From,U.Vector2.op_Multiply(path,((t*((0.55+(0.45*t)))))));
+let w=((250*h.Size)*((0.7+(0.3*t))));
+InkUi.Turn(angle,at,1);
+BattleViewer.FxPicture((at.x-((way*w)*0.28)),at.y,w,swing,U.Mathf.Clamp01((t*6)),!h.FromLeft);
+U.GUI.matrix=old.$c();
+}
+}
+else {
+let t=(((h.Age+0.06))/0.3);
+if(((t>=0)&&(t<1))){
+let open=(1-((((1-t))*((1-t)))*((1-t))));
+let at=U.Vector2.op_Addition(h.At,new U.Vector2((way*(((-46)+(62*open)))),0));
+InkUi.Turn((way*(((h.Tilt-34)+(40*open)))),at,(0.62+(0.42*open)));
+BattleViewer.FxPicture(at.x,at.y,(360*h.Size),swing,((t<0.55)?1:(1-(((t-0.55))/0.45))),!h.FromLeft);
+U.GUI.matrix=old.$c();
+}
+}
+if(((h.Age>=0)&&(h.Age<0.34))){
+let t=(h.Age/0.34),open=(1-((((1-t))*((1-t)))*((1-t))));
+InkUi.Turn((h.Tilt*1.5),h.At,(0.45+(0.65*open)));
+BattleViewer.FxPicture(h.At.x,h.At.y,(((h.Shot?300:250))*h.Size),burst,((t<0.4)?1:(1-(((t-0.4))/0.6))),!h.FromLeft);
+U.GUI.matrix=old.$c();
+}
+}
+ static FxPicture(x,y,width,tex,alpha,flip){
+let height=((width*tex.height)/tex.width);
+InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect((x-(width*0.5)),(y-(height*0.5)),width,height),tex,new U.Color(1,1,1,alpha),flip);
+}
+ DrawPlainHit(h){
+if(((h.Age<0)||(h.Age>0.26))){return;
+}
 let t=(h.Age/0.26);
 let key=InkUi.FactionKey(h.Faction);
 let side=(h.FromLeft?1:(-1));
@@ -2563,15 +2647,23 @@ if(!a.Alive){return;
 let isLeft=(id<8);
 let t=a.Def.Transform;
 let charge=(t!=null&&!a.Transformed);
-let w=((BattleViewer.IsBoss(a.Def.Id)&&!a.Copy)?380:124);
-let x=((a.Home.x-(w*0.5))+8);
-let y=((a.Home.y-(BattleViewer.BarHeight(a.Look)*((a.Copy?((BattleViewer.IsBoss(a.Look)?0.36:0.74)):1))))-((charge?42:26)));
+let boss=BattleViewer.IsBoss(a.Def.Id),ranked=(!boss&&!a.Copy);
+let w=((boss&&!a.Copy)?380:(a.Copy?96:126)),tall=26;
+let x=((a.Home.x-(w*0.5))+((ranked?14:0)));
+let y=((a.Home.y-(BattleViewer.BarHeight(a.Look)*((a.Copy?((BattleViewer.IsBoss(a.Look)?0.36:0.74)):1))))-((charge?52:36)));
 let share=((a.MaxHp>0)?U.Mathf.Clamp01((a.Hp/a.MaxHp)):0);
-InkUi.Slant(new U.Rect((x-4),(y-4),(w+8),22),InkUi.Ink,false);
-InkUi.Slant(new U.Rect(x,y,w,14),InkUi.Grey,false);
-InkUi.Slant(new U.Rect(x,y,(w*share),14),(isLeft?InkUi.Green:InkUi.Red),false);
-InkUi.Crest((x-10),(y+7),46,a.Def.Faction);
-if(charge){for(let i=0;(i<t.ChargeNeeded);i++){InkUi.Icon$Single_Single_Single_String(((x+26)+(i*20)),(y+27),24,((i<a.Charge)?"charge_on":"charge_off"));
+let shown=((a.MaxHp>0)?U.Mathf.Clamp01((a.ShownHp/a.MaxHp)):0);
+InkUi.Slant(new U.Rect((x-4),(y-4),(w+8),(tall+8)),InkUi.Ink,false);
+InkUi.Slant(new U.Rect(x,y,w,tall),InkUi.Grey,false);
+if((shown>share)){InkUi.Slant(new U.Rect(x,y,(w*shown),tall),InkUi.Hex(16771496),false);
+}
+InkUi.Slant(new U.Rect(x,y,(w*share),tall),(isLeft?InkUi.Green:InkUi.Red),false);
+InkUi.Outlined(new U.Rect((x+((ranked?14:0))),(y-7),(w-((ranked?14:0))),(tall+12)),String(a.Hp),1,29,InkUi.Paper,InkUi.Ink,3);
+if(ranked){
+InkUi.Icon$Single_Single_Single_String((x-7),((y+(tall*0.5))-2),62,"star_on");
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x-37),((y+(tall*0.5))-30),60,60),String(a.Def.Level),1,29,InkUi.Ink);
+}
+if(charge){for(let i=0;(i<t.ChargeNeeded);i++){InkUi.Icon$Single_Single_Single_String(((x+34)+(i*20)),(y+39),24,((i<a.Charge)?"charge_on":"charge_off"));
 }
 }
 let at=(x+34);
@@ -2591,6 +2683,8 @@ InkUi.Outlined(new U.Rect((x+2),(y-6),30,28),String(stacks),3,19,InkUi.Paper,Ink
 return (x+38);
 }
  DrawPopup(p){
+if((p.Age<0)){return;
+}
 let t=(p.Age/0.8);
 let grow=((p.Age<0.12)?(0.6+((p.Age/0.12)*0.55)):U.Mathf.Max(1,(1.15-(((p.Age-0.12))*1.6))));
 if((t>0.75)){grow=(grow*U.Mathf.Max(0.05,(1-(((t-0.75))/0.25))));
