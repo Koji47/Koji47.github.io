@@ -3357,10 +3357,11 @@ U.GUI.matrix=saved.$c();
 }
 }
 class HeroGuide{
- static list=new U.Rect(50,196,1120,864);
- static factions=[0,1,2,3,4,5,6,7,8,9,10,11];
+ static list=new U.Rect(50,258,1120,802);
+ static factions=[0,1,2,3,4,5,6,7,8];
  shown=[];
  filter=0;
+ rarity=(-1);
  chosen=null;
  level=1;
  scroll=0;
@@ -3371,19 +3372,33 @@ class HeroGuide{
  dragTime=0;
  dragMoved=false;
  constructor(){
-this.SetFilter(0);
+this.SetFilter(0,(-1));
 }
- SetFilter(f){
+ static GroupOf(u){
+return (u.Rarity===5?8:u.Faction);
+}
+ static GroupName(f){
+return (f===8?"Mythical":GameText.FactionName(f));
+}
+ static GroupCrest(x,y,size,f){
+if(f===8){InkUi.Icon$Single_Single_Single_String(x,y,size,"crest_mythical");
+}
+else {InkUi.Crest(x,y,size,f);
+}
+}
+ SetFilter(f,onlyRarity){
 this.filter=f;
+this.rarity=onlyRarity;
 this.shown.length=0;
 let all=Roster.All();
-for(let r=0;(r<=5);r++){for(let i=0;(i<all.length);i++){if((all[i].Rarity===r&&((f===0||all[i].Faction===f)))){this.shown.push(all[i]);
+for(let r=0;(r<=5);r++){for(let i=0;(i<all.length);i++){if(((all[i].Rarity===r&&((onlyRarity===(-1)||onlyRarity===r)))&&((f===0||HeroGuide.GroupOf(all[i])===f)))){this.shown.push(all[i]);
 }
 }
 }
 this.scroll=0;
 this.speed=0;
-this.chosen=this.shown[0];
+if(((this.shown.length>0)&&!this.shown.includes(this.chosen))){this.chosen=this.shown[0];
+}
 }
  get MaxScroll(){
 let rows=Math.trunc((((this.shown.length+5)-1))/5);
@@ -3397,23 +3412,38 @@ this.DrawList();
 InkUi.Fill(new U.Rect((-700),(-900),1890,(900+HeroGuide.list.y)),InkUi.Ink);
 InkUi.Fill(new U.Rect((-700),HeroGuide.list.yMax,1890,900),InkUi.Ink);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(56,14,420,84),"Heroes",0,62,InkUi.Paper,3);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(330,30,400,60),(this.shown.length+(((this.filter===0?" in all":(" in "+(GameText.FactionName(this.filter)??''))))??'')),3,24,InkUi.Soft,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(330,30,640,60),this.Counted(),3,24,InkUi.Soft,3);
 this.DrawFilters();
 this.DrawScrollBar();
 this.DrawDetails();
 return InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(1500,966,330,90),"Back",42,true,2);
 }
+ Counted(){
+let s=((this.shown.length+(((this.rarity===(-1)?"":(" "+Rarity[this.rarity])))??''))+(((this.shown.length===1?" hero":" heroes"))??''));
+return (this.filter===0?s:(((s??'')+" in ")+(HeroGuide.GroupName(this.filter)??'')));
+}
  DrawFilters(){
+for(let i=0;(i<=5);i++){
+let r=new U.Rect((56+(i*184)),192,178,52);
+let on=this.rarity===i;
+let c=InkUi.RarityColor(i);
+if(on){InkUi.Slant(new U.Rect((r.x-6),(r.y-5),(r.width+12),(r.height+10)),InkUi.Paper,false);
+}
+InkUi.Slant(r,((on||this.rarity===(-1))?c:U.Color.Lerp(c,InkUi.Ink,0.62)),false);
+InkUi.Text$Rect_String_Face_Int32_Color(r,Rarity[(i)],3,24,((on||this.rarity===(-1))?InkUi.Paper:InkUi.Soft));
+if(InkUi.Hit(r)){this.SetFilter(this.filter,(on?(-1):i));
+}
+}
 for(let i=0;(i<HeroGuide.factions.length);i++){
 let f=HeroGuide.factions[i];
-let r=new U.Rect((56+((i===0?0:(38+(i*92))))),104,(i===0?122:88),76);
-let on=f===this.filter;
+let r=new U.Rect((56+((i===0?0:(34+(i*119))))),104,(i===0?144:113),76);
+let on=(f===this.filter&&(((i>0)||this.rarity===(-1))));
 InkUi.Slant(r,(on?InkUi.Red:((InkUi.Hover(r)&&!U.Application.isMobilePlatform)?InkUi.Hex(4867415):InkUi.Hex(2762038))),false);
 if(i===0){InkUi.Text$Rect_String_Face_Int32_Color(r,"All",0,38,InkUi.Paper);
 }
-else {InkUi.Crest(r.center.x,r.center.y,62,f);
+else {HeroGuide.GroupCrest(r.center.x,r.center.y,62,f);
 }
-if((InkUi.Hit(r)&&!on)){this.SetFilter(f);
+if((InkUi.Hit(r)&&((!on||i===0)))){this.SetFilter(f,(i===0?(-1):this.rarity));
 }
 }
 }
@@ -3421,12 +3451,14 @@ if((InkUi.Hit(r)&&!on)){this.SetFilter(f);
 return new U.Rect((HeroGuide.list.x+((i%5)*222)),(((HeroGuide.list.y+8)+(Math.trunc(i/5)*262))-this.scroll),206,248);
 }
  DrawList(){
+if(this.shown.length===0){InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(HeroGuide.list.x,(HeroGuide.list.y+180),HeroGuide.list.width,120),((((HeroGuide.GroupName(this.filter)??'')+" has no ")+Rarity[this.rarity])+" heroes.\nTap the rarity again to see everyone."),3,28,InkUi.Soft,4,true);
+}
 for(let i=0;(i<this.shown.length);i++){
 let d=this.shown[i];
 let r=this.Cell(i);
 if(((r.yMax<HeroGuide.list.y)||(r.y>HeroGuide.list.yMax))){continue;
 }
-let rarity=InkUi.RarityColor(d.Rarity);
+let paint=InkUi.RarityColor(d.Rarity);
 let pic=new U.Rect((r.x+10),(r.y+4),186,197);
 if(d===this.chosen){InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect((pic.x-11),(pic.y-10),(pic.width+22),(pic.height+20)),ArtLibrary.Ui("Slots/slot_frame"),InkUi.Red,false);
 }
@@ -3435,10 +3467,10 @@ if(slot!=null){InkUi.Picture$Rect_Texture2D(pic,slot);
 }
 else {InkUi.Fit(pic,ArtLibrary.Unit(d.Id));
 }
-InkUi.Crest((pic.x+26),(pic.y+24),46,d.Faction);
+HeroGuide.GroupCrest((pic.x+26),(pic.y+24),46,HeroGuide.GroupOf(d));
 InkUi.Coin((pic.xMax-18),(pic.y+24),46,ShopTiers.Price(d.Rarity));
 let name=new U.Rect(r.x,(r.y+196),r.width,46);
-InkUi.Slant(name,rarity,false);
+InkUi.Slant(name,paint,false);
 InkUi.Text$Rect_String_Face_Int32_Color(name,d.Id,0,InkUi.FitSize(d.Id,0,30,(name.width-30)),InkUi.Paper);
 }
 }
@@ -3518,15 +3550,15 @@ InkUi.Fill(new U.Rect(track.x,(track.y+((((track.height-size))*this.scroll)/this
 }
  DrawDetails(){
 let d=Object.assign(new OwnedUnit(),{Base:this.chosen,Level:this.level}).ToDef();
-let rarity=InkUi.RarityColor(d.Rarity),soft=U.Color.Lerp(rarity,InkUi.Paper,0.45);
+let paint=InkUi.RarityColor(d.Rarity),soft=U.Color.Lerp(paint,InkUi.Paper,0.45);
 let p=new U.Rect(1240,40,372,450);
 let portrait=ArtLibrary.Portrait(d.Id);
 if(portrait!=null){InkUi.Picture$Rect_Texture2D(p,portrait);
 }
 else {InkUi.Fit(p,ArtLibrary.Unit(d.Id));
 }
-InkUi.Crest(1306,88,84,d.Faction);
-InkUi.Band(new U.Rect(1210,420,390,88),d.Id,52,rarity,2);
+HeroGuide.GroupCrest(1306,88,84,HeroGuide.GroupOf(d));
+InkUi.Band(new U.Rect(1210,420,390,88),d.Id,52,paint,2);
 InkUi.Stat(1672,74,"health",String(d.MaxHp),42,InkUi.Red,InkUi.Paper);
 InkUi.Stat(1672,138,"attack",String(d.Attack),42,InkUi.Gold,InkUi.Paper);
 InkUi.Stat(1672,202,"speed",GameText.Seconds(d.AttackIntervalTicks),42,InkUi.Blue,InkUi.Paper);
@@ -3541,7 +3573,7 @@ if(d.Transform!=null){InkUi.Fit(new U.Rect(1632,352,220,160),ArtLibrary.Unit(d.T
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,516,640,44),(((((Rarity[d.Rarity]+" ")+(GameText.Line(d.Role).toLowerCase()??''))+", ")+ShopTiers.Price(d.Rarity))+" gold"),3,29,soft,3);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,564,630,130),((GameText.Hero(d)??'')+"."),2,((GameText.Hero(d).length>125)?24:29),InkUi.Paper,0,true);
 let about=(d.Transform!=null?GameText.Form(d.Transform,d.AttackIntervalTicks):GameText.FactionRule(d.Faction));
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,700,640,36),(d.Transform!=null?"Powered up":GameText.FactionName(d.Faction)),3,28,InkUi.Hex(16763226),3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,700,640,36),(d.Transform!=null?"Powered up":(d.Rarity===5?("Mythical:  "+(GameText.FactionName(d.Faction)??'')):GameText.FactionName(d.Faction))),3,28,InkUi.Hex(16763226),3);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,738,630,130),about,2,((about.length>150)?24:27),InkUi.Paper,0,true);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,880,630,70),((("In the shop from tier "+HeroGuide.FirstTier(d.Rarity))+". ")+(this.LevelHint()??'')),2,23,InkUi.Soft,0,true);
 }
