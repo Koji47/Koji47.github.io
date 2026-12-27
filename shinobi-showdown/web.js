@@ -35,6 +35,24 @@ U.GUI.picture=(r,t,flip,c,m)=>{
  if(!t.path){g.fillStyle=`rgb(${R},${G},${B})`;g.fillRect(r.x,r.y,r.width,r.height);return}
  const i=R+G+B>=762?pics[t.path]:paint(t.path,R,G,B);if(!i)return;
  if(flip){g.translate(r.x+r.width,r.y);g.scale(-1,1);g.drawImage(i,0,0,r.width,r.height)}else g.drawImage(i,r.x,r.y,r.width,r.height)};
+// Same bend as HeroMotion.cs, in two passes on spare canvases: rows slide sideways, then columns stretch up and down.
+const spare=new Map();
+let slow=0,lastDraw=0;   // frame time in ms, averaged. Struggling phones get coarser pieces.
+HeroMotion.Draw=(r,t,c,flip,p)=>{
+ if(!t||U.Event.current.type!=7)return;const q=U.Color.op_Multiply(U.GUI.color,c),R=byte(q.r),G=byte(q.g),B=byte(q.b),i=R+G+B>=762?pics[t.path]:paint(t.path,R,G,B);if(!i||q.a<=.003)return;
+ const m=U.GUI.matrix,k=Math.hypot(m.a,m.b)*zoom.k,w=Math.max(8,Math.round(r.width*k)),h=Math.max(8,Math.round(r.height*k)),pad=Math.ceil(k*(Math.abs(p.Lean)+Math.abs(p.Sway)+p.Flutter+4)),W=w+pad*2,H=h+pad*2;
+ let s=spare.get(t.path+flip);if(!s){s=[0,1].map(()=>{const c=document.createElement('canvas');c.x=c.getContext('2d');return c});spare.set(t.path+flip,s);if(spare.size>34){const o=spare.keys().next().value;spare.get(o).forEach(c=>c.width=c.height=0);spare.delete(o)}}
+ for(const c of s)if(c.width<W||c.height<H){c.width=Math.max(c.width,Math.ceil(W*1.15));c.height=Math.max(c.height,Math.ceil(H*1.1))}
+ const[A,D]=s,a=A.x,d=D.x,ky=i.height/h,kx=i.width/w,now=performance.now(),low=slow>40,row=low?10:5,col=low?14:7;
+ if(now-lastDraw>12){if(now-lastDraw<200)slow+=(now-lastDraw-slow)*.02;lastDraw=now}
+ a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,A.width,A.height);if(flip)a.setTransform(-1,0,0,1,W,0);
+ for(let y=0;y<h;y+=row){const n=Math.min(row,h-y),x=HeroMotion.Across(p,1-(y+n/2)/h)*k;a.drawImage(i,0,y*ky,i.width,n*ky,pad+(flip?-x:x),pad+y,w,n)}
+ d.clearRect(0,0,D.width,D.height);
+ // The lift is not the same all the way up, so each column is drawn in four pieces.
+ const U4=[1,.7,.45,.2,0];
+ for(let x=0;x<W;x+=col){const n=Math.min(col,W-x),v=Math.max(-1.2,Math.min(1.2,2*(x+n/2-pad)/w-1));let y0=pad-HeroMotion.Up(p,1,v)*k;d.drawImage(A,x,0,n,pad+1,x,Math.round(y0)-pad,n,pad+1);
+  for(let j=0;j<4;j++){const s0=pad+(1-U4[j])*h,s1=pad+(1-U4[j+1])*h,y1=pad+(1-U4[j+1])*h-HeroMotion.Up(p,U4[j+1],v)*k,a0=Math.round(y0),a1=Math.round(y1);if(a1>a0)d.drawImage(A,x,s0,n,s1-s0,x,a0,n,a1-a0);y0=y1}}
+ place(m);g.globalAlpha=Math.min(1,q.a);g.drawImage(D,0,0,W,H,r.x-pad/k,r.y-pad/k,W/k,H/k)};
 const up={};   // letter height above the line, per font, for size 1
 const wide=new Map();
 function measure(s,font){const k=font+s;let w=wide.get(k);if(w===undefined){g.font=font;w=g.measureText(s).width;if(wide.size>4000)wide.clear();wide.set(k,w)}return w}
@@ -88,12 +106,14 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();ev.delta=new U.Vector2(0,
 // ---- saving: a run is its seed plus every choice made, so it can be played back to the same point ----
 const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','DiscardShopItem','ResolvePendingTrinket','EndDay','ChooseEvent'];
 let save=null,quiet=false;
+const OLDER=['94e4113b60','215f7169cb'];   // versions whose runs still play out the same here
 ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
 const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
 const begin=ShopScreen.prototype.NewRun;ShopScreen.prototype.NewRun=function(){begin.call(this);save={v:RULES,seed:String(this.seed),mode:this.mode,rating:this.startRating,twist:this.twist?.Name??null,acts:[]};keep()};
-function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES&&s.v!='94e4113b60')return;   // that older version plays by the same rules
+function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES&&!OLDER.includes(s.v))return;
  const tw=s.twist?Twists.All().find(t=>t.Name==s.twist):null;
-  quiet=true;const run=new RunState(BigInt(s.seed),s.mode==1?Ranked.ModsFor(s.rating):tw.Mods);for(const[i,...a]of s.acts)run[ACTS[i]](...a);
+  quiet=true;const run=new RunState(BigInt(s.seed),s.mode==1?Ranked.ModsFor(s.rating):tw.Mods);for(const[i,...a]of s.acts){const r=run[ACTS[i]](...a);if(r&&r.Ok===false){quiet=false;return}}   // no longer fits the rules, so start fresh
+  s.v=RULES;
   if(run.Status!=0)return;Object.assign(shop,{run,mode:s.mode,twist:tw,startRating:s.rating,seed:BigInt(s.seed),message:'Welcome back! Your team is ready.'});save=s}catch(e){console.warn('No saved run',e)}finally{quiet=false}}
 
 // ---- start ----

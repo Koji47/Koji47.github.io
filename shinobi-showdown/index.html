@@ -16,15 +16,18 @@
 <style>
 html,body{margin:0;height:100%;background:#14111c;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#front{position:fixed;inset:0;background:#14111c url(art/bg_menu.webp) 66% 50%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fbfaf7;font:20px/1.4 ShowdownTextBold,sans-serif;text-align:center}
-#front div.low{width:100%;box-sizing:border-box;padding:70px 24px 34px;background:linear-gradient(transparent,#14111c 45%);display:flex;flex-direction:column;align-items:center;gap:14px}
-#front img{width:min(80vw,330px);max-height:38vh;object-fit:contain}
-#track{width:min(70vw,300px);height:12px;background:#5b5668;transform:skewX(-20deg)}#bar{height:100%;width:0;background:#e5322d}
-#go{font:32px/1 ShowdownBrush,sans-serif;color:#fbfaf7;background:none;border:0;min-height:76px;padding:0 48px;background:url(art/go.webp) center/100% 100% no-repeat}
-#go:disabled{background:none;font-size:22px;min-height:44px}.ready #track{display:none}#front p{margin:0;font-size:17px}
-@media(orientation:landscape){#tip{display:none}#front div.low{padding-top:20px}}
+/* The title screen. The wide picture has empty sky on the left for the logo and button. Held upright, the whole screen is
+   laid on its side from the start, the same way round as the game. */
+#front{position:fixed;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:0 0 0 max(4%,env(safe-area-inset-left));background:#14111c url(art/bg_menu.webp) 100% 50%/cover;display:flex;align-items:center;color:#fbfaf7;font:17px/1.4 ShowdownTextBold,sans-serif;text-align:center}
+@media(orientation:portrait){#front{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);padding-left:max(4%,env(safe-area-inset-top))}}
+#front div.low{width:42%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#front img{width:100%;max-width:480px;object-fit:contain}
+#track{width:70%;height:12px;background:#5b5668;transform:skewX(-20deg)}#bar{height:100%;width:0;background:#e5322d}
+#go{white-space:nowrap;font:32px/1 ShowdownBrush,sans-serif;color:#fbfaf7;border:0;min-height:76px;padding:0 48px;background:url(art/go.webp) center/100% 100% no-repeat}
+#go:disabled{background:none;font-size:22px;min-height:44px}.ready #track{display:none}#front p{margin:0;white-space:nowrap;font-size:clamp(13px,2.1vmax,17px);text-shadow:0 1px 4px #14111c}
+#turn{display:none}@media(orientation:portrait){#turn{display:inline}}
 </style></head><body>
 <canvas id="game"></canvas>
-<div id="front"><div class="low"><img src="art/logo.webp" alt="Shinobi Showdown"><div id="track"><div id="bar"></div></div><button id="go" disabled>Loading</button><p id="tip">Turn your phone sideways, top to the left.<br>Pinch to zoom in on small text.</p></div></div>
+<div id="front"><div class="low"><img src="art/logo.webp" alt="Shinobi Showdown"><div id="track"><div id="bar"></div></div><button id="go" disabled>Loading</button><p id="tip"><span id="turn">Turn your phone sideways, top to the left.<br></span>Pinch to zoom in on small text.</p></div></div>
 <script src="art.js"></script><script src="runtime.js"></script><script src="game.js"></script><script src="web.js"></script>
 </body></html>
