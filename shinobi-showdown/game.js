@@ -1374,13 +1374,29 @@ if((((i!==4||this.Day===1)||(this.ItemsLeft<=0))||!this.PlaceItem())){this.Shop[
 let s=new ShopSlot();
 s.Kind=1;
 s.Unit=((this.rng.Next(100)<12)?this.RandomOwned():null);
-if(s.Unit==null){s.Unit=Roster.Random(this.pool,ShopTiers.Roll(this.Tier,this.rng),this.rng);
+if(s.Unit==null){s.Unit=this.RandomForSale(ShopTiers.Roll(this.Tier,this.rng));
 }
 return s;
 }
+ RandomForSale(rarity){
+let u=Roster.Random(this.pool,rarity,this.rng);
+if((!this.Finished(u)||(this.rng.Next(100)<25))){return u;
+}
+let others=[];
+for(let i=0;(i<this.pool.length);i++){if((this.pool[i].Rarity===rarity&&!this.Finished(this.pool[i]))){others.push(this.pool[i]);
+}
+}
+return ((others.length>0)?others[this.rng.Next(others.length)]:u);
+}
+ Finished(u){
+for(let i=0;(i<this.Units.length);i++){if(((this.Units[i]!=null&&this.Units[i].Base.Id===u.Id)&&(this.Units[i].Level>=3))){return true;
+}
+}
+return false;
+}
  RandomOwned(){
 let owned=[];
-for(let i=0;(i<this.Units.length);i++){if((this.Units[i]!=null&&(this.Units[i].Level<3))){owned.push(this.Units[i].Base);
+for(let i=0;(i<this.Units.length);i++){if((this.Units[i]!=null&&!this.Finished(this.Units[i].Base))){owned.push(this.Units[i].Base);
 }
 }
 return ((owned.length>0)?owned[this.rng.Next(owned.length)]:null);
@@ -5294,7 +5310,7 @@ if(InkUi.Hit(r)){this.showOdds=true;
 }
 }
  DrawOdds(){
-ShopScreen.Dim();
+ShopScreen.Solid();
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,40,1920,84),"Shop odds",0,60,InkUi.Paper);
 for(let c=0;(c<6);c++){
 let h=new U.Rect((638+(c*144)),128,140,56);
@@ -5317,7 +5333,7 @@ InkUi.Text$Rect_String_Face_Int32_Color(cell,((odds>0)?(odds+"%"):"-"),1,23,((od
 }
 }
 let more=((this.run.TierBonus>0)?(("Your Merchant's Seals add "+this.run.TierBonus)+". "):"");
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(260,826,1400,70),(((("The shop goes up a tier every day. "+(more??''))+"Each shop slot also has a ")+12)+"% chance to offer a hero you already own instead."),2,21,InkUi.Soft,4,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(260,826,1400,70),(((("The shop goes up a tier every day. "+(more??''))+"Each shop slot also has a ")+12)+"% chance to offer a hero you already own instead. Heroes you have at three stars turn up far less."),2,21,InkUi.Soft,4,true);
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(785,918,350,96),"Close",42,true,1)){this.showOdds=false;
 }
 }
