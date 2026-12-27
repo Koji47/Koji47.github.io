@@ -61,10 +61,17 @@ U.GUI.text=(r,s,st,c,m)=>{
  const a=Math.min(1,c.a);if(a<=.003||!s)return;
  const size=st.fontSize,fam=st.font.family,font=size+'px '+fam,line=size*1.24;place(m);g.globalAlpha=a;g.font=font;g.fillStyle=`rgb(${byte(c.r)},${byte(c.g)},${byte(c.b)})`;
  up[fam]??=(()=>{g.font='100px '+fam;const v=g.measureText('H').fontBoundingBoxAscent/100;g.font=font;return v})();
- let rows=s.split('\n');
+ const paint=[];   // where the colour changes, from <color=#...> tags
+ if(s.includes('<color'))s=s.split(/(<color=#\w+>|<\/color>)/).reduce((o,t)=>{if(t.startsWith('<color=')){paint.push([o.length,t.slice(7,-1)]);return o}if(t=='</color>'){paint.push([o.length,null]);return o}return o+t},'');
+ const plain=g.fillStyle;let rows=s.split('\n');
  if(st.wordWrap)rows=rows.flatMap(p=>{const o=[];let cur='';for(const w of p.split(' ')){const t=cur?cur+' '+w:w;if(cur&&measure(t,font)>r.width){o.push(cur);cur=w}else cur=t}o.push(cur);return o});
  g.font=font;const col=st.alignment%3,row=Math.floor(st.alignment/3),all=rows.length*line,top=r.y+(r.height-all)*row/2;
- rows.forEach((t,i)=>{const w=col?measure(t,font):0;g.font=font;g.fillText(t,r.x+(r.width-w)*col/2,top+i*line+up[fam]*size)})};
+ let at=0;
+ rows.forEach((t,i)=>{const w=col?measure(t,font):0,y=top+i*line+up[fam]*size;let x=r.x+(r.width-w)*col/2;g.font=font;
+  if(!paint.length){g.fillText(t,x,y);return}
+  const end=at+t.length,cuts=[at,...paint.map(q=>q[0]).filter(q=>q>at&&q<end),end];   // a row break always stands for one letter, so 'at' keeps count
+  for(let k=0;k+1<cuts.length;k++){const part=s.slice(cuts[k],cuts[k+1]),now=paint.filter(q=>q[0]<=cuts[k]).pop();g.font=font;g.fillStyle=now?.[1]??plain;g.fillText(part,x,y);x+=measure(part,font)}
+  at=end+1})};
 
 // ---- the game loop ----
 let root,flow,shop,dirty=0,last=0,wake=0,seen=null;

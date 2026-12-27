@@ -94,6 +94,13 @@ let dmg=Math.max(1,attacker.Attack);
 if((attacker.Def.Strike===4&&!attacker.Struck)){dmg=Math.trunc((dmg*attacker.Def.StrikePct)/100);
 }
 attacker.Struck=true;
+if(((target.Dodges>0)&&(target.Sleep<=0))){
+target.Dodges--;
+this.Emit(23,attacker.Id,target.Id,target.Dodges);
+this.HitOthers(attacker,target,enemySide,Math.max(1,Math.trunc((dmg*attacker.Def.StrikePct)/100)));
+this.AddCharge(attacker,true);
+return;
+}
 if(BattleSim_Sim.Blocks(target)){
 this.Emit(16,attacker.Id,target.Id,0);
 this.HitOthers(attacker,target,enemySide,Math.max(1,Math.trunc((dmg*attacker.Def.StrikePct)/100)));
@@ -303,16 +310,26 @@ break;
 case 24:owner.Taunts=true;
 this.Emit(20,owner.Id,owner.Id,0);
 break;
-case 25:owner.Quick=Math.min(60,(owner.Quick+ab.Amount));
+case 25:this.Quicken(owner,owner,ab.Amount);
 break;
-case 26:this.CopySkills(owner);
-break;
-case 27:let weakened=this.StrongestEnemy(owner);
-let loss=(weakened==null?0:Math.min((weakened.Attack-1),Math.trunc((weakened.Attack*ab.Amount)/100)));
-if((loss<=0)){break;
+case 26:for(let i=0;(i<this.units.length);i++){if(((this.units[i].Side===owner.Side&&this.units[i].Alive)&&(this.units[i].Hp>0))){this.Quicken(owner,this.units[i],ab.Amount);
 }
-weakened.Attack=(weakened.Attack-loss);
-this.Emit(22,owner.Id,weakened.Id,loss);
+}
+break;
+case 28:if((other!=null&&(other.Hp>0))){this.HitExtra(owner,other,Math.max(1,Math.trunc((owner.Attack*ab.Amount)/100)));
+}
+break;
+case 29:if((owner.Hp>0)){this.Heal(owner,owner,Math.max(1,Math.trunc((owner.Attack*ab.Amount)/100)));
+}
+break;
+case 30:owner.Dodges=(owner.Dodges+ab.Amount);
+this.Emit(22,owner.Id,owner.Id,owner.Dodges);
+break;
+case 31:for(let i=0;(i<this.units.length);i++){if(((this.units[i].Side!==owner.Side&&this.units[i].Alive)&&(this.units[i].Hp>0))){this.HitExtra(owner,this.units[i],ab.Amount);
+}
+}
+break;
+case 27:this.CopySkills(owner,ab.Amount);
 break;
 case 23:this.CollectLine(owner.Side,false);
 for(let i=0;(i<this.scratch.length);i++){this.GainHp(owner,this.scratch[i],ab.Amount);
@@ -397,24 +414,34 @@ for(let i=0;(i<this.units.length);i++){if(((this.units[i].Side!==owner.Side&&thi
 }
 return best;
 }
- CopySkills(owner){
+ Quicken(source,target,pct){
+if((target.Quick>=60)){return;
+}
+target.Quick=Math.min(60,(target.Quick+pct));
+this.Emit(24,source.Id,target.Id,target.Quick);
+}
+ CopySkills(owner,count){
+let copied=[];
+while((copied.length<count)){
 let ally=null;
 for(let i=0;(i<this.units.length);i++){
 let u=this.units[i];
-if(((u.Side!==owner.Side||(u.Row>=owner.Row))||u.Def.Rarity===5)){continue;
+if((((u.Side!==owner.Side||(u.Row>=owner.Row))||u.Def.Rarity===5)||copied.includes(u))){continue;
 }
 if(((ally==null||(u.Row>ally.Row))||((u.Row===ally.Row&&(Math.abs((u.Lane-owner.Lane))<Math.abs((ally.Lane-owner.Lane))))))){ally=u;
 }
 }
 if(ally==null){return;
 }
+copied.push(ally);
 let before=owner.Granted.length;
 for(let i=0;(i<ally.Def.Abilities.length);i++){
 let ab=ally.Def.Abilities[i];
-if(((ab.Effect!==24&&ab.Effect!==26)&&ab.Effect!==17)){owner.Granted=BattleSim_Sim.Append(owner.Granted,ab);
+if(((ab.Effect!==24&&ab.Effect!==27)&&ab.Effect!==17)){owner.Granted=BattleSim_Sim.Append(owner.Granted,ab);
 }
 }
 if((owner.Granted.length>before)){this.Emit(21,owner.Id,ally.Id,0);
+}
 }
 }
  AddDoubles(owner,pct){
@@ -518,7 +545,7 @@ if((u.Alive&&(u.Hp<=0))){
 let back=(u.Revived?null:BattleSim_Sim.Find(u,17));
 if(back!=null){
 u.Revived=true;
-u.Hp=Math.max(1,Math.trunc((u.MaxHp*back.Amount)/100));
+u.Hp=Math.max(1,Math.trunc((u.MaxHp*Math.min(100,back.Amount))/100));
 u.Burn=u.Poison=u.Chill=u.Shock=u.Sleep=0;
 this.Emit(15,u.Id,u.Id,u.Hp);
 continue;
@@ -611,6 +638,7 @@ class BattleSim_Unit{
  Revived=false;
  Taunts=false;
  Quick=0;
+ Dodges=0;
  get Lane(){
 return Team.LaneOf(this.Slot);
 }
@@ -733,6 +761,140 @@ class BossDef{
  Unit=null;
 }
 const EventKind={0:'BossHunt',1:'TreasureTanuki',2:'Duel',3:'Blessing',4:'HotSprings',5:'Lanterns',6:'BlackMarket'};
+class Ghost{
+ Day=0;
+ Mode=0;
+ Rating=0;
+ Run=0;
+ Savings=0;
+ Units=new Array(9).fill(null);
+ static Write(run,mode,rating,runNumber){
+let heroes="";
+for(let i=0;(i<9);i++){
+let u=run.Units[i];
+if(u==null){continue;
+}
+heroes+=((((((((((((heroes===""?"":";"))??'')+i)+",")+(u.Base.Id??''))+",")+u.Level)+",")+(Ghost.GiftPath(u)??''))+",")+(Ghost.ItemList(u)??''));
+}
+return (heroes===""?"":((((((((((("1|"+run.Day)+"|")+mode)+"|")+rating)+"|")+runNumber)+"|")+run.Gold)+"|")+(heroes??'')));
+}
+ static Read(line){
+if(!line){return null;
+}
+let p=line.split("|");
+if((p.length!==7||p[0]!=="1")){return null;
+}
+let g=Object.assign(new Ghost(),{Day:Ghost.Number(p[1]),Mode:Ghost.Number(p[2]),Rating:Ghost.Number(p[3]),Run:Ghost.Number(p[4]),Savings:Ghost.Number(p[5])});
+let heroes=p[6].split(";");
+if((heroes.length>6)){return null;
+}
+for(let i=0;(i<heroes.length);i++){
+let h=heroes[i].split(",");
+if(h.length!==5){return null;
+}
+let slot=Ghost.Number(h[0]),level=Ghost.Number(h[2]);
+let u=Object.assign(new OwnedUnit(),{Base:Ghost.Hero(h[1]),Level:level});
+if(((((((slot<0)||(slot>=9))||g.Units[slot]!=null)||u.Base==null)||(level<1))||(level>4))){return null;
+}
+if((!Ghost.Learn(u,h[3])||!Ghost.Equip(u,h[4]))){return null;
+}
+g.Units[slot]=u;
+}
+return g;
+}
+ ToTeam(){
+let t=Object.assign(new Team(),{Savings:this.Savings});
+for(let i=0;(i<this.Units.length);i++){if(this.Units[i]!=null){t.Units[i]=this.Units[i].ToDef();
+}
+}
+return t;
+}
+ static Pick(lines,mode,rating,met,rng){
+let best=[];
+let least=2147483647;
+for(let i=0;(i<lines.length);i++){
+let g=Ghost.Read(lines[i]);
+if(g==null){continue;
+}
+let distance=(((g.Mode===mode?0:10000))+(Ghost.Band((g.Rating-rating))*1000));
+for(let j=0;(j<met.length);j++){if(met[j]===g.Run){distance++;
+}
+}
+if((distance>least)){continue;
+}
+if((distance<least)){
+least=distance;
+best.length=0;
+}
+best.push(lines[i]);
+}
+return (best.length===0?null:best[rng.Next(best.length)]);
+}
+ static StrengthPct(rivalPct){
+return Math.min(100,Math.trunc((88*rivalPct)/100));
+}
+ static Band(gap){
+gap=Math.abs(gap);
+return ((gap<=200)?0:((gap<=500)?1:((gap<=1000)?2:3)));
+}
+ static Number(s){
+let n=0;
+return (((n=/^\d+$/.test(s)?+s:null)!=null)?n:(-1));
+}
+ static Hero(id){
+let all=Roster.All();
+for(let i=0;(i<all.length);i++){if(all[i].Id===id){return all[i];
+}
+}
+return null;
+}
+ static GiftPath(u){
+let path="";
+let options=u.Base.Gifts;
+for(let i=0;(i<u.Gifts.length);i++){
+path+=((options[0].Id===u.Gifts[i].Id?"0":"1")??'');
+options=u.Gifts[i].Upgrades;
+}
+return path;
+}
+ static Learn(u,path){
+if((path.length>((u.Base.Gifts==null?0:2)))){return false;
+}
+for(let i=0;(i<path.length);i++){u.Gifts.push(u.GiftChoice((path.substr(i,1)==="0"?0:1)));
+}
+return true;
+}
+ static ItemList(u){
+let all=Roster.HeroItems();
+let list="";
+for(let i=0;(i<all.length);i++){
+let n=0;
+for(let j=0;(j<u.Items.length);j++){if(u.Items[j].Id===all[i].Id){n++;
+}
+}
+if((n>0)){list+=((((((list===""?"":"/"))??'')+(all[i].Id??''))+"*")+n);
+}
+}
+return list;
+}
+ static Equip(u,list){
+if(list===""){return true;
+}
+let all=Roster.HeroItems();
+let parts=list.split("/");
+for(let i=0;(i<parts.length);i++){
+let item=parts[i].split("*");
+let n=(item.length===2?Ghost.Number(item[1]):(-1));
+if(((n<1)||(n>99))){return false;
+}
+for(let k=0;(k<all.length);k++){if(all[k].Id===item[0]){for(let j=0;(j<n);j++){u.Items.push(all[k]);
+}
+}
+}
+}
+return true;
+}
+}
 class HeroItem{
  Id=null;
  HpBonus=0;
@@ -766,7 +928,7 @@ return null;
 }
 class Elo{
  static Change(rating,wins,rounds,finished,runsPlayed){
-let change=(finished?Math.max(30,(60-(8*((rounds-12))))):(((wins*4)+(rounds*2))-66));
+let change=(finished?Math.max(30,(60-(8*((rounds-15))))):(((wins*4)+(rounds*2))-72));
 if((runsPlayed<5)){change=Math.trunc((change*150)/100);
 }
 return (Math.max(100,(rating+change))-rating);
@@ -774,7 +936,7 @@ return (Math.max(100,(rating+change))-rating);
 }
 class Twists{
  static All(){
-return [Object.assign(new Twist(),{Name:"Fresh Faces",Text:"3 free rerolls every day.",Mods:Object.assign(new RunMods(),{FreeRerollsPerDay:3})}),Object.assign(new Twist(),{Name:"Glass Blades",Text:"Every hero on both teams has double attack.",Mods:Object.assign(new RunMods(),{AllAttackPct:200})}),Object.assign(new Twist(),{Name:"Market Day",Text:"Every hero costs 30% less.",Mods:Object.assign(new RunMods(),{HeroPricePct:70})}),Object.assign(new Twist(),{Name:"Item Rush",Text:"Buy up to 3 items a day, for 3 gold less each.",Mods:Object.assign(new RunMods(),{ItemsPerDay:3,ItemDiscount:3})}),Object.assign(new Twist(),{Name:"Twin Souls",Text:"Two copies make two stars instead of three, but rivals are 15% stronger.",Mods:Object.assign(new RunMods(),{CopiesForLevel2:2,RivalPct:115})}),Object.assign(new Twist(),{Name:"Piggy Bank",Text:"Saved gold earns three times the interest, up to 15 a day.",Mods:Object.assign(new RunMods(),{InterestRate:3,MaxInterest:15})}),Object.assign(new Twist(),{Name:"Spoils of War",Text:"Every win earns a free item. You pick which.",Mods:Object.assign(new RunMods(),{ItemOnWin:true})}),Object.assign(new Twist(),{Name:"Last Stand",Text:"One life, 12 extra gold a day, and 10 wins to finish.",Mods:Object.assign(new RunMods(),{StartingLives:1,GoldPerDay:46,WinsToFinish:10})})];
+return [Object.assign(new Twist(),{Name:"Fresh Faces",Text:"3 free rerolls every day.",Mods:Object.assign(new RunMods(),{FreeRerollsPerDay:3})}),Object.assign(new Twist(),{Name:"Glass Blades",Text:"Every hero on both teams has double attack.",Mods:Object.assign(new RunMods(),{AllAttackPct:200})}),Object.assign(new Twist(),{Name:"Market Day",Text:"Every hero costs 30% less.",Mods:Object.assign(new RunMods(),{HeroPricePct:70})}),Object.assign(new Twist(),{Name:"Item Rush",Text:"Buy up to 3 items a day, for 3 gold less each.",Mods:Object.assign(new RunMods(),{ItemsPerDay:3,ItemDiscount:3})}),Object.assign(new Twist(),{Name:"Twin Souls",Text:"Two copies make two stars instead of three, but rivals are 15% stronger.",Mods:Object.assign(new RunMods(),{CopiesForLevel2:2,RivalPct:115})}),Object.assign(new Twist(),{Name:"Piggy Bank",Text:"Saved gold earns three times the interest, up to 15 a day.",Mods:Object.assign(new RunMods(),{InterestRate:3,MaxInterest:15})}),Object.assign(new Twist(),{Name:"Spoils of War",Text:"Every win earns a free item. You pick which.",Mods:Object.assign(new RunMods(),{ItemOnWin:true})}),Object.assign(new Twist(),{Name:"Last Stand",Text:"One life, 12 extra gold a day, and 12 wins to finish.",Mods:Object.assign(new RunMods(),{StartingLives:1,GoldPerDay:46,WinsToFinish:12})})];
 }
  static ForDay(dayNumber){
 let all=Twists.All();
@@ -796,7 +958,7 @@ class RunMods{
  ItemsPerDay=1;
  CopiesForLevel2=3;
  StartingLives=3;
- WinsToFinish=12;
+ WinsToFinish=15;
  ItemOnWin=false;
  AllHpPct=100;
  AllAttackPct=100;
@@ -807,8 +969,8 @@ class Opponents{
  static Generate(day,rng){
 let pool=Roster.All();
 let size=Math.min(6,(2+Math.trunc(day/2)));
-let level2Count=Math.max(0,Math.trunc(((day-3))/2));
-let level3Count=Math.max(0,Math.trunc(((day-11))/2));
+let level2Count=Math.max(0,Math.trunc(((day-3))/3));
+let level3Count=Math.max(0,Math.trunc(((day-12))/3));
 let itemCount=Opponents.ItemsOn(day);
 let items=Roster.HeroItems();
 let tier=ShopTiers.ForDay(day);
@@ -898,6 +1060,13 @@ return d;
  static One(trigger,effect,amount){
 return [Roster.A(trigger,effect,amount)];
 }
+ static Both(first,second){
+return [first,second];
+}
+ static Grows(g,oneWay,another){
+g.Upgrades=[oneWay,another];
+return g;
+}
  static Student(d,gifts){
 d.Gifts=gifts;
 return d;
@@ -925,12 +1094,12 @@ return pool[0];
  static All(){
 let veilstep=Roster.U("Veilstep",1,3,1,89,21,15,[Roster.A(0,2,6)]);
 veilstep.Targeting=1;
-return [Roster.U("Nightsliver",1,0,1,48,14,10,[]),Roster.U("Ironveil",1,1,0,175,13,20,[Roster.A(2,2,1)]),Roster.U("Smokefang",1,2,1,74,20,17,[Roster.A(1,2,6)]),veilstep,Roster.U("Lanternkeeper",2,0,0,133,13,21,[Roster.A(3,1,20)]),Roster.U("Boneferry",2,1,0,133,16,23,[Roster.A(3,4,8)]),Roster.U("Dirgecaller",2,2,1,75,23,20,[Roster.A(1,5,7)]),Roster.U("Gravewisp",2,3,1,92,37,19,[Roster.A(3,6,45)]),Roster.PowersUp(Roster.U("Stormcub",3,0,0,125,14,21,[]),5,25,7,0,[]),Roster.PowersUp(Roster.U("Cometkit",3,2,1,66,20,19,[]),4,20,10,0,[Roster.A(4,6,30)]),Roster.PowersUp(Roster.U("Dawnling",3,3,1,79,21,18,[]),3,50,34,0,[Roster.A(1,0,8)]),Roster.PowersUp(Roster.U("Halofang",3,4,0,136,16,20,[]),5,60,12,16,[Roster.A(4,1,30)]),Roster.Student(Roster.U("Prefectling",4,0,0,143,16,21,[]),[Object.assign(new Gift(),{Id:"Guard the Line",Abilities:Roster.One(0,23,12)}),Object.assign(new Gift(),{Id:"Over Here!",HpBonus:45,Abilities:Roster.One(0,24,1)}),Object.assign(new Gift(),{Id:"Stand Tall",HpBonus:60}),Object.assign(new Gift(),{Id:"Hold Together",Abilities:Roster.One(2,1,2)})]),Roster.Student(Roster.U("Sparkpupil",4,0,1,62,21,18,[]),[Object.assign(new Gift(),{Id:"Static Palm",Abilities:Roster.One(1,10,1)}),Object.assign(new Gift(),{Id:"Double Tap",Abilities:Roster.One(1,15,5)}),Object.assign(new Gift(),{Id:"Chain Spark",Strike:2,StrikePct:50}),Object.assign(new Gift(),{Id:"Top of the Class",Abilities:Roster.One(5,2,25)})]),Roster.Student(Roster.U("Quillscholar",4,1,1,51,17,14,[Roster.A(1,2,1)]),[Object.assign(new Gift(),{Id:"Study Group",Abilities:Roster.One(0,4,2)}),Object.assign(new Gift(),{Id:"Speed Reader",Abilities:Roster.One(1,25,7)}),Object.assign(new Gift(),{Id:"Copy Notes",Abilities:Roster.One(0,26,1)}),Object.assign(new Gift(),{Id:"Find the Flaw",Abilities:Roster.One(0,27,25)})]),Roster.Student(Roster.U("Vaultling",4,2,0,177,25,34,[Roster.A(2,0,5)]),[Object.assign(new Gift(),{Id:"Deep Breath",Abilities:Roster.One(2,0,3)}),Object.assign(new Gift(),{Id:"Hit Back",Abilities:Roster.One(2,15,4)}),Object.assign(new Gift(),{Id:"Not Done Yet",Abilities:Roster.One(3,17,25)}),Object.assign(new Gift(),{Id:"Ground Slam",Strike:3,StrikePct:45})]),Roster.Striking(Roster.U("Twinsever",5,0,1,56,14,17,[]),1,40),Roster.Striking(Roster.U("Warpiercer",5,1,0,148,16,22,[]),2,70),Roster.Striking(Roster.U("Silentdraw",5,2,1,75,18,18,[]),4,300),Roster.Striking(Roster.U("Moonreaver",5,4,0,195,24,28,[]),3,100),Roster.U("Frostshackle",6,0,0,151,14,21,[Roster.A(1,9,1)]),Roster.U("Voltneedle",6,1,1,67,21,16,[Roster.A(1,10,1)]),Roster.U("Cinderhide",6,2,0,139,13,22,[Roster.A(2,7,3)]),Roster.U("Venomcoil",6,3,1,118,30,16,[Roster.A(1,8,5)]),Roster.U("Coinsnatch",7,0,1,78,16,13,[Roster.A(0,11,1)]),Roster.U("Anchorjaw",7,1,0,160,19,26,[Roster.A(0,12,12)]),Roster.Striking(Roster.U("Hullbreaker",7,2,1,82,21,26,[Roster.A(0,13,2)]),3,60),Roster.U("Dreadmast",7,4,0,163,18,22,[Roster.A(0,14,2)]),Roster.U("Sun Wukong",8,5,0,199,23,20,[Roster.A(0,16,30),Roster.A(3,17,40)]),Roster.Striking(Roster.U("Lu Bu",9,5,0,251,28,26,[Roster.A(0,18,20),Roster.A(5,2,8),Roster.A(5,19,1)]),3,100),Roster.Striking(Roster.U("Musashi",10,5,0,181,26,17,[Roster.A(2,20,3)]),1,100),Roster.U("Tamamo",11,5,1,91,15,9,[Roster.A(0,21,60),Roster.A(1,22,6)])];
+return [Roster.U("Nightsliver",1,0,1,48,14,10,[]),Roster.U("Ironveil",1,1,0,175,13,20,[Roster.A(2,2,1)]),Roster.U("Smokefang",1,2,1,74,20,17,[Roster.A(1,2,6)]),veilstep,Roster.U("Lanternkeeper",2,0,0,133,13,21,[Roster.A(3,1,20)]),Roster.U("Boneferry",2,1,0,133,16,23,[Roster.A(3,4,8)]),Roster.U("Dirgecaller",2,2,1,75,23,20,[Roster.A(1,5,7)]),Roster.U("Gravewisp",2,3,1,92,37,19,[Roster.A(3,6,45)]),Roster.PowersUp(Roster.U("Stormcub",3,0,0,125,14,21,[]),5,25,7,0,[]),Roster.PowersUp(Roster.U("Cometkit",3,2,1,66,20,19,[]),4,20,10,0,[Roster.A(4,6,30)]),Roster.PowersUp(Roster.U("Dawnling",3,3,1,79,21,18,[]),3,50,34,0,[Roster.A(1,0,8)]),Roster.PowersUp(Roster.U("Halofang",3,4,0,136,16,20,[]),5,60,12,16,[Roster.A(4,1,30)]),Roster.Student(Roster.U("Prefectling",4,0,0,143,16,21,[]),[Roster.Grows(Object.assign(new Gift(),{Id:"Guard the Line",Abilities:Roster.One(0,23,12)}),Object.assign(new Gift(),{Id:"Shield Wall",Abilities:Roster.One(0,23,32)}),Object.assign(new Gift(),{Id:"Hold Together",Abilities:Roster.Both(Roster.A(0,23,12),Roster.A(2,1,2))})),Roster.Grows(Object.assign(new Gift(),{Id:"Over Here!",HpBonus:60,Abilities:Roster.One(0,24,1)}),Object.assign(new Gift(),{Id:"Stand Tall",HpBonus:150,Abilities:Roster.One(0,24,1)}),Object.assign(new Gift(),{Id:"Icy Stare",HpBonus:60,Abilities:Roster.Both(Roster.A(0,24,1),Roster.A(2,9,1))}))]),Roster.Student(Roster.U("Sparkpupil",4,0,1,62,21,18,[]),[Roster.Grows(Object.assign(new Gift(),{Id:"Static Palm",Abilities:Roster.One(0,4,2)}),Object.assign(new Gift(),{Id:"Full Circuit",Abilities:Roster.One(0,4,3)}),Object.assign(new Gift(),{Id:"Live Wire",Abilities:Roster.Both(Roster.A(0,4,2),Roster.A(5,4,5))})),Roster.Grows(Object.assign(new Gift(),{Id:"Double Tap",Abilities:Roster.One(1,15,7)}),Object.assign(new Gift(),{Id:"Triple Tap",Abilities:Roster.One(1,15,16)}),Object.assign(new Gift(),{Id:"Chain Spark",Strike:2,StrikePct:50,Abilities:Roster.One(1,15,7)}))]),Roster.Student(Roster.U("Quillscholar",4,1,1,51,17,14,[Roster.A(1,2,1)]),[Roster.Grows(Object.assign(new Gift(),{Id:"Study Group",Abilities:Roster.One(0,26,5)}),Object.assign(new Gift(),{Id:"Cram Session",Abilities:Roster.One(0,26,11)}),Object.assign(new Gift(),{Id:"Pep Talk",Abilities:Roster.Both(Roster.A(0,26,5),Roster.A(1,26,1))})),Roster.Grows(Object.assign(new Gift(),{Id:"Copy Notes",Abilities:Roster.One(0,27,1)}),Object.assign(new Gift(),{Id:"Word for Word",Abilities:Roster.One(0,27,2)}),Object.assign(new Gift(),{Id:"Speed Reader",Abilities:Roster.Both(Roster.A(0,27,1),Roster.A(1,25,7))}))]),Roster.Student(Roster.U("Vaultling",4,2,0,177,25,34,[Roster.A(2,0,5)]),[Roster.Grows(Object.assign(new Gift(),{Id:"Deep Breath",Abilities:Roster.One(2,0,2)}),Object.assign(new Gift(),{Id:"Iron Lungs",HpBonus:25,Abilities:Roster.One(2,0,5)}),Object.assign(new Gift(),{Id:"Not Done Yet",Abilities:Roster.Both(Roster.A(2,0,2),Roster.A(3,17,25))})),Roster.Grows(Object.assign(new Gift(),{Id:"Hit Back",Abilities:Roster.One(2,15,3)}),Object.assign(new Gift(),{Id:"Hit Harder",Abilities:Roster.One(2,15,8)}),Object.assign(new Gift(),{Id:"Ground Slam",Abilities:Roster.Both(Roster.A(2,15,3),Roster.A(2,31,1))}))]),Roster.Striking(Roster.U("Twinsever",5,0,1,56,14,17,[]),1,40),Roster.Striking(Roster.U("Warpiercer",5,1,0,148,16,22,[]),2,70),Roster.Striking(Roster.U("Silentdraw",5,2,1,75,18,18,[]),4,300),Roster.Striking(Roster.U("Moonreaver",5,4,0,195,24,28,[]),3,100),Roster.U("Frostshackle",6,0,0,151,14,21,[Roster.A(1,9,1)]),Roster.U("Voltneedle",6,1,1,67,21,16,[Roster.A(1,10,1)]),Roster.U("Cinderhide",6,2,0,139,13,22,[Roster.A(2,7,3)]),Roster.U("Venomcoil",6,3,1,118,30,16,[Roster.A(1,8,5)]),Roster.U("Coinsnatch",7,0,1,78,16,13,[Roster.A(0,11,1)]),Roster.U("Anchorjaw",7,1,0,160,19,26,[Roster.A(0,12,12)]),Roster.Striking(Roster.U("Hullbreaker",7,2,1,82,21,26,[Roster.A(0,13,2)]),3,60),Roster.U("Dreadmast",7,4,0,163,18,22,[Roster.A(0,14,2)]),Roster.U("Sun Wukong",8,5,0,199,23,20,[Roster.A(0,16,30),Roster.A(3,17,40)]),Roster.Striking(Roster.U("Lu Bu",9,5,0,251,28,26,[Roster.A(0,18,20),Roster.A(5,2,8),Roster.A(5,19,1)]),3,100),Roster.Striking(Roster.U("Musashi",10,5,0,181,26,17,[Roster.A(2,20,3)]),1,100),Roster.U("Tamamo",11,5,1,91,15,9,[Roster.A(0,21,60),Roster.A(1,22,6)])];
 }
  static HeroItems(){
-return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:20}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:[Roster.A(1,15,3)]}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:10}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:[Roster.A(1,8,1)]}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:[Roster.A(2,9,1)]}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:[Roster.A(2,0,3)]}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:[Roster.A(0,11,3)]}),Object.assign(new HeroItem(),{Id:"Power Lens",AttackBonus:3,AddedAbilities:[Roster.A(0,2,3)]}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",HpBonus:25,AddedAbilities:[Roster.A(3,1,15)]}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AttackBonus:7}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",SpeedPct:20}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",HpBonus:20,AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Guardian Plate",HpBonus:45})];
+return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:30}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:4}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:12}),Object.assign(new HeroItem(),{Id:"Power Lens",AddedAbilities:Roster.One(1,2,2)}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AddedAbilities:Roster.One(1,28,20)}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",AddedAbilities:Roster.One(1,29,30)}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:Roster.One(1,8,2)}),Object.assign(new HeroItem(),{Id:"Guardian Plate",AddedAbilities:Roster.One(2,15,5)}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:Roster.One(2,9,1)}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",AddedAbilities:Roster.One(0,30,1)}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:Roster.One(3,17,15)}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:Roster.One(3,31,9)}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",AddedAbilities:Roster.One(1,5,2)}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:Roster.One(0,11,3)})];
 }
- static heroItemCost=[6,6,8,8,9,8,8,10,11,10,12,13,11,12];
+ static heroItemCost=[8,8,8,10,10,9,10,9,8,10,12,8,9,10];
  static Items(){
 let list=[];
 let items=Roster.HeroItems();
@@ -1011,10 +1180,11 @@ this.StartDay();
 }
  StartDay(){
 this.Day++;
-this.LastIncome=(this.Mods.GoldPerDay+(2*((this.Day-1))));
-this.LastInterest=((this.Day>1)?this.InterestOn(this.Gold):0);
+let first=this.Day===1;
+this.LastIncome=((this.Mods.GoldPerDay+(2*((this.Day-1))))-((first?4:0)));
+this.LastInterest=(first?0:this.InterestOn(this.Gold));
 this.Gold=(this.Gold+(this.LastIncome+this.LastInterest));
-this.FreeRerolls=this.Mods.FreeRerollsPerDay;
+this.FreeRerolls=(this.Mods.FreeRerollsPerDay+((first?1:0)));
 this.ItemsUsed=0;
 let keep=this.ShopLocked;
 this.ShopLocked=false;
@@ -1046,7 +1216,7 @@ for(let i=0;(i<this.Units.length);i++){if((this.Units[i]!=null&&(this.Units[i].L
 return ((owned.length>0)?owned[this.rng.Next(owned.length)]:null);
 }
  IsUsable(item){
-if(item.Kind===1){return (this.Tier<14);
+if(item.Kind===1){return (this.Tier<16);
 }
 if(item.Kind===2){return (this.ItemsPerDay<3);
 }
@@ -1077,16 +1247,22 @@ if((pick<0)){s.Item=usable[i];
 this.Shop[4]=s;
 return true;
 }
- EndDay(){
+ GhostsMet=[];
+ LastGhost=null;
+ EndDay(ghost){
 if(this.Status!==0){return null;
 }
 this.Event=null;
 this.LastMaxTicks=600;
 let mine=this.BuildTeam();
 mine.Savings=this.Gold;
-let theirs=Opponents.Generate(this.Day,this.rng);
+this.LastGhost=Ghost.Read(ghost);
+if(this.LastGhost!=null){this.GhostsMet.push(this.LastGhost.Run);
+}
+let theirs=(this.LastGhost!=null?this.LastGhost.ToTeam():Opponents.Generate(this.Day,this.rng));
+let rivalPct=(this.LastGhost!=null?Ghost.StrengthPct(this.Mods.RivalPct):this.Mods.RivalPct);
 RunState.Scale(mine,this.Mods.AllHpPct,this.Mods.AllAttackPct);
-RunState.Scale(theirs,Math.trunc((this.Mods.AllHpPct*this.Mods.RivalPct)/100),Math.trunc((this.Mods.AllAttackPct*this.Mods.RivalPct)/100));
+RunState.Scale(theirs,Math.trunc((this.Mods.AllHpPct*rivalPct)/100),Math.trunc((this.Mods.AllAttackPct*rivalPct)/100));
 let hi=BigInt(this.rng.NextU32());
 let lo=BigInt(this.rng.NextU32());
 let battleSeed=((BigInt.asUintN(64,hi<<BigInt(32)))|lo);
@@ -1719,7 +1895,7 @@ class OwnedUnit{
 return ((this.Base.Gifts!=null&&(this.Gifts.length<2))&&(this.Lessons>=LessonRules.For(this.Gifts.length)));
 }
  GiftChoice(option){
-return this.Base.Gifts[((this.Gifts.length*2)+option)];
+return (this.Gifts.length===0?this.Base.Gifts[option]:this.Gifts[(this.Gifts.length-1)].Upgrades[option]);
 }
  Items=[];
  static Combine(list,a){
@@ -1759,6 +1935,9 @@ for(let i=0;(i<g.Abilities.length);i++){OwnedUnit.Combine(all,g.Abilities[i]);
 }
 d.Abilities=all.slice();
 }
+ Bare(){
+return Object.assign(new OwnedUnit(),{Base:this.Base,Level:this.Level}).ToDef();
+}
  ToDef(){
 let pct=this.StatPct;
 let hp=Math.trunc((this.Base.MaxHp*pct)/100);
@@ -1786,10 +1965,9 @@ d.AttackIntervalTicks=Math.max(Math.min(3,this.Base.AttackIntervalTicks),Math.tr
 d.Rarity=this.Base.Rarity;
 d.Abilities=OwnedUnit.Scaled(this.Base.Abilities,pct);
 if(extra!=null){
-let all=[];
-if(d.Abilities!=null){all.push(...d.Abilities);
+let all=[...d.Abilities];
+for(let i=0;(i<extra.length);i++){OwnedUnit.Combine(all,extra[i]);
 }
-all.push(...extra);
 d.Abilities=all.slice();
 }
 d.Role=this.Base.Role;
@@ -1797,7 +1975,7 @@ d.Targeting=this.Base.Targeting;
 d.Strike=this.Base.Strike;
 d.StrikePct=this.Base.StrikePct;
 d.Gifts=this.Base.Gifts;
-for(let i=0;(i<this.Gifts.length);i++){OwnedUnit.Learn(d,this.Levelled(this.Gifts[i]));
+if((this.Gifts.length>0)){OwnedUnit.Learn(d,this.Levelled(this.Gifts[(this.Gifts.length-1)]));
 }
 let f=this.Base.Transform;
 if(f!=null){
@@ -1845,9 +2023,9 @@ class ItemDef{
 const ItemKind={0:'ForHero',1:'ShopUp',2:'MoreItems'};
 class ShopTiers{
  static price=[10,15,20,30,40,60];
- static odds=[[100,0,0,0,0,0],[86,14,0,0,0,0],[72,28,0,0,0,0],[60,34,6,0,0,0],[48,36,16,0,0,0],[38,35,23,4,0,0],[29,34,29,8,0,0],[22,30,33,13,2,0],[15,26,35,18,5,1],[11,21,34,23,9,2],[7,17,31,28,14,3],[4,12,28,33,19,4],[2,8,24,35,25,6],[1,5,18,36,32,8]];
+ static odds=[[100,0,0,0,0,0],[86,14,0,0,0,0],[72,28,0,0,0,0],[60,34,6,0,0,0],[48,36,16,0,0,0],[38,35,23,4,0,0],[29,34,29,8,0,0],[22,30,33,13,2,0],[15,25,34,18,6,2],[11,20,33,23,9,4],[7,16,30,27,14,6],[4,11,26,32,19,8],[2,7,22,34,25,10],[1,4,16,35,31,13],[0,2,12,33,36,17],[0,1,8,30,40,21]];
  static ForDay(day){
-return Math.max(1,Math.min(14,day));
+return Math.max(1,Math.min(16,day));
 }
  static Price(r){
 return ShopTiers.price[r];
@@ -1938,6 +2116,7 @@ class Gift{
  Strike=0;
  StrikePct=0;
  Abilities=new Array(0).fill(null);
+ Upgrades=null;
 }
 class AbilityDef{
  Trigger=0;
@@ -1947,8 +2126,8 @@ class AbilityDef{
 class Rules{
 }
 const Outcome={0:'LeftWins',1:'RightWins',2:'Draw'};
-const EventType={0:'Attack',1:'Heal',2:'Buff',3:'AbilityDamage',4:'Death',5:'Transform',6:'SetBurn',7:'SetPoison',8:'SetChill',9:'SetShock',10:'BurnDamage',11:'PoisonDamage',12:'Gold',13:'GainHp',14:'Double',15:'Revive',16:'Block',17:'Drain',18:'SetSleep',19:'SetTails',20:'Taunt',21:'Copy',22:'Weaken'};
-const Effect={0:'HealSelf',1:'HealAllies',2:'BuffSelfAttack',3:'DamageRandomEnemy',4:'BuffAlliesAttack',5:'HealFrontline',6:'DamageBackline',7:'Burn',8:'Poison',9:'Chill',10:'Shock',11:'EarnGold',12:'SavingsHp',13:'SavingsAttack',14:'SavingsTeamAttack',15:'ExtraDamage',16:'Doubles',17:'Revive',18:'DrainAlly',19:'AttackAgain',20:'Parry',21:'Slumber',22:'Foxfire',23:'FrontlineHp',24:'Taunt',25:'Quicken',26:'Copy',27:'Weaken'};
+const EventType={0:'Attack',1:'Heal',2:'Buff',3:'AbilityDamage',4:'Death',5:'Transform',6:'SetBurn',7:'SetPoison',8:'SetChill',9:'SetShock',10:'BurnDamage',11:'PoisonDamage',12:'Gold',13:'GainHp',14:'Double',15:'Revive',16:'Block',17:'Drain',18:'SetSleep',19:'SetTails',20:'Taunt',21:'Copy',22:'SetDodge',23:'Dodge',24:'Quicken'};
+const Effect={0:'HealSelf',1:'HealAllies',2:'BuffSelfAttack',3:'DamageRandomEnemy',4:'BuffAlliesAttack',5:'HealFrontline',6:'DamageBackline',7:'Burn',8:'Poison',9:'Chill',10:'Shock',11:'EarnGold',12:'SavingsHp',13:'SavingsAttack',14:'SavingsTeamAttack',15:'ExtraDamage',16:'Doubles',17:'Revive',18:'DrainAlly',19:'AttackAgain',20:'Parry',21:'Slumber',22:'Foxfire',23:'FrontlineHp',24:'Taunt',25:'Quicken',26:'QuickenAllies',27:'Copy',28:'Echo',29:'Lifesteal',30:'Dodge',31:'Explode'};
 const Trigger={0:'BattleStart',1:'OnAttack',2:'OnHit',3:'OnDeath',4:'OnTransform',5:'OnKill'};
 const Strike={0:'Single',1:'Twin',2:'Pierce',3:'Sweep',4:'QuickDraw'};
 const Targeting={0:'Nearest',1:'BackFirst'};
@@ -2125,11 +2304,13 @@ break;
 case 16:t.Blocks++;
 this.Say(e,(((whom??'')+" blocks ")+(who??'')),InkUi.Hex(11128319));
 break;
+case 23:this.Say(e,(((whom??'')+" dodges the attack of ")+(who??'')),InkUi.Hex(10481884));
+break;
+case 24:this.Say(e,((((whom??'')+" attacks ")+e.Amount)+"% faster now"),InkUi.Hex(11128319));
+break;
 case 20:this.Say(e,((who??'')+" dares everyone to attack"),InkUi.Hex(11128319));
 break;
 case 21:this.Say(e,(((who??'')+" copies the skills of ")+(whom??'')),InkUi.Hex(11128319));
-break;
-case 22:this.Say(e,(((((who??'')+" takes ")+e.Amount)+" attack from ")+(whom??'')),InkUi.Hex(11128319));
 break;
 case 17:this.Say(e,(((((who??'')+" takes ")+e.Amount)+" health from ")+(whom??'')),InkUi.Hex(16748422));
 break;
@@ -2335,6 +2516,9 @@ class BattleViewer_Actor{
  Shock=0;
  Sleep=0;
  Tails=0;
+ Dodges=0;
+ Power=0;
+ Quick=0;
  Copy=false;
  Alive=false;
  Transformed=false;
@@ -2348,6 +2532,7 @@ class BattleViewer_Actor{
  Death=9;
  Glow=9;
  Flash=9;
+ Shift=9;
  GlowColor=new U.Color();
  Popups=0;
 }
@@ -2531,6 +2716,7 @@ a.Hurt=(a.Hurt+dt);
 a.Death=(a.Death+dt);
 a.Glow=(a.Glow+dt);
 a.Flash=(a.Flash+dt);
+a.Shift=(a.Shift+dt);
 if((a.ShownHp<a.Hp)){a.ShownHp=a.Hp;
 }
 else {if((a.Hurt>0.12)){a.ShownHp=U.Mathf.MoveTowards(a.ShownHp,a.Hp,((a.MaxHp*1.6)*dt));
@@ -2563,7 +2749,7 @@ if(this.finished){return;
 }
 for(let i=this.nextEvent;((i<this.result.Events.length)&&(this.result.Events[i].Tick<=(this.tick+ahead)));i++){
 let e=this.result.Events[i].$c();
-if((e.Type!==0&&e.Type!==16)){continue;
+if(((e.Type!==0&&e.Type!==16)&&e.Type!==23)){continue;
 }
 let a=this.actors[e.SourceId];
 if(((a==null||!a.Alive)||(a.Wind>0))){continue;
@@ -2594,7 +2780,7 @@ for(let i=0;(i<this.actors.length);i++){
 let a=this.actors[i];
 if(a==null){continue;
 }
-a.Lunge=a.Hurt=a.Death=a.Glow=a.Flash=9;
+a.Lunge=a.Hurt=a.Death=a.Glow=a.Flash=a.Shift=9;
 a.ShownHp=a.Hp;
 }
 this.tick=this.result.Ticks;
@@ -2715,11 +2901,22 @@ this.Pop(source,(("Copied "+(target.Def.Id??''))+"!"),InkUi.Hex(9421055),32,0);
 BattleViewer.Shine(source,InkUi.Hex(5213695));
 }
 break;
-case 22:target.Attack=(target.Attack-e.Amount);
-if(show){
-this.Pop(target,(("-"+e.Amount)+" attack"),InkUi.Hex(9421055),32,0);
+case 22:target.Dodges=e.Amount;
+break;
+case 23:target.Dodges=e.Amount;
+BattleViewer.AddCharge(source,true);
+if(!show){break;
+}
+source.Lunge=0;
+source.Aim=target.Home.$c();
+this.Pop(target,"Dodged!",InkUi.Hex(10481884),44,0);
+BattleViewer.Shine(target,InkUi.Hex(10481884));
+break;
+case 24:if((show&&e.Tick===0)){
+this.Pop(target,"Faster!",InkUi.Hex(9421055),30,0);
 BattleViewer.Shine(target,InkUi.Hex(5213695));
 }
+target.Quick=e.Amount;
 break;
 case 19:source.Tails=e.Amount;
 if((show&&e.Amount===9)){
@@ -2734,6 +2931,9 @@ this.Pop(target,("+"+e.Amount),InkUi.Green,38,0);
 BattleViewer.Shine(target,InkUi.Green);
 break;
 case 2:target.Attack=(target.Attack+e.Amount);
+target.Shift=0;
+if(((source===target&&(e.Tick>0))&&(BattleViewer.AmountOf(source.Def,2)>0))){source.Power++;
+}
 if(!show){break;
 }
 this.Pop(target,(("+"+e.Amount)+" attack"),InkUi.Gold,28,0);
@@ -2741,6 +2941,7 @@ BattleViewer.Shine(target,InkUi.Gold);
 break;
 case 5:source.Transformed=true;
 source.Attack=(source.Attack+source.Def.Transform.AttackBonus);
+source.Shift=0;
 source.MaxHp=(source.MaxHp+e.Amount);
 source.Hp=(source.Hp+e.Amount);
 source.Charge=source.Def.Transform.ChargeNeeded;
@@ -2798,7 +2999,7 @@ a.GlowColor=c.$c();
 let p=new BattleViewer_Popup();
 p.Age=-wait;
 let side=BattleViewer.PopupSpots[(a.Popups++%BattleViewer.PopupSpots.length)].$c();
-p.At=new U.Vector2((a.Home.x+side.x),((a.Home.y-(BattleViewer.BarHeight(a.Look)*0.78))+side.y));
+p.At=new U.Vector2((a.Home.x+side.x),((a.Home.y-(BattleViewer.BarHeight(a.Look)*0.6))+side.y));
 p.Text=text;
 p.Color=c.$c();
 p.Size=size;
@@ -2965,14 +3166,21 @@ if(ranked){
 InkUi.Icon$Single_Single_Single_String_Color((x-7),((y+(tall*0.5))-2),62,"star_on",InkUi.StarColor(a.Def.Level));
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x-37),((y+(tall*0.5))-30),60,60),String(a.Def.Level),1,29,InkUi.Ink);
 }
-if(charge){for(let i=0;(i<t.ChargeNeeded);i++){InkUi.Icon$Single_Single_Single_String(((x+74)+(i*19)),(y+42),23,((i<a.Charge)?"charge_on":"charge_off"));
+if(charge){for(let i=0;(i<t.ChargeNeeded);i++){InkUi.Icon$Single_Single_Single_String(((x+106)+(i*17)),(y+44),21,((i<a.Charge)?"charge_on":"charge_off"));
 }
 }
-let ay=((y+tall)+3),aw=68;
-InkUi.Slant(new U.Rect((x-6),ay,aw,25),InkUi.Ink,false);
-InkUi.Icon$Single_Single_Single_String_Color((x+8),(ay+12),25,"icon_attack",InkUi.Hex(16763226));
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x+18),(ay-4),(aw-24),33),String(a.Attack),1,22,((a.Attack>a.BaseAttack)?InkUi.Hex(16765503):((a.Attack<a.BaseAttack)?InkUi.Hex(16748422):InkUi.Paper)));
+let ay=((y+tall)+3),jump=((a.Shift<0.45)?U.Mathf.Sin(((a.Shift/0.45)*3.141593)):0);
+let up=(a.Attack>a.BaseAttack),down=(a.Attack<a.BaseAttack);
+let power=(up?InkUi.Hex(16765503):(down?InkUi.Hex(16748422):InkUi.Paper)).$c();
+InkUi.Slant(new U.Rect((x-6),ay,((up||down)?98:78),30),InkUi.Ink,false);
+InkUi.Icon$Single_Single_Single_String_Color((x+10),(ay+15),(28+(jump*10)),"icon_attack",InkUi.Hex(16763226));
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((x+20),(ay-5),52,40),String(a.Attack),1,(26+Math.trunc(((jump*14)))),power);
+if((up||down)){InkUi.Icon$Single_Single_Single_String((x+78),(ay+15),19,(up?"arrow_up":"arrow_down"));
+}
 let at=(x+34);
+at=BattleViewer.DrawAilment(at,(y-22),"power",a.Power);
+at=BattleViewer.DrawAilment(at,(y-22),"haste",a.Quick);
+at=BattleViewer.DrawAilment(at,(y-22),"dodge",a.Dodges);
 at=BattleViewer.DrawAilment(at,(y-22),"burn",a.Burn);
 at=BattleViewer.DrawAilment(at,(y-22),"poison",a.Poison);
 at=BattleViewer.DrawAilment(at,(y-22),"chill",a.Chill);
@@ -3188,7 +3396,7 @@ InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(r.x,(r.y+422),r.width,34),b.T
 InkUi.Stat((r.x+96),(r.y+480),"health",String(u.MaxHp),32,InkUi.Red,InkUi.Paper);
 InkUi.Stat((r.x+236),(r.y+480),"attack",String(u.Attack),32,InkUi.Gold,InkUi.Paper);
 InkUi.Stat((r.x+366),(r.y+480),"speed",GameText.Seconds(u.AttackIntervalTicks),32,InkUi.Blue,InkUi.Paper);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+26),(r.y+504),(r.width-52),78),GameText.Hero(u),2,21,InkUi.Paper,4,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+26),(r.y+504),(r.width-52),78),GameText.Hero(u,null),2,21,InkUi.Paper,4,true);
 InkUi.Fill(new U.Rect(r.x,(r.y+590),r.width,120),InkUi.Fade(c,0.55));
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect((r.x+20),(r.y+592),(r.width-40),34),"Prize",0,26,InkUi.Hex(16763226));
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+20),(r.y+624),(r.width-40),78),EventScreen.Prize(e.Stage,i),3,24,InkUi.Paper,4,true);
@@ -3232,7 +3440,7 @@ InkUi.Stars(1480,858,38,e.RivalLevel);
 InkUi.Stat(1300,908,"health",String(d.MaxHp),34,InkUi.Red,InkUi.Paper);
 InkUi.Stat(1450,908,"attack",String(d.Attack),34,InkUi.Gold,InkUi.Paper);
 InkUi.Stat(1580,908,"speed",GameText.Seconds(d.AttackIntervalTicks),34,InkUi.Blue,InkUi.Paper);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1160,938,640,90),((GameText.Hero(d)??'')+"."),2,22,InkUi.Paper,1,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1160,938,640,90),((GameText.Hero(d,null)??'')+"."),2,22,InkUi.Paper,1,true);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(110,216,940,60),"Choose your fighter",0,46,InkUi.Paper,3);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(110,270,940,40),(("The winner rises one star level, even past three. If you lose: "+10)+" gold for the effort."),3,25,InkUi.Hex(16763226),3);
 this.picked=EventScreen.Heroes(run,0,this.picked,110,322,364);
@@ -3286,7 +3494,8 @@ InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(x,(y-8),420,60),d.
 InkUi.Stat((x+450),(y+22),"health",String(d.MaxHp),36,InkUi.Red,InkUi.Paper);
 InkUi.Stat((x+610),(y+22),"attack",String(d.Attack),36,InkUi.Gold,InkUi.Paper);
 InkUi.Stat((x+750),(y+22),"speed",GameText.Seconds(d.AttackIntervalTicks),36,InkUi.Blue,InkUi.Paper);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(x,(y+58),900,100),((GameText.Hero(d)??'')+"."),2,25,InkUi.Paper,0,true);
+let words=((GameText.Hero(d,u.Bare())??'')+".");
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(x,(y+58),900,130),words,2,((GameText.Letters(words)>280)?20:25),InkUi.Paper,0,true);
 }
  DrawPicker(run,e){
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(410,226,1100,60),((EventScreen.Title(run,e.Kind,this.asking)??'')+": who is it for?"),0,46,InkUi.Paper);
@@ -3567,7 +3776,7 @@ InkUi.Slant(new U.Rect(bar.x,bar.y,(bar.width*share),bar.height),InkUi.Red,false
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(k.x,(k.y+332),k.width,36),(up==null?"Top rank":((((up.From-rating))+" to ")+(up.Name??''))),3,22,grey);
 let record=(Profile.Runs===0?"No ranked runs yet":(((((("Best "+Profile.Peak)+"     ")+Profile.Finished)+" of ")+Profile.Runs)+" runs finished"));
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(k.x,(k.y+374),k.width,36),record,3,22,InkUi.Ink);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((k.x+50),(k.y+418),(k.width-100),66),"Your rating moves when a run ends: go far, and win in few rounds. Rivals get tougher as you climb.",3,20,grey,1,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((k.x+50),(k.y+418),(k.width-100),66),"Your rating moves when a run ends: go far, and win in few rounds. Your ghosts get tougher as you climb.",3,20,grey,1,true);
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect((k.x+95),(k.y+492),430,112),"Play ranked",50,true,1)){
 this.Begin(1);
 return;
@@ -3604,10 +3813,10 @@ return (((((ticks/20))).toFixed(1)??'')+"s");
  static When(t){
 switch(t){
 case 0:return "Battle start: ";
-case 1:return "On attack: ";
-case 2:return "When hit: ";
+case 1:return "Every attack: ";
+case 2:return "Each hit taken: ";
 case 3:return "On defeat: ";
-case 5:return "On a kill: ";
+case 5:return "Each kill: ";
 default:return "On power-up: ";
 }
 }
@@ -3616,33 +3825,38 @@ switch(a.Effect){
 case 16:return (((("Fills up to "+2)+" empty spaces with copies at ")+a.Amount)+"% strength");
 case 17:return (("Returns once from defeat with "+a.Amount)+"% health");
 case 18:return (("Takes "+a.Amount)+"% health and attack from the ally behind");
-case 19:return "Each kill grants another attack at once";
+case 19:return "Each kill: attacks again at once";
 case 20:return (("Blocks every "+(((a.Amount===3?"third":(a.Amount===2?"second":(a.Amount+"th"))))??''))+" attack on him and strikes back");
 case 21:return ("Puts the strongest enemy to sleep for "+(GameText.Seconds(a.Amount)??''));
 case 24:return "Enemies attack this hero first";
-case 26:return "Battle start: copies the skills of the hero in front (not Mythical ones)";
+case 30:return (a.Amount===1?"Dodges the first attack in each fight":(("Dodges the first "+a.Amount)+" attacks in each fight"));
+case 27:return (("Battle start: copies the skills of the "+(((a.Amount===1?"hero":(a.Amount+" heroes")))??''))+" in front (not Mythical)");
 case 22:return (("Each attack lights a tail. At nine, foxfire burns every enemy ("+(a.Amount*4))+" a second, fades)");
 }
 let s=GameText.When(a.Trigger);
+let again=((a.Trigger===1||a.Trigger===2)||a.Trigger===5);
 switch(a.Effect){
-case 0:return (((s??'')+"heals itself for ")+a.Amount);
+case 0:return ((((s??'')+"heals ")+a.Amount)+" health");
 case 1:return (((s??'')+"heals allies for ")+a.Amount);
 case 5:return (((s??'')+"heals your front line for ")+a.Amount);
 case 6:return (((s??'')+"hits the whole enemy back line for ")+a.Amount);
-case 2:return ((((s??'')+"gains ")+a.Amount)+" attack");
-case 7:return ((((((s??'')+"sets ")+(GameText.Whom(a.Trigger)??''))+" on fire (")+(a.Amount*4))+" a second, fades)");
-case 8:return ((((s??'')+"poisons for ")+(a.Amount*1))+" a second, and it stacks");
-case 9:return ((((((((s??'')+"slows ")+(GameText.Whom(a.Trigger)??''))+" by ")+(a.Amount*8))+"%, up to ")+40)+"%");
-case 10:return ((((((s??'')+"the next hit on ")+(GameText.Whom(a.Trigger)??''))+" deals ")+(a.Amount*5))+" more");
+case 2:return (((((s??'')+"+")+a.Amount)+" attack")+(((again?" (stacks all fight)":""))??''));
+case 7:return ((((((s??'')+"burns ")+(GameText.Whom(a.Trigger)??''))+" for ")+(a.Amount*4))+" a second (stacks, but halves each second)");
+case 8:return ((((((s??'')+"poisons ")+(GameText.Whom(a.Trigger)??''))+" for ")+(a.Amount*1))+" a second (stacks all fight)");
+case 9:return ((((((((s??'')+"slows ")+(GameText.Whom(a.Trigger)??''))+" by ")+(a.Amount*8))+"% (stacks up to ")+40)+"%)");
+case 10:return ((((((s??'')+"the next attack on ")+(GameText.Whom(a.Trigger)??''))+" deals ")+(a.Amount*5))+" more, which uses it up");
+case 28:return ((((s??'')+"hits again for ")+a.Amount)+"% damage");
+case 29:return ((((s??'')+"heals ")+a.Amount)+"% of the attack's damage");
+case 31:return ((((s??'')+(((a.Trigger===3?"explodes, hitting":"hits"))??''))+" every enemy for ")+a.Amount);
 case 11:return ((s??'')+(((a.Amount===1?"earns 1 gold":(("earns "+a.Amount)+" gold")))??''));
 case 15:return ((s??'')+(((a.Trigger===2?("hits back for "+a.Amount):(("deals "+a.Amount)+" extra damage")))??''));
 case 23:return ((((s??'')+"your front line gains ")+a.Amount)+" health");
-case 25:return ((((((s??'')+"attacks ")+a.Amount)+"% faster, up to ")+60)+"%");
-case 27:return ((((s??'')+"the strongest enemy loses ")+a.Amount)+"% of its attack");
+case 25:return ((((((s??'')+"+")+a.Amount)+"% attack speed (stacks up to ")+60)+"%)");
+case 26:return (((((s??'')+"+")+a.Amount)+"% attack speed for every ally")+(((again?((" (stacks up to "+60)+"%)"):""))??''));
 case 12:return ((((s??'')+"+")+a.Amount)+" health per 10 gold saved");
 case 13:return ((((s??'')+"+")+a.Amount)+" attack per 10 gold saved");
 case 14:return ((((s??'')+"team gains ")+a.Amount)+" attack per 10 gold saved");
-case 4:return ((((s??'')+"allies gain ")+a.Amount)+" attack");
+case 4:return (((((s??'')+"+")+a.Amount)+" attack for every ally")+(((again?" (stacks all fight)":""))??''));
 default:return (((s??'')+"hits a random enemy for ")+a.Amount);
 }
 }
@@ -3675,9 +3889,9 @@ switch(f){
 case 1:return "Fast fighters who build up their own power the longer a fight lasts.";
 case 2:return "Healers, and heroes who help the team even when they fall. They support any faction.";
 case 3:return "They build charge by attacking and being hit, then transform into a stronger form.";
-case 4:return (((("Students who learn by fighting. After "+LessonRules.For(0))+" fights on the field you pick one of two gifts for them, and after ")+LessonRules.For(1))+" another. Put them in early and they finish strong.");
+case 4:return (((("Students who learn by fighting. After "+LessonRules.For(0))+" fights on the field you pick one of two gifts for them, and after ")+LessonRules.For(1))+" you pick how it grows. Put them in early and they finish strong.");
 case 5:return (("Wandering swords with a style each. "+(GameText.LonePath??''))+". One in each line works, so you can field three.");
-case 6:return "Elemental ninjas. Burn fades, poison stacks and stays, chill slows, and shock makes the next hit hurt more.";
+case 6:return "Elemental ninjas. Burn stacks but fades fast. Poison stacks and stays. Chill stacks into a slow. Shock does not stack for long: the next attack uses it all up.";
 case 7:return (("Pirates who grow with your savings. "+(GameText.Plunder??''))+".");
 case 8:return "The Monkey King, who fought all of heaven and won. A legend with no allies but himself.";
 case 9:return "The greatest warrior of the Three Kingdoms, and the least loyal. Keep someone behind him that you can spare.";
@@ -3686,14 +3900,127 @@ case 11:return "The fox who ruled an emperor's court. Protect her until all nine
 default:return "";
 }
 }
+ static Green(s){
+return (("<color=#62e08c>"+(s??''))+"</color>");
+}
+ static Letters(s){
+return s.replaceAll("<color=#62e08c>","").replaceAll("</color>","").length;
+}
+ static AmountOf(list,like){
+for(let i=0;(i<list.length);i++){if((list[i].Trigger===like.Trigger&&list[i].Effect===like.Effect)){return list[i].Amount;
+}
+}
+return 0;
+}
+ static Skills(u,bare){
+let parts=[];
+let moments=[];
+for(let i=0;(i<u.Abilities.length);i++){
+let a=u.Abilities[i];
+let words=GameText.Ability(a),moment=GameText.When(a.Trigger);
+if(words.startsWith(moment)){words=words.slice(moment.length);
+}
+else {moment="";
+}
+if((bare!=null&&GameText.AmountOf(bare.Abilities,a)!==a.Amount)){words=GameText.Green(words);
+}
+let same=(moment===""?(-1):moments.indexOf(moment));
+if((same>=0)){
+parts[same]+=(", "+(words??''));
+continue;
+}
+parts.push(((moment??'')+(words??'')));
+moments.push(moment);
+}
+return parts;
+}
+ static Breakdown(u){
+let rows=[];
+let now=u.ToDef(),bare=u.Bare();
+let gift=(u.Gifts.length===0?null:u.Levelled(u.Gifts[(u.Gifts.length-1)]));
+let kinds=[];
+let counts=[];
+GameText.CountItems(u,kinds,counts);
+let health="",attack="",speed="";
+if((gift!=null&&gift.HpBonus!==0)){health+=(GameText.Source(gift.Id,1,("+"+gift.HpBonus))??'');
+}
+for(let i=0;(i<kinds.length);i++){
+if(kinds[i].HpBonus!==0){health+=(GameText.Source(kinds[i].Id,counts[i],("+"+(kinds[i].HpBonus*counts[i])))??'');
+}
+if(kinds[i].AttackBonus!==0){attack+=(GameText.Source(kinds[i].Id,counts[i],("+"+(kinds[i].AttackBonus*counts[i])))??'');
+}
+if(kinds[i].SpeedPct!==0){speed+=(GameText.Source(kinds[i].Id,counts[i],(("+"+(kinds[i].SpeedPct*counts[i]))+"% speed"))??'');
+}
+}
+if(health!==""){
+rows.push((now.MaxHp+" health"));
+rows.push(((((u.Base.Id??'')+" ")+bare.MaxHp)+(health??'')));
+}
+if(attack!==""){
+rows.push((now.Attack+" attack"));
+rows.push(((((u.Base.Id??'')+" ")+bare.Attack)+(attack??'')));
+}
+if(speed!==""){
+rows.push(("Attacks every "+(GameText.Seconds(now.AttackIntervalTicks)??'')));
+rows.push(((((u.Base.Id??'')+" ")+(GameText.Seconds(bare.AttackIntervalTicks)??''))+(speed??'')));
+}
+for(let i=0;(i<now.Abilities.length);i++){
+let a=now.Abilities[i];
+let own=GameText.AmountOf(bare.Abilities,a);
+if(own===a.Amount){continue;
+}
+let from=((own>0)?GameText.Source(u.Base.Id,1,GameText.Shown(a.Effect,own)):"");
+let more=(gift==null?0:GameText.AmountOf(gift.Abilities,a));
+if((more>0)){from+=(GameText.Source(gift.Id,1,GameText.Shown(a.Effect,more))??'');
+}
+for(let k=0;(k<kinds.length);k++){
+more=(GameText.AmountOf(kinds[k].AddedAbilities,a)*counts[k]);
+if((more>0)){from+=(GameText.Source(kinds[k].Id,counts[k],GameText.Shown(a.Effect,more))??'');
+}
+}
+rows.push(GameText.Ability(a));
+rows.push(from.slice("   +   ".length));
+}
+if(now.Strike!==bare.Strike){
+rows.push(GameText.Style(now.Strike,now.StrikePct));
+rows.push(gift.Id);
+}
+return rows;
+}
+ static Source(name,copies,gives){
+return ((("   +   "+(name??''))+((((copies>1)?(" x"+copies):""))??''))+(((gives===""?"":("  "+(gives??''))))??''));
+}
+ static Shown(e,amount){
+switch(e){
+case 24:case 27:case 30:return "";
+case 7:return String(((amount*4)));
+case 8:return String(((amount*1)));
+case 10:return String(((amount*5)));
+case 9:return ((amount*8)+"%");
+case 25:case 26:case 28:case 29:case 17:return (amount+"%");
+default:return String(amount);
+}
+}
+ static CountItems(u,kinds,counts){
+for(let i=0;(i<u.Items.length);i++){
+let at=(-1);
+for(let k=0;(k<kinds.length);k++){if(kinds[k].Id===u.Items[i].Id){at=k;
+}
+}
+if((at<0)){
+kinds.push(u.Items[i]);
+counts.push(1);
+}
+else {counts[at]++;
+}
+}
+}
  static Join(parts){
 return parts.slice().join(". ");
 }
- static Hero(u){
-let parts=[];
-for(let i=0;(i<u.Abilities.length);i++){parts.push(GameText.Ability(u.Abilities[i]));
-}
-if(u.Strike!==0){parts.push(GameText.Style(u.Strike,u.StrikePct));
+ static Hero(u,bare){
+let parts=GameText.Skills(u,bare);
+if(u.Strike!==0){parts.push(((bare!=null&&bare.Strike!==u.Strike)?GameText.Green(GameText.Style(u.Strike,u.StrikePct)):GameText.Style(u.Strike,u.StrikePct)));
 }
 if(u.Transform!=null){parts.push((("Powers up at "+u.Transform.ChargeNeeded)+" charge"));
 }
@@ -3701,9 +4028,17 @@ if((u.Faction===7&&u.Rarity===4)){parts.push(("Interest limit +"+3));
 }
 if(u.Targeting===1){parts.push("Attacks the enemy back line first");
 }
-if(parts.length===0){parts.push((u.Gifts!=null?"Learns two gifts by fighting":"A straightforward fighter"));
+if(parts.length===0){parts.push((u.Gifts!=null?"Learns a gift by fighting, which later grows":"A straightforward fighter"));
 }
 return GameText.Join(parts);
+}
+ static OwnSkills(u,bare){
+let own=[];
+for(let i=0;(i<u.Abilities.length);i++){if((GameText.AmountOf(bare.Abilities,u.Abilities[i])>0)){own.push(u.Abilities[i]);
+}
+}
+let d=Object.assign(new UnitDef(),{Abilities:own.slice(),Strike:u.Strike,StrikePct:u.StrikePct,Targeting:u.Targeting,Faction:u.Faction,Rarity:u.Rarity,Transform:u.Transform});
+return ((((GameText.Hero(d,bare)??'')+". ")+(GameText.Green((("Plus "+((u.Abilities.length-own.length)))+" more skills, see Breakdown"))??''))+".");
 }
  static Card(u){
 switch(u.Id){
@@ -3711,7 +4046,7 @@ case "Sun Wukong":return "Fights beside two copies of himself, and returns once 
 case "Lu Bu":return "Hits a whole line. Each kill makes him stronger, and he strikes again";
 case "Musashi":return "Cuts two enemies at once. Blocks every third attack and hits back";
 case "Tamamo":return "The strongest enemy sleeps. At nine tails, every enemy burns";
-default:return ((GameText.Hero(u)??'')+((((u.Gifts!=null&&(u.Abilities.length>0))?". Learns two gifts":""))??''));
+default:return ((GameText.Hero(u,null)??'')+((((u.Gifts!=null&&(u.Abilities.length>0))?". Learns a gift, which later grows":""))??''));
 }
 }
  static Gift(g,hero){
@@ -3728,6 +4063,18 @@ parts.push(((GameText.Ability(a)??'')+(((already?" more":""))??'')));
 if(g.Strike!==0){parts.push(GameText.Style(g.Strike,g.StrikePct));
 }
 return GameText.Join(parts);
+}
+ static Growth(first,upgrade,hero){
+let news=[];
+for(let i=0;(i<upgrade.Abilities.length);i++){if(GameText.AmountOf(first.Abilities,upgrade.Abilities[i])!==upgrade.Abilities[i].Amount){news.push(upgrade.Abilities[i]);
+}
+}
+let g=Object.assign(new Gift(),{HpBonus:(upgrade.HpBonus-first.HpBonus),Strike:upgrade.Strike,StrikePct:upgrade.StrikePct,Abilities:news.slice()});
+let keeps=((news.length<upgrade.Abilities.length)||first.HpBonus!==0);
+return ((((keeps?"the same. ":""))??'')+(GameText.Gift(g,hero)??''));
+}
+ static Gold(s){
+return (("<color=#ffc95a>"+(s??''))+"</color>");
 }
  static Line(r){
 return (r===0?"Front line":"Back line");
@@ -3751,6 +4098,29 @@ if(e.SpeedPct!==0){parts.push((("+"+e.SpeedPct)+"% attack speed"));
 for(let i=0;(i<e.AddedAbilities.length);i++){parts.push(GameText.Ability(e.AddedAbilities[i]));
 }
 return GameText.Join(parts);
+}
+}
+class GhostBook{
+ static get RunNumber(){
+return U.PlayerPrefs.GetInt("ss_run_number",0);
+}
+ static Next(run,mode,rating,seed){
+if(run.Day===1){U.PlayerPrefs.SetInt("ss_run_number",(GhostBook.RunNumber+1));
+}
+let lines=[];
+let saved=U.PlayerPrefs.GetString(("ss_ghosts_"+run.Day),"").split("\n");
+for(let i=0;(i<saved.length);i++){if(saved[i]!==""){lines.push(saved[i]);
+}
+}
+let rival=Ghost.Pick(lines,mode,rating,run.GhostsMet,new Rng(BigInt.asUintN(64,seed+BigInt(run.Day))));
+let mine=Ghost.Write(run,mode,rating,GhostBook.RunNumber);
+if(mine!==""){lines.push(mine);
+}
+while((lines.length>12)){lines.splice(0,1);
+}
+U.PlayerPrefs.SetString(("ss_ghosts_"+run.Day),lines.slice().join("\n"));
+U.PlayerPrefs.Save();
+return rival;
 }
 }
 class GuiScale{
@@ -3983,17 +4353,23 @@ if(InkUi.Hit(new U.Rect((1647+(i*59)),276,59,74))){this.level=(i+1);
 if(d.Transform!=null){InkUi.Fit(new U.Rect(1632,352,220,160),ArtLibrary.Unit(d.Transform.FormId));
 }
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,516,640,44),(((((Rarity[d.Rarity]+" ")+(GameText.Line(d.Role).toLowerCase()??''))+", ")+ShopTiers.Price(d.Rarity))+" gold"),3,29,soft,3);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,564,630,130),((GameText.Hero(d)??'')+"."),2,((GameText.Hero(d).length>125)?24:29),InkUi.Paper,0,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,564,630,130),((GameText.Hero(d,null)??'')+"."),2,((GameText.Hero(d,null).length>125)?24:29),InkUi.Paper,0,true);
 let about=(d.Transform!=null?GameText.Form(d.Transform,d.AttackIntervalTicks):(d.Gifts!=null?this.Gifts(this.chosen):GameText.FactionRule(d.Faction)));
-let top=(d.Gifts!=null?636:700);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,top,640,36),(d.Transform!=null?"Powered up":(d.Gifts!=null?((("Gifts:  pick one after "+LessonRules.For(0))+" fights, another after ")+LessonRules.For(1)):(d.Rarity===5?("Mythical:  "+(GameText.FactionName(d.Faction)??'')):GameText.FactionName(d.Faction)))),3,28,InkUi.Hex(16763226),3);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,(top+38),630,((868-top)-38)),about,2,((about.length>240)?22:((about.length>150)?24:27)),InkUi.Paper,0,true);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,880,630,70),((("In the shop from tier "+HeroGuide.FirstTier(d.Rarity))+". ")+(this.LevelHint()??'')),2,23,InkUi.Soft,0,true);
+let top=(d.Gifts!=null?610:700);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1246,top,640,36),(d.Transform!=null?"Powered up":(d.Gifts!=null?((("Pick a gift after "+LessonRules.For(0))+" fights, and how it grows after ")+LessonRules.For(1)):(d.Rarity===5?("Mythical:  "+(GameText.FactionName(d.Faction)??'')):GameText.FactionName(d.Faction)))),3,28,InkUi.Hex(16763226),3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,(top+38),630,((868-top)-38)),about,2,((GameText.Letters(about)>480)?21:((about.length>240)?22:((about.length>150)?24:27))),InkUi.Paper,0,true);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1246,(d.Gifts!=null?906:880),630,40),((("In the shop from tier "+HeroGuide.FirstTier(d.Rarity))+". ")+(this.LevelHint()??'')),2,23,InkUi.Soft,0,true);
 }
  Gifts(u){
 let student=Object.assign(new OwnedUnit(),{Base:u,Level:this.level});
 let s="";
-for(let i=0;(i<u.Gifts.length);i++){s+=(((((i===0?"First:  ":(i===2?"\nSecond:  ":"  or  ")))??'')+(GameText.Gift(student.Levelled(u.Gifts[i]),u)??''))+((((i%2)===1?".":""))??''));
+for(let i=0;(i<u.Gifts.length);i++){
+let g=student.Levelled(u.Gifts[i]);
+s+=((((((i===0?"":"\n"))??'')+(GameText.Gold(((g.Id??'')+":"))??''))+" ")+(GameText.Gift(g,u)??''));
+for(let k=0;(k<2);k++){
+let up=student.Levelled(u.Gifts[i].Upgrades[k]);
+s+=(((("\n"+(((k===0?"then ":"or "))??''))+(GameText.Gold(((up.Id??'')+":"))??''))+" ")+(GameText.Growth(g,up,u)??''));
+}
 }
 return s;
 }
@@ -4005,10 +4381,10 @@ if(this.chosen.Rarity===5){return ("One per team. "+((((this.level<3)?"Two copie
 return (this.level===1?"Three copies make two stars.":(this.level===2?"Two of these make three stars.":"An event reward can add a fourth star."));
 }
  static FirstTier(r){
-for(let t=1;(t<14);t++){if((ShopTiers.Odds(t,r)>0)){return t;
+for(let t=1;(t<16);t++){if((ShopTiers.Odds(t,r)>0)){return t;
 }
 }
-return 14;
+return 16;
 }
 }
 class HeroMotion{
@@ -4050,6 +4426,7 @@ class InkUi{
  static Paper=InkUi.Hex(16513783);
  static Red=InkUi.Hex(15020589);
  static Gold=InkUi.Hex(16762161);
+ static Better=InkUi.Hex(6480012);
  static Green=InkUi.Hex(3789946);
  static Grey=InkUi.Hex(5985896);
  static Soft=InkUi.Hex(14209764);
@@ -4139,6 +4516,7 @@ s=new U.GUIStyle();
 s.fontSize=size;
 s.alignment=anchor;
 s.wordWrap=wrap;
+s.richText=true;
 s.clipping=0;
 InkUi.styles.set(key,s);
 }
@@ -4357,6 +4735,7 @@ class ShopScreen extends U.MonoBehaviour{
  hovered=null;
  showFight=false;
  showLog=false;
+ explained=null;
  showOdds=false;
  events=new EventScreen();
  showResult=false;
@@ -4424,7 +4803,7 @@ let student=(over?(-1):this.run.NextStudent());
 let eventOpen=((!over&&this.run.Event!=null)&&!this.events.Hidden);
 InkUi.Interactive=(((((((!over&&!choosing)&&(student<0))&&!this.showLog)&&!this.showFight)&&!this.showOdds)&&!this.showResult)&&!eventOpen);
 this.hint="";
-this.hovered=null;
+this.hovered=this.explained=null;
 InkUi.Picture$Rect_Texture2D(new U.Rect((-4),142,354,470),ArtLibrary.Unit("Merchant"));
 this.DrawTopBar();
 this.DrawModeTag();
@@ -4447,6 +4826,8 @@ return;
 }
 }
 this.DrawMerchantNote();
+if(this.explained!=null){this.DrawBreakdown(this.explained);
+}
 this.DrawDragged();
 InkUi.Interactive=true;
 if(over){this.DrawRunOver();
@@ -4481,9 +4862,10 @@ InkUi.Brush(new U.Rect((-700),(-34),3320,136),"top_strip",InkUi.Ink);
 InkUi.Brush(new U.Rect(28,4,250,88),"button_2",InkUi.Red);
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(24,4,250,88),("Day "+this.run.Day),0,44,InkUi.Paper);
 ShopScreen.Label(318,"Wins");
-for(let i=0;(i<this.run.Mods.WinsToFinish);i++){InkUi.Icon$Single_Single_Single_String((400+(i*34)),46,34,((i<this.run.Wins)?"win_on":"win_off"));
+let gap=(420/this.run.Mods.WinsToFinish);
+for(let i=0;(i<this.run.Mods.WinsToFinish);i++){InkUi.Icon$Single_Single_Single_String((400+(i*gap)),46,U.Mathf.Min(34,(gap+3)),((i<this.run.Wins)?"win_on":"win_off"));
 }
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect((400+(this.run.Mods.WinsToFinish*34)),16,120,60),((this.run.Wins+"/")+this.run.Mods.WinsToFinish),1,30,InkUi.Paper,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(822,16,120,60),((this.run.Wins+"/")+this.run.Mods.WinsToFinish),1,30,InkUi.Paper,3);
 ShopScreen.Label(948,"Lives");
 for(let i=0;(i<this.run.Mods.StartingLives);i++){InkUi.Icon$Single_Single_Single_String((1036+(i*44)),46,44,((i<this.run.Lives)?"heart_on":"heart_off"));
 }
@@ -4678,15 +5060,15 @@ let h=new U.Rect((638+(c*144)),128,140,56);
 InkUi.Fill(h,InkUi.RarityColor(c));
 InkUi.Text$Rect_String_Face_Int32_Color(h,ShopScreen.rarityNames[c],3,22,InkUi.Paper);
 }
-for(let tier=1;(tier<=14);tier++){
-let y=(188+(((tier-1))*45));
+for(let tier=1;(tier<=16);tier++){
+let y=(188+(((tier-1))*40));
 let today=tier===this.run.Tier;
-if(today){InkUi.Fill(new U.Rect(404,(y-2),1108,45),InkUi.Red);
+if(today){InkUi.Fill(new U.Rect(404,(y-2),1108,40),InkUi.Red);
 }
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(418,y,200,41),((("Tier "+tier)+(((tier===14?"+":""))??''))+(((today?"   Today":""))??'')),3,24,InkUi.Paper,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(418,y,200,36),((("Tier "+tier)+(((tier===16?"+":""))??''))+(((today?"   Today":""))??'')),3,24,InkUi.Paper,3);
 for(let c=0;(c<6);c++){
 let odds=ShopTiers.Odds(tier,c);
-let cell=new U.Rect((638+(c*144)),y,140,41);
+let cell=new U.Rect((638+(c*144)),y,140,36);
 InkUi.Fill(cell,InkUi.Hex(2235694));
 if((odds>0)){InkUi.Fill(cell,InkUi.Fade(InkUi.RarityColor(c),U.Mathf.Min(1,(0.35+(odds/60)))));
 }
@@ -4955,28 +5337,27 @@ InkUi.Fit(p,ArtLibrary.Unit(u.Base.Id));
 InkUi.Band(new U.Rect(986,972,330,74),u.Base.Id,44,InkUi.Red,2);
 InkUi.Stars(1282,694,32,u.Level);
 InkUi.Crest(1082,700,72,d.Faction);
-InkUi.Stat(1392,696,"health",String(d.MaxHp),40,InkUi.Red,InkUi.Paper);
-InkUi.Stat(1552,696,"attack",String(d.Attack),40,InkUi.Gold,InkUi.Paper);
-InkUi.Stat(1700,696,"speed",GameText.Seconds(d.AttackIntervalTicks),40,InkUi.Blue,InkUi.Paper);
-let bare=Object.assign(new OwnedUnit(),{Base:u.Base,Level:u.Level});
-bare.Gifts.push(...u.Gifts);
-let plain=bare.ToDef();
+let bare=u.Bare();
+InkUi.Stat(1392,696,"health",String(d.MaxHp),40,InkUi.Red,((d.MaxHp>bare.MaxHp)?InkUi.Better:InkUi.Paper));
+InkUi.Stat(1552,696,"attack",String(d.Attack),40,InkUi.Gold,((d.Attack>bare.Attack)?InkUi.Better:InkUi.Paper));
+InkUi.Stat(1700,696,"speed",GameText.Seconds(d.AttackIntervalTicks),40,InkUi.Blue,((d.AttackIntervalTicks<bare.AttackIntervalTicks)?InkUi.Better:InkUi.Paper));
 let title=null,words=null;
 if(d.Transform!=null){
 title=(("Powers up at "+d.Transform.ChargeNeeded)+" charge");
-words=GameText.Form(d.Transform,d.AttackIntervalTicks);
+let skills=GameText.Skills(d,bare);
+words=(((((skills.length>0)?((skills.slice().join(". ")??'')+". "):""))??'')+(GameText.Form(d.Transform,d.AttackIntervalTicks)??''));
 }
 else {if(d.Gifts!=null){
-title=((("Gifts "+u.Gifts.length)+"/")+2);
-words=((GameText.Hero(plain)??'')+".");
+title=(u.Gifts.length===0?"No gift yet":u.Gifts[(u.Gifts.length-1)].Id);
+words=((GameText.Hero(d,bare)??'')+".");
 if((u.Gifts.length<2)){
 let left=(LessonRules.For(u.Gifts.length)-u.Lessons);
-words+=(((left<=0)?" Ready to learn a gift!":((" Next gift after "+left)+(((left===1?" more fight.":" more fights."))??'')))??'');
+words+=(((left<=0)?" Ready to learn!":(((((u.Gifts.length===0?" First gift after ":" It grows after "))??'')+left)+(((left===1?" more fight.":" more fights."))??'')))??'');
 }
 }
 else {
 title=GameText.FactionName(d.Faction);
-words=((GameText.Hero(plain)??'')+".");
+words=((GameText.Hero(d,bare)??'')+".");
 if(d.Faction===7){words+=((" "+(GameText.Plunder??''))+".");
 }
 if(d.Faction===5){
@@ -4990,28 +5371,43 @@ if((others>=0)){title=(others===0?"Lone Path is on":((("Lone Path off: "+((other
 }
 }
 title=((((Rarity[d.Rarity]+" ")+(GameText.Line(d.Role).toLowerCase()??''))+"  /  ")+(title??''));
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1372,730,530,40),title,3,InkUi.FitSize(title,3,27,526),U.Color.Lerp(InkUi.RarityColor(d.Rarity),InkUi.Paper,0.45),3);
 let owned=(this.run.Units.indexOf(u)>=0);
-let size=(owned?(((words.length>180)?19:((words.length>120)?22:26))):(((words.length>180)?25:28)));
+let better=(owned&&(GameText.Breakdown(u).length>0));
+let titleW=(better?390:526);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1372,730,titleW,40),title,3,InkUi.FitSize(title,3,27,titleW),U.Color.Lerp(InkUi.RarityColor(d.Rarity),InkUi.Paper,0.45),3);
+if(better){
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(1762,730,140,40),"Breakdown",3,23,InkUi.Better,5);
+InkUi.Fill(new U.Rect(1786,764,116,2),InkUi.Better);
+if(InkUi.Hover(new U.Rect(1366,660,540,212))){this.explained=u;
+}
+}
+let letters=GameText.Letters(words);
+if((better&&(letters>330))){
+words=GameText.OwnSkills(d,bare);
+letters=GameText.Letters(words);
+}
+let size=(owned?(((letters>280)?17:((letters>200)?19:((letters>110)?22:26)))):(((letters>180)?25:28)));
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1372,770,530,(owned?104:172)),words,2,size,InkUi.Paper,0,true);
 if(owned){this.DrawItems(u);
+}
+}
+ DrawBreakdown(u){
+let rows=GameText.Breakdown(u);
+let count=Math.trunc(rows.length/2),columns=((count>6)?2:1),lines=Math.trunc((((count+columns)-1))/columns);
+let r=new U.Rect((1906-(880*columns)),(566-(lines*72)),(880*columns),(84+(lines*72)));
+InkUi.Fill(new U.Rect((r.x-5),(r.y-5),(r.width+10),(r.height+10)),InkUi.Better);
+InkUi.Fill(r,InkUi.Ink);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect((r.x+26),(r.y+8),(r.width-52),60),(("What makes "+(u.Base.Id??''))+" stronger"),0,40,InkUi.Paper,3);
+for(let i=0;(i<count);i++){
+let x=((r.x+26)+(Math.trunc(i/lines)*880)),y=((r.y+72)+((i%lines)*72));
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(x,y,834,36),rows[(i*2)],3,InkUi.FitSize(rows[(i*2)],3,27,834),InkUi.Better,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(x,(y+33),834,32),rows[((i*2)+1)],2,InkUi.FitSize(rows[((i*2)+1)],2,24,834),InkUi.Paper,3);
 }
 }
  DrawItems(u){
 let kinds=[];
 let counts=[];
-for(let i=0;(i<u.Items.length);i++){
-let at=(-1);
-for(let k=0;(k<kinds.length);k++){if(kinds[k].Id===u.Items[i].Id){at=k;
-}
-}
-if((at<0)){
-kinds.push(u.Items[i]);
-counts.push(1);
-}
-else {counts[at]++;
-}
-}
+GameText.CountItems(u,kinds,counts);
 let many=(kinds.length>7);
 let columns=(many?11:8);
 let size=(many?34:58),step=(many?46:65);
@@ -5071,10 +5467,13 @@ this.Report(this.run.UseShopItem(this.selected),((words??'')+((((left>0)?((" You
 }
  Fight(){
 let day=this.run.Day;
-let r=this.run.EndDay();
+let r=this.run.EndDay(GhostBook.Next(this.run,this.mode,this.startRating,this.seed));
 this.selected=this.looking=(-1);
 if(r!=null){
-this.message=(r.Outcome===0?"You won! The town is talking.":(r.Outcome===1?"Tough one. Let's patch up that team.":"A draw! So close."));
+if(this.run.LastGhost!=null){this.message=((((((r.Outcome===0?"You beat your own ghost":(r.Outcome===1?"Your own ghost got you! It was":"A draw with your own ghost")))??'')+" from run ")+this.run.LastGhost.Run)+".");
+}
+else {this.message=(r.Outcome===0?"You won! The town is talking.":(r.Outcome===1?"Tough one. Let's patch up that team.":"A draw! So close."));
+}
 this.message+=(((((" +"+this.run.LastIncome)+" gold")+((((this.run.LastInterest>0)?((", +"+this.run.LastInterest)+" interest"):""))??''))+((((this.run.LastPlunder>0)?((", +"+this.run.LastPlunder)+" plunder"):""))??''))+".");
 }
 if(r!=null){
@@ -5082,7 +5481,7 @@ this.viewer.Load(this.run.LastPlayerTeam,this.run.LastOpponentTeam,this.run.Last
 this.viewer.day=day;
 this.viewer.endTitle="";
 this.events.Hidden=false;
-this.viewer.rivalName="Rivals";
+this.viewer.rivalName=(this.run.LastGhost==null?"Rivals":("Your ghost, run "+this.run.LastGhost.Run));
 if((this.mode===1&&this.run.Status!==0)){this.ratingChange=Profile.Record(this.run);
 }
 this.viewer.enabled=true;
@@ -5147,13 +5546,14 @@ this.rewardItem=this.rewardFor=(-1);
  DrawGiftChoice(index){
 ShopScreen.Dim();
 let u=this.run.Units[index];
+let first=(u.Gifts.length===0?null:u.Gifts[0]);
 let blue=InkUi.FactionColor(4);
 InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect(100,120,760,860),ArtLibrary.Part("glow"),InkUi.Fade(blue,0.8),false);
 InkUi.Fit(new U.Rect(150,170,620,660),ArtLibrary.Unit(u.Base.Id));
 InkUi.Band(new U.Rect(210,838,500,104),u.Base.Id,60,blue,2);
 InkUi.Stars(460,968,40,u.Level);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(870,116,960,90),(u.Gifts.length===0?"A gift awakens!":"A second gift awakens!"),0,70,InkUi.Paper,3);
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(874,206,960,44),(("Pick what "+(u.Base.Id??''))+" learns. It stays for good."),3,28,InkUi.Soft,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(870,116,960,90),(first==null?"A gift awakens!":((first.Id??'')+" grows!")),0,70,InkUi.Paper,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(874,200,960,66),(first==null?(("Pick what "+(u.Base.Id??''))+" learns. It grows stronger later."):(("Now:  "+(GameText.Gift(u.Levelled(first),u.Base)??''))+".")),3,26,InkUi.Soft,3,true);
 for(let i=0;(i<2);i++){
 let g=u.Levelled(u.GiftChoice(i));
 let r=new U.Rect(870,(282+(i*344)),940,310);
@@ -5164,7 +5564,7 @@ InkUi.Fill(r,InkUi.Paper);
 InkUi.Band(new U.Rect((r.x-26),(r.y+20),640,100),g.Id,56,InkUi.Ink,(i+1));
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+40),(r.y+132),(r.width-80),160),((GameText.Gift(g,u.Base)??'')+"."),3,38,InkUi.Ink,3,true);
 if(InkUi.Hit(r)){
-this.Report(this.run.LearnGift(index,i),((((u.Base.Id??'')+" learned ")+(g.Id??''))+"!"));
+this.Report(this.run.LearnGift(index,i),(first==null?((((u.Base.Id??'')+" learned ")+(g.Id??''))+"!"):((((first.Id??'')+" became ")+(g.Id??''))+"!")));
 return;
 }
 }

@@ -29,6 +29,6 @@ U.GUI={color:new U.Color(1,1,1,1),matrix:U.Matrix4x4.identity,picture(){},text()
  Button(r){const e=U.Event.current,at=e.mousePosition;if(e.type==1&&r.Contains(at)&&(!U.press||r.Contains(this.matrix.inv(U.press)))){e.Use();return true}return false}};
 U.Time={time:0,deltaTime:0};U.Screen={width:1920,height:1080,fullScreen:false,sleepTimeout:0};U.SleepTimeout={NeverSleep:-1};U.AudioListener={volume:1};U.Application={isMobilePlatform:true,targetFrameRate:0,Quit(){}};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const prefs={};U.PlayerPrefs={GetFloat(k,d){return this.GetInt(k,d)},GetInt(k,d){if(!(k in prefs)){const v=store.get(k);prefs[k]=v==null?null:+v}return prefs[k]??d},SetFloat(k,v){this.SetInt(k,v)},SetInt(k,v){prefs[k]=v;store.set(k,v)},Save(){}};
+const prefs={};U.PlayerPrefs={GetFloat(k,d){return this.GetInt(k,d)},GetInt(k,d){if(!(k in prefs)){const v=store.get(k);prefs[k]=v==null?null:+v}return prefs[k]??d},SetFloat(k,v){this.SetInt(k,v)},SetInt(k,v){prefs[k]=v;store.set(k,v)},GetString(k,d){return prefs[k]??(prefs[k]=store.get(k)??d)},SetString(k,v){prefs[k]=v;store.set(k,v)},Save(){}};
 U.Random={Range:(a,b)=>a+Math.floor(Math.random()*(b-a))};
 U.Resources={sizes:{},Load(T,p){if(T===U.Font)return new U.Font(p);const s=this.sizes[p];return s?new U.Texture2D(p,s[0],s[1]):null}};
