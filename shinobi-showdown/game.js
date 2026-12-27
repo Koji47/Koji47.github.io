@@ -1045,19 +1045,17 @@ this.ItemsUsed=0;
 let keep=this.ShopLocked;
 this.ShopLocked=false;
 this.FillShop(keep);
-let itemSlot=this.Shop[4];
-if((!((keep&&itemSlot.Kind===2))&&(this.Day>1))){this.PlaceItem();
-}
 if(((this.Day>1)&&(((this.Day-1))%3)===0)){this.Event=this.MakeEvent((Math.trunc(((this.Day-1))/3)-1));
 }
 }
- FillShop(keepCreatures){
+ FillShop(keep){
 for(let i=0;(i<5);i++){
-if(((i===4&&this.Shop[i]!=null)&&this.Shop[i].Kind===2)){continue;
+if(((keep&&this.Shop[i]!=null)&&this.Shop[i].Kind!==0)){continue;
 }
-if(((keepCreatures&&this.Shop[i]!=null)&&this.Shop[i].Kind===1)){continue;
+if(((i===4&&(this.Day>1))&&(this.ItemsLeft>0))){this.PlaceItem();
 }
-this.Shop[i]=this.RandomCreatureSlot();
+else {this.Shop[i]=this.RandomCreatureSlot();
+}
 }
 }
  RandomCreatureSlot(){
@@ -1574,17 +1572,6 @@ if((this.ItemsLeft>0)){this.PlaceItem();
 }
 else {this.Shop[4]=this.RandomCreatureSlot();
 }
-return ActionResult.Done();
-}
- NewItem(){
-if(this.Status!==0){return ActionResult.Fail("The run is over.");
-}
-if(this.Shop[4].Kind!==2){return ActionResult.Fail("There is no item in the shop.");
-}
-if((this.Gold<3)){return ActionResult.Fail("Not enough gold.");
-}
-this.Gold=(this.Gold-3);
-this.PlaceItem();
 return ActionResult.Done();
 }
  ResolvePendingTrinket(replaceSlot){
@@ -4572,7 +4559,7 @@ ShopScreen.DrawRole((r.x+30),(r.y+90),50,s.Unit.Role);
 this.DrawOwned(r,s.Unit);
 }
 InkUi.Coin((r.xMax-28),(r.y+30),58,cost);
-if((this.run.ShopLocked&&!item)){
+if(this.run.ShopLocked){
 let m=InkUi.Turn((-9),new U.Vector2(r.center.x,(r.y+176)),1);
 InkUi.Band(new U.Rect((r.center.x-96),(r.y+146),192,60),"Locked",32,InkUi.Red,2);
 U.GUI.matrix=m.$c();
@@ -4596,7 +4583,7 @@ default:return "Tap to open it";
 switch(item.Kind){
 case 2:return GameText.Item(item.Gives);
 case 3:return "Shop goes up 1 tier for this run";
-case 4:return "1 more item a day from now on";
+case 4:return "+1 item a day for good";
 case 1:return "Teaches a random gift";
 default:return "Holds a random trinket";
 }
@@ -4607,7 +4594,7 @@ if(InkUi.Button$Rect_String_Int32_Boolean_Int32_Boolean_Single(new U.Rect(352,55
 }
 if(!free){InkUi.Coin(566,596,46,3);
 }
-if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(668,556,282,82),(this.run.ShopLocked?"Unlock shop":"Lock shop"),36,this.run.ShopLocked,3)){this.Report(this.run.ToggleShopLock(),(this.run.ShopLocked?"I'll keep these heroes for tomorrow.":"Back on the market, then."));
+if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(668,556,282,82),(this.run.ShopLocked?"Unlock shop":"Lock shop"),36,this.run.ShopLocked,3)){this.Report(this.run.ToggleShopLock(),(this.run.ShopLocked?"I'll keep all of this for tomorrow.":"Back on the market, then."));
 }
 let u=((this.dragging&&(this.dragFrom<100))?this.run.Units[this.dragFrom]:((this.selected>=0)?this.run.Units[this.selected]:null));
 if(u!=null){
@@ -4621,10 +4608,6 @@ this.selected=(-1);
 InkUi.Coin(1462,596,46,price);
 }
 this.DrawTier();
-if((this.run.Shop[4].Kind===2&&InkUi.Button$Rect_String_Int32_Boolean_Int32_Boolean_Single(new U.Rect(1584,556,284,82),"New item",34,false,2,(this.run.Gold>=3),(-26)))){this.Report(this.run.NewItem(),"How about this one?");
-}
-if(this.run.Shop[4].Kind===2){InkUi.Coin(1804,596,44,3);
-}
 }
  static rarityNames=["Common","Uncommon","Rare","Epic","Legendary","Mythical"];
  DrawTier(){
