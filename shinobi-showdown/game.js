@@ -3768,7 +3768,7 @@ InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(1160,938,6
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(110,216,940,60),"Choose your fighter",0,46,InkUi.Paper,3);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(110,270,940,40),(("The winner rises one star level, even past three. If you lose: "+10)+" gold for the effort."),3,25,InkUi.Hex(16763226),3);
 this.picked=EventScreen.Heroes(run,0,this.picked,110,322,364);
-EventScreen.Details(run,this.picked,110,700);
+EventScreen.Details(run,this.picked,110,700,null,1);
 if(((this.picked>=0)&&InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(560,930,480,116),"Duel!",62,true,1))){
 this.Option=0;
 this.Target=this.picked;
@@ -3807,7 +3807,7 @@ if((can&&InkUi.Hit(r))){picked=i;
 }
 return picked;
 }
- static Details(run,picked,x,y){
+ static Details(run,picked,x,y,adds,copies){
 let u=((picked>=0)?run.UnitAt(picked):null);
 if(u==null){
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(x,y,900,50),"Tap a hero.",3,28,InkUi.Soft,3);
@@ -3819,12 +3819,18 @@ InkUi.Stat((x+450),(y+22),"health",String(d.MaxHp),36,InkUi.Red,InkUi.Paper);
 InkUi.Stat((x+610),(y+22),"attack",String(d.Attack),36,InkUi.Gold,InkUi.Paper);
 InkUi.Stat((x+750),(y+22),"speed",GameText.Seconds(d.AttackIntervalTicks),36,InkUi.Blue,InkUi.Paper);
 let words=((GameText.Hero(d,u.Bare())??'')+".");
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(x,(y+58),900,130),words,2,((GameText.Letters(words)>280)?20:25),InkUi.Paper,0,true);
+let top=(y+58);
+if(adds!=null){
+let change=("With it:  "+(GameText.Change(u,adds,copies)??''));
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(x,(top-4),900,42),change,3,InkUi.FitSize(change,3,30,900),InkUi.Better,3);
+top=(top+44);
+}
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(x,top,900,((y+188)-top)),words,2,((GameText.Letters(words)>((adds!=null?190:280)))?20:25),InkUi.Paper,0,true);
 }
  DrawPicker(run,e){
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(410,226,1100,60),((EventScreen.Title(run,e.Kind,this.asking)??'')+": who is it for?"),0,46,InkUi.Paper);
 this.picked=EventScreen.Heroes(run,this.asking,this.picked,480,296,404);
-EventScreen.Details(run,this.picked,510,720);
+EventScreen.Details(run,this.picked,510,720,null,1);
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(480,926,340,96),"Go back",40,false,2)){
 this.asking=(-1);
 return;
@@ -4346,6 +4352,36 @@ else {counts[at]++;
 }
 }
 }
+ static Change(u,item,copies){
+let after=Object.assign(new OwnedUnit(),{Base:u.Base,Level:u.Level});
+after.Gifts.push(...u.Gifts);
+after.Items.push(...u.Items);
+for(let i=0;(i<copies);i++){after.Items.push(item);
+}
+let now=u.ToDef(),then=after.ToDef();
+let parts=[];
+if(then.MaxHp!==now.MaxHp){parts.push((((then.MaxHp+" health (now ")+now.MaxHp)+")"));
+}
+if(then.Attack!==now.Attack){parts.push((((then.Attack+" attack (now ")+now.Attack)+")"));
+}
+if(then.AttackIntervalTicks!==now.AttackIntervalTicks){parts.push((((("Attacks every "+(GameText.Seconds(then.AttackIntervalTicks)??''))+" (now ")+(GameText.Seconds(now.AttackIntervalTicks)??''))+")"));
+}
+for(let i=0;(i<then.Abilities.length);i++){
+let a=then.Abilities[i];
+let had=GameText.AmountOf(now.Abilities,a);
+if(had===a.Amount){continue;
+}
+let words=GameText.Ability(a);
+let note=words.indexOf(" (stacks");
+if((note>=0)){words=words.substr(0,note);
+}
+if((had>0)){parts.push(((((words??'')+" (now ")+(GameText.Shown(a.Effect,had)??''))+")"));
+}
+else {parts.push(((copies>1)?("New skill. "+(words??'')):("A new skill for "+(u.Base.Id??''))));
+}
+}
+return (parts.length===0?("No change for "+(u.Base.Id??'')):GameText.Join(parts));
+}
  static Join(parts){
 return parts.slice().join(". ");
 }
@@ -4488,16 +4524,36 @@ if((tex==null||U.Event.current.type!==7)){return;
 }
 let old=U.GUI.color.$c();
 U.GUI.color=U.Color.op_Multiply(old,tint);
+let m=U.GUI.matrix.$c();
+let straight=((U.Mathf.Abs(m.m01)<0.00010)&&(U.Mathf.Abs(m.m10)<0.00010));
+let overlap=((straight||(U.GUI.color.a<0.99))?0:(0.6/U.Mathf.Sqrt(((m.m00*m.m00)+(m.m10*m.m10)))));
+let pad=((U.Mathf.Abs(p.Lean)+U.Mathf.Abs(p.Sway))+p.Flutter),wide=(((r.width+(pad*2)))/14);
+for(let j=0;(j<14);j++){
+let from=((r.x-pad)+(wide*j)),to=(from+wide),v=U.Mathf.Clamp((((((from+to)-(r.x*2)))/r.width)-1),(-1.2),1.2);
+let bottom=(r.y+r.height);
 for(let i=0;(i<22);i++){
-let u0=(i/22),u1=(((i+1))/22),dx=HeroMotion.Across(p,(((u0+u1))*0.5));
-for(let j=0;(j<12);j++){
-let s0=(j/12),s1=(((j+1))/12),v=((s0+s1)-1);
-let bottom=((r.y+(r.height*((1-u0))))-HeroMotion.Up(p,u0,v)),top=((r.y+(r.height*((1-u1))))-HeroMotion.Up(p,u1,v));
-let uv=(flip?new U.Rect((1-s0),u0,(s0-s1),(u1-u0)):new U.Rect(s0,u0,(s1-s0),(u1-u0))).$c();
-U.GUI.DrawTextureWithTexCoords(new U.Rect(((r.x+(r.width*s0))+dx),top,(r.width*((s1-s0))),(bottom-top)),tex,uv,true);
+let u0=(i/22),u1=(((i+1))/22),x=(r.x+HeroMotion.Across(p,(((u0+u1))*0.5)));
+let top=((r.y+(r.height*((1-u1))))-HeroMotion.Up(p,u1,v));
+let x0=U.Mathf.Max(from,x),x1=U.Mathf.Min((to+overlap),(x+r.width)),y0=top,y1=(bottom+overlap);
+if(straight){
+x0=HeroMotion.OnPixel(x0,m.m00,m.m03);
+x1=HeroMotion.OnPixel(x1,m.m00,m.m03);
+y0=HeroMotion.OnPixel(y0,m.m11,m.m13);
+y1=HeroMotion.OnPixel(y1,m.m11,m.m13);
+}
+if(((x1>x0)&&(y1>y0))){
+let left=(((x0-x))/r.width),right=(((x1-x))/r.width),rise=(((u1-u0))/((bottom-top)));
+let low=(u0+(((bottom-y1))*rise)),high=(u0+(((bottom-y0))*rise));
+let uv=(flip?new U.Rect((1-left),low,(left-right),(high-low)):new U.Rect(left,low,(right-left),(high-low))).$c();
+U.GUI.DrawTextureWithTexCoords(new U.Rect(x0,y0,(x1-x0),(y1-y0)),tex,uv,true);
+}
+bottom=top;
 }
 }
 U.GUI.color=old.$c();
+}
+ static OnPixel(at,scale,offset){
+return (((U.Mathf.Round(((at*scale)+offset))-offset))/scale);
 }
 }
 class Pose{
@@ -5709,21 +5765,82 @@ this.viewer.enabled=true;
  static Dim(){
 InkUi.Fill(new U.Rect((-700),(-900),3320,2900),InkUi.Fade(InkUi.Ink,0.93));
 }
+ static Solid(){
+InkUi.Fill(new U.Rect((-700),(-900),3320,2900),InkUi.Ink);
+}
  rewardItem=(-1);
  rewardFor=(-1);
+ static DrawHeroPanel(u){
+ShopScreen.Solid();
+let d=u.ToDef(),bare=u.Bare();
+let c=InkUi.FactionColor(d.Faction);
+InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect(60,10,700,560),ArtLibrary.Part("glow"),InkUi.Fade(c,0.8),false);
+InkUi.Fit(new U.Rect(110,40,600,450),ArtLibrary.Unit(u.Base.Id));
+InkUi.Band(new U.Rect(170,480,480,96),u.Base.Id,InkUi.FitSize(u.Base.Id,0,56,380),c,2);
+InkUi.Stars(410,604,40,u.Level);
+InkUi.Stat(110,672,"health",String(d.MaxHp),50,InkUi.Red,((d.MaxHp>bare.MaxHp)?InkUi.Better:InkUi.Paper));
+InkUi.Stat(350,672,"attack",String(d.Attack),50,InkUi.Gold,((d.Attack>bare.Attack)?InkUi.Better:InkUi.Paper));
+InkUi.Stat(570,672,"speed",GameText.Seconds(d.AttackIntervalTicks),50,InkUi.Blue,((d.AttackIntervalTicks<bare.AttackIntervalTicks)?InkUi.Better:InkUi.Paper));
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(80,712,700,42),((Rarity[d.Rarity]+" ")+(GameText.Line(d.Role).toLowerCase()??'')),3,30,U.Color.Lerp(InkUi.RarityColor(d.Rarity),InkUi.Paper,0.45),3);
+let words=((GameText.Hero(d,bare)??'')+".");
+let letters=GameText.Letters(words);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(80,758,700,176),words,2,((letters>300)?22:((letters>200)?26:32)),InkUi.Paper,0,true);
+let kinds=[];
+let counts=[];
+GameText.CountItems(u,kinds,counts);
+if(kinds.length===0){InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(80,954,700,60),"No items yet",3,28,InkUi.Soft,3);
+}
+let step=U.Mathf.Min(88,(700/U.Mathf.Max(1,kinds.length))),size=(step-8);
+for(let i=0;(i<kinds.length);i++){
+let r=new U.Rect((80+(i*step)),(984-(size*0.5)),size,size);
+InkUi.RoundSlot(r.x,r.y,size,ArtLibrary.Item(kinds[i].Id));
+if((counts[i]>1)){InkUi.Outlined(new U.Rect((r.x+(size*0.42)),(r.y+(size*0.5)),(size*0.75),(size*0.6)),("x"+counts[i]),1,U.Mathf.RoundToInt((size*0.36)),InkUi.Paper,InkUi.Ink,2.5);
+}
+}
+}
+ DrawLevelUp(w,hero){
+ShopScreen.DrawHeroPanel(hero);
+let title=((((hero.Base.Id??'')+" reached ")+w.Stars)+" stars!");
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(850,50,1000,90),title,0,InkUi.FitSize(title,0,68,1000),InkUi.Paper,3);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(854,138,1000,50),"Pick an item for them. It is free, and it stays for good.",3,30,InkUi.Soft,3);
+for(let i=0;(i<w.Choices.length);i++){
+let it=w.Choices[i];
+let r=new U.Rect(850,(214+(i*280)),1000,254);
+InkUi.Fill(new U.Rect((r.x+12),(r.y+14),r.width,r.height),new U.Color(0,0,0,0.5));
+InkUi.Fill(r,(InkUi.Hover(r)?InkUi.Gold:InkUi.Paper));
+InkUi.Fill(new U.Rect((r.x+9),(r.y+9),226,(r.height-18)),InkUi.Hex(3814224));
+InkUi.Fit(new U.Rect((r.x+32),(r.y+32),180,(r.height-64)),ArtLibrary.Item(it.Id));
+if((w.Copies>1)){InkUi.Outlined(new U.Rect((r.x+128),(r.y+160),110,80),("x"+w.Copies),1,58,InkUi.Hex(16763226),InkUi.Ink,5);
+}
+InkUi.Band(new U.Rect((r.x+214),(r.y+10),560,84),it.Id,InkUi.FitSize(it.Id,0,46,440),InkUi.Ink,(i+1));
+let gives=((GameText.Item(it)??'')+((((w.Copies>1)?" (each)":""))??'')),change=GameText.Change(hero,it,w.Copies);
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+260),(r.y+94),716,72),gives,3,((gives.length>48)?28:34),InkUi.Ink,3,true);
+InkUi.Fill(new U.Rect((r.x+260),(r.y+168),716,2),InkUi.Fade(InkUi.Ink,0.25));
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+260),(r.y+172),716,74),change,3,((change.length>48)?28:32),InkUi.Hex(1800771),3,true);
+if(!InkUi.Hit(r)){continue;
+}
+this.rewardItem=i;
+this.Claim((-1));
+return;
+}
+}
  DrawReward(){
 ShopScreen.Dim();
 let w=this.run.Rewards[0];
 let hero=this.run.RewardHero();
+if(hero!=null){
+this.DrawLevelUp(w,hero);
+return;
+}
 let many=((w.Copies>1)?(" x"+w.Copies):"");
 if((this.rewardItem>=0)){
-InkUi.Fill(new U.Rect((-700),(-900),3320,2900),InkUi.Ink);
+ShopScreen.Solid();
 let gives=w.Choices[this.rewardItem];
 InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,70,1920,90),"Who gets it?",0,72,InkUi.Paper);
 InkUi.RoundSlot(540,176,92,ArtLibrary.Item(gives.Id));
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(652,176,900,92),(((((gives.Id??'')+(many??''))+":  ")+(GameText.Item(gives)??''))+((((w.Copies>1)?" (each)":""))??'')),3,30,InkUi.Hex(16763226),3,true);
 this.rewardFor=EventScreen.Heroes(this.run,(-1),this.rewardFor,480,296,404);
-EventScreen.Details(this.run,this.rewardFor,510,720);
+EventScreen.Details(this.run,this.rewardFor,510,720,gives,w.Copies);
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(480,926,340,96),"Go back",40,false,2)){this.rewardItem=this.rewardFor=(-1);
 }
 else {if(((this.rewardFor>=0)&&InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(1000,914,460,116),"This one!",54,true,1))){this.Claim(this.rewardFor);
@@ -5731,8 +5848,8 @@ else {if(((this.rewardFor>=0)&&InkUi.Button$Rect_String_Int32_Boolean_Int32(new 
 }
 return;
 }
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,60,1920,90),(hero!=null?((((hero.Base.Id??'')+" reached ")+w.Stars)+" stars!"):"Pick your prize!"),0,72,InkUi.Paper);
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,152,1920,50),(hero!=null?"Pick an item for them. It is free, and it stays for good.":"Pick one, then choose who gets it."),3,30,InkUi.Soft);
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,60,1920,90),"Pick your prize!",0,72,InkUi.Paper);
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(0,152,1920,50),"Pick one, then choose who gets it.",3,30,InkUi.Soft);
 for(let i=0;(i<w.Choices.length);i++){
 let it=w.Choices[i];
 let r=new U.Rect((180+(i*530)),240,500,640);
@@ -5752,8 +5869,6 @@ if(!InkUi.Hit(r)){continue;
 }
 this.rewardItem=i;
 this.rewardFor=(-1);
-if(hero!=null){this.Claim((-1));
-}
 return;
 }
 }
@@ -5763,14 +5878,10 @@ this.Report(this.run.TakeReward(this.rewardItem,index),((hero.Base.Id??'')+" is 
 this.rewardItem=this.rewardFor=(-1);
 }
  DrawGiftChoice(index){
-ShopScreen.Dim();
 let u=this.run.Units[index];
 let first=(u.Gifts.length===0?null:u.Gifts[0]);
 let blue=InkUi.FactionColor(4);
-InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect(100,120,760,860),ArtLibrary.Part("glow"),InkUi.Fade(blue,0.8),false);
-InkUi.Fit(new U.Rect(150,170,620,660),ArtLibrary.Unit(u.Base.Id));
-InkUi.Band(new U.Rect(210,838,500,104),u.Base.Id,60,blue,2);
-InkUi.Stars(460,968,40,u.Level);
+ShopScreen.DrawHeroPanel(u);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor(new U.Rect(870,116,960,90),(first==null?"A gift awakens!":((first.Id??'')+" grows!")),0,70,InkUi.Paper,3);
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(874,200,960,66),(first==null?(("Pick what "+(u.Base.Id??''))+" learns. It grows stronger later."):(("Now:  "+(GameText.Gift(u.Levelled(first),u.Base)??''))+".")),3,26,InkUi.Soft,3,true);
 for(let i=0;(i<2);i++){
