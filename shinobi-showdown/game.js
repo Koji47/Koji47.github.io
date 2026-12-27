@@ -3266,9 +3266,7 @@ InkUi.Stat((x+750),(y+22),"speed",GameText.Seconds(d.AttackIntervalTicks),36,Ink
 InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect(x,(y+58),900,100),((GameText.Hero(d)??'')+"."),2,25,InkUi.Paper,0,true);
 }
  DrawPicker(run,e){
-let title=null,words=null;
-EventScreen.Words(run,e,this.asking,title,words);
-InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(410,226,1100,60),((title??'')+": who is it for?"),0,46,InkUi.Paper);
+InkUi.Text$Rect_String_Face_Int32_Color(new U.Rect(410,226,1100,60),((EventScreen.Title(run,e.Kind,this.asking)??'')+": who is it for?"),0,46,InkUi.Paper);
 this.Heroes(run,this.asking,474,316,7,142);
 this.Details(run,510,720);
 if(InkUi.Button$Rect_String_Int32_Boolean_Int32(new U.Rect(480,926,340,96),"Go back",40,false,2)){
@@ -3288,21 +3286,21 @@ if(k===4){return (i===0?"Event Onsen":(i===1?"Event Star":((run.Lives<run.Mods.S
 }
 return (i===0?"Event Pact":(i===1?"Event Relic":"Event Mask"));
 }
- static Words(run,e,i,title,words){
+ static Title(run,k,i){
+if(k===3){return (i===0?"Rise":(i===1?"A new ally":"Fortune"));
+}
+if(k===4){return (i===0?"Soak together":(i===1?"Deep soak":((run.Lives<run.Mods.StartingLives)?"Healing water":"Bottle the water")));
+}
+return (i===0?"Blood pact":(i===1?"Stolen relic":"Face changer"));
+}
+ static Words(run,e,i){
 let s=e.Stage;
-if(e.Kind===3){
-title=(i===0?"Rise":(i===1?"A new ally":"Fortune"));
-words=(i===0?"Choose a hero. They go up one star level, even past three stars.":(i===1?(("A random hero joins you: "+(EventScreen.HeroOdds(s)??''))+"."):(("Take "+EventRules.BlessingGold(s))+" gold.")));
+if(e.Kind===3){return (i===0?"Choose a hero. They go up one star level, even past three stars.":(i===1?(("A random hero joins you: "+(EventScreen.HeroOdds(s)??''))+"."):(("Take "+EventRules.BlessingGold(s))+" gold.")));
 }
-else {if(e.Kind===4){
-title=(i===0?"Soak together":(i===1?"Deep soak":((run.Lives<run.Mods.StartingLives)?"Healing water":"Bottle the water")));
-words=(i===0?(((("Every hero you own gains "+EventRules.SpringTeamHp(s))+" health and ")+EventRules.SpringTeamAttack(s))+" attack for good."):(i===1?(((("One hero gains "+EventRules.SpringSoloHp(s))+" health and ")+EventRules.SpringSoloAttack(s))+" attack for good."):((run.Lives<run.Mods.StartingLives)?"Get back one lost life.":(("You have all your lives, so sell it for "+30)+" gold."))));
+if(e.Kind===4){return (i===0?(((("Every hero you own gains "+EventRules.SpringTeamHp(s))+" health and ")+EventRules.SpringTeamAttack(s))+" attack for good."):(i===1?(((("One hero gains "+EventRules.SpringSoloHp(s))+" health and ")+EventRules.SpringSoloAttack(s))+" attack for good."):((run.Lives<run.Mods.StartingLives)?"Get back one lost life.":(("You have all your lives, so sell it for "+30)+" gold."))));
 }
-else {
-title=(i===0?"Blood pact":(i===1?"Stolen relic":"Face changer"));
-words=(i===0?(("Give up one life. A random "+((((s>=2)?"Mythical":"Legendary"))??''))+" hero joins you."):(i===1?(((("Pay "+EventRules.RelicCost(s))+" gold for a ")+((((s>=2)?"Mythical":"Legendary"))??''))+" trinket."):"Turn a hero into a random one of the next rarity. Stars and items stay."));
-}
-}
+let best=((s>=2)?"Mythical":"Legendary");
+return (i===0?(("Give up one life. A random "+(best??''))+" hero joins you."):(i===1?(((("Pay "+EventRules.RelicCost(s))+" gold for a ")+(best??''))+" trinket."):"Turn a hero into a random one of the next rarity. Stars and items stay."));
 }
  static HeroOdds(stage){
 let s="";
@@ -3316,8 +3314,7 @@ return s;
  DrawCards(run,e,tint){
 let market=e.Kind===6;
 for(let i=0;(i<3);i++){
-let title=null,words=null,no="";
-EventScreen.Words(run,e,i,title,words);
+let no="";
 if(((market&&i===0)&&(run.Lives<2))){no="Not with your last life";
 }
 if(((market&&i===1)&&(run.Gold<EventRules.RelicCost(e.Stage)))){no="Not enough gold";
@@ -3338,8 +3335,8 @@ InkUi.Fill(new U.Rect((r.x+9),(r.y+9),(r.width-18),(r.height-18)),(market?InkUi.
 InkUi.Fill(new U.Rect((r.x+9),(r.y+9),(r.width-18),330),tint);
 InkUi.Picture$Rect_Texture2D_Color_Boolean(new U.Rect((r.x+40),(r.y+10),420,330),ArtLibrary.Part("glow"),new U.Color(1,1,1,0.55),false);
 InkUi.Fit(new U.Rect((r.x+120),(r.y+44),260,260),ArtLibrary.Item(EventScreen.Icon(run,e.Kind,i)));
-InkUi.Band(new U.Rect((r.x-16),(r.y+306),(r.width+40),88),title,50,InkUi.Ink,(i+1));
-InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+36),(r.y+402),(r.width-72),170),words,3,29,(market?InkUi.Paper:InkUi.Ink),4,true);
+InkUi.Band(new U.Rect((r.x-16),(r.y+306),(r.width+40),88),EventScreen.Title(run,e.Kind,i),50,InkUi.Ink,(i+1));
+InkUi.Text$Rect_String_Face_Int32_Color_TextAnchor_Boolean(new U.Rect((r.x+28),(r.y+398),(r.width-56),(no===""?220:140)),EventScreen.Words(run,e,i),3,(no===""?35:30),(market?InkUi.Paper:InkUi.Ink),4,true);
 if(no!==""){
 InkUi.Fill(r,new U.Color(0.08,0.07,0.11,0.62));
 InkUi.Band(new U.Rect((r.x+50),(r.y+540),400,70),no,30,InkUi.Red,1);
