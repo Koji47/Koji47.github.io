@@ -2791,24 +2791,6 @@ return new U.Vector2(BattleViewer.LineAt(Team.RowOf(slot),y),y);
 let spot=BattleViewer.Spot((id%9));
 return ((id<9)?spot:new U.Vector2((1920-spot.x),spot.y)).$c();
 }
- static DrawLines(){
-let lean=(U.Mathf.Atan2(0.59,1)*57.29578),length=(332*U.Mathf.Sqrt(1.3481));
-for(let side=0;(side<2);side++){for(let row=0;(row<3);row++){
-let x=BattleViewer.LineAt(row,880),end=BattleViewer.LineAt(row,1068);
-if(side===1){
-x=(1920-x);
-end=(1920-end);
-}
-let c=InkUi.LineColor(row);
-let saved=InkUi.Turn((side===0?lean:-lean),new U.Vector2(x,880),1);
-InkUi.Fill(new U.Rect((x-62),(880-(length*0.5)),124,length),InkUi.Fade(c,0.2));
-InkUi.Fill(new U.Rect((x-62),(880-(length*0.5)),5,length),InkUi.Fade(c,0.55));
-InkUi.Fill(new U.Rect((x+57),(880-(length*0.5)),5,length),InkUi.Fade(c,0.55));
-U.GUI.matrix=saved.$c();
-InkUi.Outlined(new U.Rect((end-90),1048,180,38),InkUi.LineNames[row],3,25,U.Color.Lerp(c,InkUi.Paper,0.45),InkUi.Ink,3);
-}
-}
-}
  static HeightOf(look){
 switch(look){
 case "Cometkit Nova":return 330;
@@ -3283,7 +3265,6 @@ InkUi.Interactive=!this.logOpen;
 Backdrop.Draw("bg_battle");
 let saved=GuiScale.Begin(1920,1080);
 this.DrawMoon();
-BattleViewer.DrawLines();
 for(let i=0;(i<this.order.length);i++){this.DrawActor(this.order[i]);
 }
 for(let i=0;(i<this.hits.length);i++){this.DrawHit(this.hits[i]);
