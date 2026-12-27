@@ -104,22 +104,21 @@ canvas.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!fingers.si
 canvas.addEventListener('wheel',e=>{e.preventDefault();ev.delta=new U.Vector2(0,Math.max(-12,Math.min(12,e.deltaY/(e.deltaMode?1:33))));send(6,real(flat(e)))},{passive:false});
 
 // ---- saving: a run is its seed plus every choice made, so it can be played back to the same point ----
-const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','DiscardShopItem','ResolvePendingTrinket','EndDay','ChooseEvent'];
+const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','NewItem','ResolvePendingTrinket','EndDay','ChooseEvent'];
 let save=null,quiet=false;
-const OLDER=['94e4113b60','215f7169cb','e5b3be223b'];   // versions whose runs still play out the same here
 ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
 const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
 const begin=ShopScreen.prototype.NewRun;ShopScreen.prototype.NewRun=function(){begin.call(this);save={v:RULES,seed:String(this.seed),mode:this.mode,rating:this.startRating,twist:this.twist?.Name??null,acts:[]};keep()};
-function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES&&!OLDER.includes(s.v))return;
+function restore(){try{const s=JSON.parse(store.get(KEY)||'null');if(!s||s.v!=RULES)return;
  const tw=s.twist?Twists.All().find(t=>t.Name==s.twist):null;
   quiet=true;const run=new RunState(BigInt(s.seed),s.mode==1?Ranked.ModsFor(s.rating):tw.Mods);for(const[i,...a]of s.acts){const r=run[ACTS[i]](...a);if(r&&r.Ok===false){quiet=false;return}}   // no longer fits the rules, so start fresh
-  s.v=RULES;
   if(run.Status!=0)return;Object.assign(shop,{run,mode:s.mode,twist:tw,startRating:s.rating,seed:BigInt(s.seed),message:'Welcome back! Your team is ready.'});save=s}catch(e){console.warn('No saved run',e)}finally{quiet=false}}
 
 // ---- start ----
+const STAMP=new URL(document.querySelector('script[src^="web.js"]').src).search||'?v=0';
 async function load(){
  const files=[...new Set(Object.values(ART).map(a=>a[2]))];let done=0;
- const one=async f=>{const i=new Image(),src='art/'+f+'.webp';i.src=src;for(let t=0;;t++){try{await i.decode();break}catch(e){if(t>2)throw new Error('Could not load '+f);await new Promise(r=>setTimeout(r,600*(t+1)));i.src=src+'?'+t}}
+ const one=async f=>{const i=new Image(),src='art/'+f+'.webp'+STAMP;i.src=src;for(let t=0;;t++){try{await i.decode();break}catch(e){if(t>2)throw new Error('Could not load '+f);await new Promise(r=>setTimeout(r,600*(t+1)));i.src=src+'&try='+t}}
   for(const n in ART){const[,,s,x,y,w,h]=ART[n];if(s!=f)continue;if(f.startsWith('sheet')){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,x,y,w,h,0,0,w,h);pics[n]=c}else pics[n]=i}
   bar.style.width=100*++done/files.length+'%'};
  await Promise.all(files.map(one).concat(['ShowdownBrush','ShowdownNumbers','ShowdownText','ShowdownTextBold'].map(f=>document.fonts.load('20px '+f))));
