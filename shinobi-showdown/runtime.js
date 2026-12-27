@@ -14,12 +14,12 @@ U.Matrix4x4=class M{constructor(a=0,b=0,c=0,d=0,e=0,f=0){this.a=a;this.b=b;this.
  inv(p){const D=this.a*this.d-this.b*this.c,X=p.x-this.e,Y=p.y-this.f;return new U.Vector2((this.d*X-this.c*Y)/D,(this.a*Y-this.b*X)/D)}};
 U.Rect=class R{constructor(x=0,y=0,w=0,h=0){this.x=x;this.y=y;this.width=w;this.height=h}$c(){return new R(this.x,this.y,this.width,this.height)}get xMax(){return this.x+this.width}get yMax(){return this.y+this.height}get center(){return new U.Vector2(this.x+this.width/2,this.y+this.height/2)}Contains(p){return p.x>=this.x&&p.x<this.xMax&&p.y>=this.y&&p.y<this.yMax}};
 U.Color=class C{constructor(r=0,g=0,b=0,a=1){this.r=r;this.g=g;this.b=b;this.a=a}$c(){return new C(this.r,this.g,this.b,this.a)}static get white(){return new C(1,1,1,1)}static op_Multiply(p,q){return new C(p.r*q.r,p.g*q.g,p.b*q.b,p.a*q.a)}static Lerp(p,q,t){t=U.Mathf.Clamp01(t);const l=(a,b)=>a+(b-a)*t;return new C(l(p.r,q.r),l(p.g,q.g),l(p.b,q.b),l(p.a,q.a))}};
-U.Mathf={Rad2Deg:180/Math.PI,Atan2:Math.atan2,MoveTowards:(a,b,d)=>Math.abs(b-a)<=d?b:a+Math.sign(b-a)*d,PI:Math.PI,Sin:Math.sin,Cos:Math.cos,Min:Math.min,Max:Math.max,Abs:Math.abs,Clamp01:a=>Math.min(1,Math.max(0,a)),Clamp:(a,b,c)=>Math.min(c,Math.max(b,a)),RoundToInt:Math.round};
+U.Mathf={Sqrt:Math.sqrt,Rad2Deg:180/Math.PI,Atan2:Math.atan2,MoveTowards:(a,b,d)=>Math.abs(b-a)<=d?b:a+Math.sign(b-a)*d,PI:Math.PI,Sin:Math.sin,Cos:Math.cos,Min:Math.min,Max:Math.max,Abs:Math.abs,Clamp01:a=>Math.min(1,Math.max(0,a)),Clamp:(a,b,c)=>Math.min(c,Math.max(b,a)),RoundToInt:Math.round};
 U.Texture2D=class{constructor(p,w,h){this.path=p;this.width=w;this.height=h}};U.Texture2D.whiteTexture=new U.Texture2D('',4,4);
 U.Font=class{constructor(p){this.path=p;this.family=p.split('/').pop()}};
 U.GUIContent=class{text=''};U.GUIContent.none=new U.GUIContent();
 U.GUIStyle=class{font=null;fontSize=0;alignment=0;wordWrap=false;clipping=0;normal={textColor:new U.Color()};CalcSize(c){return new U.Vector2(U.GUI.measure(c.text,this),this.fontSize*1.24)}};U.GUIStyle.none=new U.GUIStyle();
-U.Event=class{type=7;delta=new U.Vector2();screen=new U.Vector2(-9999,-9999);get mousePosition(){return U.GUI.matrix.inv(this.screen)}GetTypeForControl(){return this.type}Use(){this.type=12}};U.Event.current=new U.Event();
+U.Event=class{type=7;button=0;delta=new U.Vector2();screen=new U.Vector2(-9999,-9999);get mousePosition(){return U.GUI.matrix.inv(this.screen)}GetTypeForControl(){return this.type}Use(){this.type=12}};U.Event.current=new U.Event();
 U.GUIUtility={hotControl:0,n:0,GetControlID(){return ++this.n}};
 U.GUI={color:new U.Color(1,1,1,1),matrix:U.Matrix4x4.identity,picture(){},text(){},measure:(s,st)=>s.length*st.fontSize*.5,
  DrawTexture(r,t){this.DrawTextureWithTexCoords(r,t,{width:1})},
