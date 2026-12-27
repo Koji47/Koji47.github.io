@@ -104,7 +104,7 @@ canvas.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!fingers.si
 canvas.addEventListener('wheel',e=>{e.preventDefault();ev.delta=new U.Vector2(0,Math.max(-12,Math.min(12,e.deltaY/(e.deltaMode?1:33))));send(6,real(flat(e)))},{passive:false});
 
 // ---- saving: a run is its seed plus every choice made, so it can be played back to the same point ----
-const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','ResolvePendingTrinket','EndDay','ChooseEvent','LearnGift'];
+const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','TakeReward','EndDay','ChooseEvent','LearnGift'];
 let save=null,quiet=false;
 ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
 const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
