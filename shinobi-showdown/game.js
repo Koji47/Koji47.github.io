@@ -766,7 +766,7 @@ return new BattleSim_Sim(seed).Execute(left,right,maxTicks);
 }
 }
 class EventRules{
- static bossPct=[[205,246,276],[280,338,382],[350,430,486],[395,485,560]];
+ static bossPct=[[237,268,294],[384,440,490],[525,620,705],[640,830,1020]];
  static BossPct(stage,difficulty){
 return EventRules.bossPct[stage][difficulty];
 }
@@ -777,7 +777,7 @@ return ([12,16,20][difficulty]+(stage*[4,5,6][difficulty]));
 return (difficulty===0?0:((Math.trunc((((stage+difficulty)+1))/2)+difficulty)-1));
 }
  static TanukiHp(stage){
-return [2500,3850,5000,5900][stage];
+return [2300,4200,6000,8000][stage];
 }
  static TanukiGold(stage){
 return (3+stage);
@@ -897,7 +897,7 @@ return Object.assign(new AbilityDef(),{Trigger:t,Effect:e,Amount:amount,Every:(s
 return Object.assign(new UnitDef(),{Id:id,Rarity:5,Role:0,MaxHp:hp,Attack:attack,AttackIntervalTicks:interval,Strike:strike,StrikePct:strikePct,Abilities:abilities});
 }
  static All(){
-return [Object.assign(new FinalBoss(),{Id:"Hollow Shogun",Title:"The armour that would not die",Does:"Every hero you lose stands up again on his side. They are weaker and have no skills, and they fall when he does.",Tip:"Keep everyone alive. Healing, health and one good shield at the front beat a team that trades blows.",Units:[FinalBoss.U("Hollow Shogun",3500,98,20,3,60,[FinalBoss.A(0,32,60,0)])]}),Object.assign(new FinalBoss(),{Id:"Mirror Empress",Title:"Your best hero, against you",Does:"She makes a reflection of your strongest hero, with all their skills and items. It breaks when she falls. She also turns every fourth attack back.",Tip:"Spread your items out. The more one hero carries, the more she steals.",Units:[FinalBoss.U("Mirror Empress",2200,58,18,0,0,[FinalBoss.A(0,33,70,0),FinalBoss.A(2,20,4,0)])]}),Object.assign(new FinalBoss(),{Id:"Clockwork Daimyo",Title:"Lord of the thousand gears",Does:"He starts slowly. Every three seconds another gear breaks loose, and he hits harder and faster.",Tip:"Finish him early. Slowing him buys time, and heroes who strike hard from the first second do best.",Units:[FinalBoss.U("Clockwork Daimyo",4500,75,28,2,50,[FinalBoss.A(6,25,15,3),FinalBoss.A(6,2,20,3)])]}),Object.assign(new FinalBoss(),{Id:"Ryujin",Title:"King of the tides",Does:"Every four seconds a wave hits your front line, then swaps it with the line behind. Whoever you kept safe is now at the front.",Tip:"Put someone sturdy in the middle line too, or leave it empty so nobody fragile is washed forward.",Units:[FinalBoss.U("Ryujin",4150,102,22,1,60,[FinalBoss.A(6,34,60,4)])]}),Object.assign(new FinalBoss(),{Id:"The Eclipse",Title:"Sun and moon, bound together",Does:"Two fighters. The sun burns and the moon slows. When one falls, the other brings it back five seconds later.",Tip:"Bring them down together. Attacks that hit a whole line or a second enemy are perfect.",Units:[FinalBoss.U("Taiyo",2150,63,16,0,0,[FinalBoss.A(1,7,4,0),FinalBoss.A(0,35,50,0)]),FinalBoss.U("Tsuki",2450,72,24,0,0,[FinalBoss.A(1,9,1,0),FinalBoss.A(0,35,50,0)])]})];
+return [Object.assign(new FinalBoss(),{Id:"Hollow Shogun",Title:"The armour that would not die",Does:"Every hero you lose stands up again on his side. They are weaker and have no skills, and they fall when he does.",Tip:"Keep everyone alive. Healing, health and one good shield at the front beat a team that trades blows.",Units:[FinalBoss.U("Hollow Shogun",5250,147,20,3,60,[FinalBoss.A(0,32,60,0)])]}),Object.assign(new FinalBoss(),{Id:"Mirror Empress",Title:"Your best hero, against you",Does:"She makes a reflection of your strongest hero, with all their skills and items. It breaks when she falls. She also turns every fourth attack back.",Tip:"Spread your items out. The more one hero carries, the more she steals.",Units:[FinalBoss.U("Mirror Empress",3300,87,18,0,0,[FinalBoss.A(0,33,70,0),FinalBoss.A(2,20,4,0)])]}),Object.assign(new FinalBoss(),{Id:"Clockwork Daimyo",Title:"Lord of the thousand gears",Does:"He starts slowly. Every three seconds another gear breaks loose, and he hits harder and faster.",Tip:"Finish him early. Slowing him buys time, and heroes who strike hard from the first second do best.",Units:[FinalBoss.U("Clockwork Daimyo",6750,112,28,2,50,[FinalBoss.A(6,25,15,3),FinalBoss.A(6,2,30,3)])]}),Object.assign(new FinalBoss(),{Id:"Ryujin",Title:"King of the tides",Does:"Every four seconds a wave hits your front line, then swaps it with the line behind. Whoever you kept safe is now at the front.",Tip:"Put someone sturdy in the middle line too, or leave it empty so nobody fragile is washed forward.",Units:[FinalBoss.U("Ryujin",6200,153,22,1,60,[FinalBoss.A(6,34,90,4)])]}),Object.assign(new FinalBoss(),{Id:"The Eclipse",Title:"Sun and moon, bound together",Does:"Two fighters. The sun burns and the moon slows. When one falls, the other brings it back five seconds later.",Tip:"Bring them down together. Attacks that hit a whole line or a second enemy are perfect.",Units:[FinalBoss.U("Taiyo",3200,94,16,0,0,[FinalBoss.A(1,7,6,0),FinalBoss.A(0,35,50,0)]),FinalBoss.U("Tsuki",3700,108,24,0,0,[FinalBoss.A(1,9,1,0),FinalBoss.A(0,35,50,0)])]})];
 }
 }
 class Ghost{
@@ -970,7 +970,7 @@ best.push(lines[i]);
 return (best.length===0?null:best[rng.Next(best.length)]);
 }
  static StrengthPct(rivalPct){
-return Math.min(100,Math.trunc((88*rivalPct)/100));
+return Math.min(100,Math.trunc((83*rivalPct)/100));
 }
  static Band(gap){
 gap=Math.abs(gap);
@@ -1026,7 +1026,7 @@ let item=parts[i].split("*");
 let n=(item.length===2?Ghost.Number(item[1]):(-1));
 if(((n<1)||(n>99))){return false;
 }
-for(let k=0;(k<all.length);k++){if(all[k].Id===item[0]){for(let j=0;(j<n);j++){u.Items.push(all[k]);
+for(let k=0;(k<all.length);k++){if(all[k].Id===item[0]){for(let j=0;(j<((all[k].Unique?1:n)));j++){u.Items.push(all[k]);
 }
 }
 }
@@ -1036,6 +1036,7 @@ return true;
 }
 class HeroItem{
  Id=null;
+ Unique=false;
  HpBonus=0;
  AttackBonus=0;
  SpeedPct=0;
@@ -1107,23 +1108,33 @@ const GameMode={0:'Casual',1:'Ranked'};
 class Opponents{
  static Generate(day,rng){
 let pool=Roster.All();
-let size=Math.min(6,(2+Math.trunc(day/2)));
+let size=Math.min(6,(2+day));
 let level2Count=Math.max(0,Math.trunc(((day-3))/3));
 let level3Count=Math.max(0,Math.trunc(((day-12))/3));
 let itemCount=Opponents.ItemsOn(day);
 let items=Roster.HeroItems();
-let tier=ShopTiers.ForDay(day);
+let worn=[];
+let tier=ShopTiers.ForDay(((day<=6)?day:(6+Math.trunc((((day-6))*2)/5))));
 let t=new Team();
-t.Savings=Math.min(40,(day*4));
+t.Savings=Math.min(40,(((day-1))*4));
 for(let n=0;(n<size);n++){
 let u=new OwnedUnit();
 let want=((n%2)===0?0:1);
+if((day===1&&n===2)){want=(rng.Next(2)===0?0:1);
+}
 do{
-u.Base=Roster.Random(pool,ShopTiers.Roll(tier,rng),rng);
+u.Base=Roster.Random(pool,(day===1?0:ShopTiers.Roll(tier,rng)),rng);
 }
 while((u.Base.Role!==want||((u.Base.Rarity===5&&Opponents.Has(t,u.Base.Id)))));
 let slot=Opponents.FreeSlot(t,want);
-for(let k=n;(k<itemCount);k=(k+size)){u.Items.push(items[rng.Next(items.length)]);
+for(let k=n;(k<itemCount);k=(k+size)){
+let item=null;
+do{
+item=items[rng.Next(items.length)];
+}
+while((item.Unique&&worn.includes(item)));
+worn.push(item);
+u.Items.push(item);
 }
 u.Level=((1+(((n<level2Count)?1:0)))+(((n<level3Count)?1:0)));
 u.Lessons=(day-1);
@@ -1179,14 +1190,15 @@ a.Effect=effect;
 a.Amount=amount;
 return a;
 }
+ static rarityPct=[100,120,155,180,245,195];
  static U(id,faction,rarity,role,hp,atk,interval,abilities){
 let d=new UnitDef();
 d.Id=id;
 d.Faction=faction;
 d.Rarity=rarity;
 d.Role=role;
-d.MaxHp=hp;
-d.Attack=atk;
+d.MaxHp=Math.trunc((((hp*Roster.rarityPct[rarity])+50))/100);
+d.Attack=Math.trunc((((atk*Roster.rarityPct[rarity])+50))/100);
 d.AttackIntervalTicks=interval;
 d.Abilities=abilities;
 return d;
@@ -1236,9 +1248,17 @@ veilstep.Targeting=1;
 return [Roster.U("Nightsliver",1,0,1,48,14,10,[]),Roster.U("Ironveil",1,1,0,175,13,20,[Roster.A(2,2,1)]),Roster.U("Smokefang",1,2,1,74,20,17,[Roster.A(1,2,6)]),veilstep,Roster.U("Lanternkeeper",2,0,0,133,13,21,[Roster.A(3,1,20)]),Roster.U("Boneferry",2,1,0,133,16,23,[Roster.A(3,4,8)]),Roster.U("Dirgecaller",2,2,1,75,23,20,[Roster.A(1,5,7)]),Roster.U("Gravewisp",2,3,1,92,37,19,[Roster.A(3,6,45)]),Roster.PowersUp(Roster.U("Stormcub",3,0,0,125,14,21,[]),5,25,7,0,[]),Roster.PowersUp(Roster.U("Cometkit",3,2,1,66,20,19,[]),4,20,10,0,[Roster.A(4,6,30)]),Roster.PowersUp(Roster.U("Dawnling",3,3,1,79,21,18,[]),3,50,34,0,[Roster.A(1,0,8)]),Roster.PowersUp(Roster.U("Halofang",3,4,0,136,16,20,[]),5,60,12,16,[Roster.A(4,1,30)]),Roster.Student(Roster.U("Prefectling",4,0,0,143,16,21,[]),[Roster.Grows(Object.assign(new Gift(),{Id:"Guard the Line",Abilities:Roster.One(0,23,12)}),Object.assign(new Gift(),{Id:"Shield Wall",Abilities:Roster.One(0,23,32)}),Object.assign(new Gift(),{Id:"Hold Together",Abilities:Roster.Both(Roster.A(0,23,12),Roster.A(2,1,2))})),Roster.Grows(Object.assign(new Gift(),{Id:"Over Here!",HpBonus:60,Abilities:Roster.One(0,24,1)}),Object.assign(new Gift(),{Id:"Stand Tall",HpBonus:150,Abilities:Roster.One(0,24,1)}),Object.assign(new Gift(),{Id:"Icy Stare",HpBonus:60,Abilities:Roster.Both(Roster.A(0,24,1),Roster.A(2,9,1))}))]),Roster.Student(Roster.U("Sparkpupil",4,0,1,62,21,18,[]),[Roster.Grows(Object.assign(new Gift(),{Id:"Static Palm",Abilities:Roster.One(0,4,2)}),Object.assign(new Gift(),{Id:"Full Circuit",Abilities:Roster.One(0,4,3)}),Object.assign(new Gift(),{Id:"Live Wire",Abilities:Roster.Both(Roster.A(0,4,2),Roster.A(5,4,5))})),Roster.Grows(Object.assign(new Gift(),{Id:"Double Tap",Abilities:Roster.One(1,15,7)}),Object.assign(new Gift(),{Id:"Triple Tap",Abilities:Roster.One(1,15,16)}),Object.assign(new Gift(),{Id:"Chain Spark",Strike:2,StrikePct:50,Abilities:Roster.One(1,15,7)}))]),Roster.Student(Roster.U("Quillscholar",4,1,1,51,17,14,[Roster.A(1,2,1)]),[Roster.Grows(Object.assign(new Gift(),{Id:"Study Group",Abilities:Roster.One(0,26,5)}),Object.assign(new Gift(),{Id:"Cram Session",Abilities:Roster.One(0,26,11)}),Object.assign(new Gift(),{Id:"Pep Talk",Abilities:Roster.Both(Roster.A(0,26,5),Roster.A(1,26,1))})),Roster.Grows(Object.assign(new Gift(),{Id:"Copy Notes",Abilities:Roster.One(0,27,1)}),Object.assign(new Gift(),{Id:"Word for Word",Abilities:Roster.One(0,27,2)}),Object.assign(new Gift(),{Id:"Speed Reader",Abilities:Roster.Both(Roster.A(0,27,1),Roster.A(1,25,7))}))]),Roster.Student(Roster.U("Vaultling",4,2,0,177,25,34,[Roster.A(2,0,5)]),[Roster.Grows(Object.assign(new Gift(),{Id:"Deep Breath",Abilities:Roster.One(2,0,2)}),Object.assign(new Gift(),{Id:"Iron Lungs",HpBonus:25,Abilities:Roster.One(2,0,5)}),Object.assign(new Gift(),{Id:"Not Done Yet",Abilities:Roster.Both(Roster.A(2,0,2),Roster.A(3,17,25))})),Roster.Grows(Object.assign(new Gift(),{Id:"Hit Back",Abilities:Roster.One(2,15,3)}),Object.assign(new Gift(),{Id:"Hit Harder",Abilities:Roster.One(2,15,8)}),Object.assign(new Gift(),{Id:"Ground Slam",Abilities:Roster.Both(Roster.A(2,15,3),Roster.A(2,31,1))}))]),Roster.Striking(Roster.U("Twinsever",5,0,1,56,14,17,[]),1,40),Roster.Striking(Roster.U("Warpiercer",5,1,0,148,16,22,[]),2,70),Roster.Striking(Roster.U("Silentdraw",5,2,1,75,18,18,[]),4,300),Roster.Striking(Roster.U("Moonreaver",5,4,0,195,24,28,[]),3,100),Roster.U("Frostshackle",6,0,0,151,14,21,[Roster.A(1,9,1)]),Roster.U("Voltneedle",6,1,1,67,21,16,[Roster.A(1,10,1)]),Roster.U("Cinderhide",6,2,0,139,13,22,[Roster.A(2,7,3)]),Roster.U("Venomcoil",6,3,1,118,30,16,[Roster.A(1,8,5)]),Roster.U("Coinsnatch",7,0,1,78,16,13,[Roster.A(0,11,1)]),Roster.U("Anchorjaw",7,1,0,160,19,26,[Roster.A(0,12,12)]),Roster.Striking(Roster.U("Hullbreaker",7,2,1,82,21,26,[Roster.A(0,13,2)]),3,60),Roster.U("Dreadmast",7,4,0,163,18,22,[Roster.A(0,14,2)]),Roster.U("Sun Wukong",8,5,0,199,23,20,[Roster.A(0,16,30),Roster.A(3,17,40)]),Roster.Striking(Roster.U("Lu Bu",9,5,0,251,28,26,[Roster.A(0,18,20),Roster.A(5,2,8),Roster.A(5,19,1)]),3,100),Roster.Striking(Roster.U("Musashi",10,5,0,181,26,17,[Roster.A(2,20,3)]),1,100),Roster.U("Tamamo",11,5,1,91,15,9,[Roster.A(0,21,60),Roster.A(1,22,6)])];
 }
  static HeroItems(){
-return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:30}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:4}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:12}),Object.assign(new HeroItem(),{Id:"Power Lens",AddedAbilities:Roster.One(1,2,2)}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AddedAbilities:Roster.One(1,28,20)}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",AddedAbilities:Roster.One(1,29,30)}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:Roster.One(1,8,2)}),Object.assign(new HeroItem(),{Id:"Guardian Plate",AddedAbilities:Roster.One(2,15,5)}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:Roster.One(2,9,1)}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",AddedAbilities:Roster.One(0,30,1)}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:Roster.One(3,17,15)}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:Roster.One(3,31,9)}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",AddedAbilities:Roster.One(1,5,2)}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:Roster.One(0,11,3)})];
+return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:50}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:8}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:12}),Object.assign(new HeroItem(),{Id:"Power Lens",AddedAbilities:Roster.One(1,2,3)}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AddedAbilities:Roster.One(1,28,20)}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",Unique:true,AddedAbilities:Roster.One(1,29,40)}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:Roster.One(1,8,3)}),Object.assign(new HeroItem(),{Id:"Guardian Plate",AddedAbilities:Roster.One(2,15,8)}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:Roster.One(2,9,1)}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",AddedAbilities:Roster.One(0,30,1)}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:Roster.One(3,17,15)}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:Roster.One(3,31,15)}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",AddedAbilities:Roster.One(1,5,3)}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:Roster.One(0,11,3)})];
 }
- static heroItemCost=[8,8,8,10,10,9,10,9,8,10,12,8,9,10];
+ static StackingItems(){
+let list=[];
+let all=Roster.HeroItems();
+for(let i=0;(i<all.length);i++){if(!all[i].Unique){list.push(all[i]);
+}
+}
+return list.slice();
+}
+ static heroItemCost=[8,8,8,10,10,11,10,9,8,10,12,8,9,10];
  static Items(){
 let list=[];
 let items=Roster.HeroItems();
@@ -1254,6 +1274,7 @@ class RunState{
  pool=null;
  itemPool=null;
  rewardPool=null;
+ uniquesBought=[];
  Day=0;
  Gold=0;
  Lives=0;
@@ -1317,7 +1338,7 @@ this.Mods=(mods??new RunMods());
 this.rng=new Rng(seed);
 this.pool=Roster.All();
 this.itemPool=Roster.Items();
-this.rewardPool=Roster.HeroItems();
+this.rewardPool=Roster.StackingItems();
 this.Lives=this.Mods.StartingLives;
 this.Status=0;
 this.FinalBoss=FinalBoss.ForSeed(seed);
@@ -1369,6 +1390,8 @@ if(item.Kind===1){return (this.Tier<16);
 }
 if(item.Kind===2){return (this.ItemsPerDay<3);
 }
+if(this.uniquesBought.includes(item.Id)){return false;
+}
 for(let i=0;(i<this.Units.length);i++){if(this.Units[i]!=null){return true;
 }
 }
@@ -1411,7 +1434,7 @@ this.LastGhost=Ghost.Read(ghost);
 if(this.LastGhost!=null){this.GhostsMet.push(this.LastGhost.Run);
 }
 let theirs=(this.LastGhost!=null?this.LastGhost.ToTeam():Opponents.Generate(this.Day,this.rng));
-let rivalPct=(this.LastGhost!=null?Ghost.StrengthPct(this.Mods.RivalPct):this.Mods.RivalPct);
+let rivalPct=(this.Day===1?100:(this.LastGhost!=null?Ghost.StrengthPct(this.Mods.RivalPct):this.Mods.RivalPct));
 RunState.Scale(mine,this.Mods.AllHpPct,this.Mods.AllAttackPct);
 RunState.Scale(theirs,Math.trunc((this.Mods.AllHpPct*rivalPct)/100),Math.trunc((this.Mods.AllAttackPct*rivalPct)/100));
 let hi=BigInt(this.rng.NextU32());
@@ -1874,6 +1897,8 @@ this.Gold=(this.Gold-this.CostOf(item));
 this.Log.push(((("Day "+this.Day)+": used ")+(item.Id??'')));
 switch(item.Kind){
 case 0:target.Items.push(item.Gives);
+if(item.Gives.Unique){this.uniquesBought.push(item.Id);
+}
 break;
 case 1:this.TierBonus++;
 break;
@@ -2090,7 +2115,7 @@ return;
 list.push(a);
 }
  get StatPct(){
-return (100+(50*((this.Level-1))));
+return (100+(80*((this.Level-1))));
 }
  static Grows(e){
 return ((((((((((((e!==16&&e!==17)&&e!==18)&&e!==19)&&e!==20)&&e!==21)&&e!==24)&&e!==25)&&e!==26)&&e!==27)&&e!==32)&&e!==33)&&e!==35);
@@ -5171,7 +5196,7 @@ U.GUI.matrix=saved.$c();
 }
  static ItemUse(item){
 switch(item.Kind){
-case 0:return "Drag it onto a hero. It stays for good, and copies add up.";
+case 0:return ("Drag it onto a hero. "+(((item.Gives.Unique?"Unique: only one per run.":"It stays for good, and copies add up."))??''));
 default:return "Double tap to use it";
 }
 }
@@ -6125,7 +6150,9 @@ let d=all[i];
 let w=Object.assign(new WikiEntry(),{Title:d.Id,Picture:ArtLibrary.Item(d.Id),Cost:d.Cost,Paint:InkUi.Hex(6968760)});
 if(d.Kind===0){
 w.Note="For one hero, for good";
-w.Words=(((((WikiPages.Head("Each one",((GameText.Item(d.Gives)??'')+"."))??'')+"\n")+(WikiPages.Head("They add up",(((("Two: "+(GameText.Item(WikiPages.Copies(d.Gives,2))??''))+".\nFive: ")+(GameText.Item(WikiPages.Copies(d.Gives,5))??''))+"."))??''))+"\n")+(WikiPages.Head("Best on",WikiPages.BestOn(d.Id))??''));
+if(d.Gives.Unique){w.Tag="Unique";
+}
+w.Words=(((((WikiPages.Head((d.Gives.Unique?"What it does":"Each one"),((GameText.Item(d.Gives)??'')+"."))??'')+"\n")+(((d.Gives.Unique?WikiPages.Head("Only one","Once you buy it, it never comes back to the shop in that run, and it is never a prize. Choose its owner well."):WikiPages.Head("They add up",(((("Two: "+(GameText.Item(WikiPages.Copies(d.Gives,2))??''))+".\nFive: ")+(GameText.Item(WikiPages.Copies(d.Gives,5))??''))+"."))))??''))+"\n")+(WikiPages.Head("Best on",WikiPages.BestOn(d.Id))??''));
 }
 else {
 w.Paint=InkUi.Hex(12089631);
@@ -6166,7 +6193,7 @@ default:return "Anyone.";
  static Upgrades(){
 let list=[];
 for(let stars=2;(stars<=4);stars++){
-let more=(("Health, attack and most skills are "+(WikiPages.Percent((50*((stars-1))))??''))+" above one star.");
+let more=(("Health, attack and most skills are "+(WikiPages.Percent((80*((stars-1))))??''))+" above one star.");
 list.push(Object.assign(new WikiEntry(),{Title:((((stars===2?"Two":(stars===3?"Three":"Four")))??'')+" stars"),Tag:"Stars",Picture:ArtLibrary.Part("star_on"),Paint:(stars===4?InkUi.Hex(12862830):InkUi.Hex(12089631)).$c(),Note:"Any hero",Words:(((WikiPages.Head("How",(stars===2?"Buy three copies of the same hero. Mythical heroes need only two.":(stars===3?"Bring two of them together at two stars.":"Only an event can do it: win a duel, or ask the shrine to raise a three-star hero.")))??'')+"\n")+(WikiPages.Head("What it does",((more??'')+((((stars<4)?" The new hero keeps every item the copies had, and you pick a free item for them.":" Nothing is stronger."))??'')))??''))}));
 }
 let all=Roster.All();
@@ -6213,7 +6240,7 @@ return Object.assign(new WikiEntry(),{Title:EventScreen.Name(k),Tag:(EventRules.
 return Object.assign(new WikiEntry(),{Title:title,Tag:tag,Picture:ArtLibrary.Part(picture),Paint:InkUi.Hex(paint),Words:words});
 }
  static TheRules(){
-let list=[...[WikiPages.Rule("A run","Basics","win_on",3105464,(((((WikiPages.Head("The goal",(((("Win "+15)+" fights before you lose ")+3)+". A draw costs nothing."))??'')+"\n")+(WikiPages.Head("A day",(("Buy heroes, place up to "+6)+" of them, then press Fight. The battle plays by itself."))??''))+"\n")+(WikiPages.Head("On the way","An event after every third day, and a final boss before the last fight.")??''))),WikiPages.Rule("Gold","Basics","coin",3105464,(((((WikiPages.Head("Income",(((((30+" on day 1, ")+36)+" on day 2, and ")+2)+" more each day after that."))??'')+"\n")+(WikiPages.Head("Interest",(((("Unspent gold is kept. Every "+10)+" you save earns 1 the next day, up to ")+5)+"."))??''))+"\n")+(WikiPages.Head("Selling",(("A hero sells for "+50)+"% of the price, times their stars."))??''))),WikiPages.Rule("The shop","Basics","coin",3105464,(((((WikiPages.Head("Tiers",(("The shop goes up one tier a day, up to "+16)+". Higher tiers bring rarer heroes. Tap the tier in the shop for all the odds."))??'')+"\n")+(WikiPages.Head("Buying","Double tap a hero, or drag them to your team. One tap shows what they do.")??''))+"\n")+(WikiPages.Head("Lock and reroll",(("Lock keeps today's shop for tomorrow. A reroll costs "+3)+" gold and changes everything. The first on day 1 is free."))??''))),WikiPages.Rule("The field","Basics","role_front",3105464,(((WikiPages.Head("Three lines","Front, middle and back, with three places each. Enemies attack the front first, then the middle, then the back. Within a line they pick whoever is nearest.")??'')+"\n")+(WikiPages.Head("Where to stand","A shield marks a hero built for the front. A bow marks one for the back.")??''))),WikiPages.Rule("Ghosts","Basics","coin",3105464,(((WikiPages.Head("Who you fight","Every team you field is saved. Later runs meet one of them on the same day. If there is none for that day, the game makes a rival.")??'')+"\n")+(WikiPages.Head("How strong",(((("They fight at "+88)+"% strength at rating ")+1000)+", and at full strength from about 1350."))??''))),WikiPages.Rule("Ranked","Basics","star_on",3105464,(((WikiPages.Head("Rating",(((((((("It moves once, when the run ends. Finishing pays "+60)+", less ")+8)+" for each round over ")+15)+", but at least ")+30)+"."))??'')+"\n")+(WikiPages.Head("If you fall",(((((("Each win is worth "+4)+" and each round ")+2)+", less ")+72)+". Leaving a run counts it as it stands."))??''))),WikiPages.Rule("Casual","Basics","heart_on",3105464,WikiPages.Head("Twists",WikiPages.TwistList())),WikiPages.Rule("Burn","Status","status_burn",9058984,(("Hurts once a second, "+4)+" for each stack. More burns add up, but half the stacks go out every second. Best all at once.")),WikiPages.Rule("Poison","Status","status_poison",9058984,(("Hurts once a second, "+1)+" for each stack. It adds up all fight and never wears off. Best in long fights.")),WikiPages.Rule("Chill","Status","status_chill",9058984,(((("Each stack makes attacks "+8)+"% slower, up to ")+40)+"%. It lasts all fight.")),WikiPages.Rule("Shock","Status","status_shock",9058984,(("The next attack on the target deals "+5)+" more for each stack. That uses it all up.")),WikiPages.Rule("Sleep","Status","status_sleep",9058984,"The hero does nothing until it ends. Being hit does not wake them."),WikiPages.Rule("Haste","Status","status_haste",9058984,(("Attacks come faster by the percentage shown. It adds up to "+60)+"% at most.")),WikiPages.Rule("Rising attack","Status","status_power",9058984,"The number is how many times this hero has raised their own attack in this fight. The sword under the health bar shows the attack right now, in gold when it is above the start."),WikiPages.Rule("Dodge","Status","status_dodge",9058984,"How many attacks will still miss this hero completely.")]];
+let list=[...[WikiPages.Rule("A run","Basics","win_on",3105464,(((((WikiPages.Head("The goal",(((("Win "+15)+" fights before you lose ")+3)+". A draw costs nothing."))??'')+"\n")+(WikiPages.Head("A day",(("Buy heroes, place up to "+6)+" of them, then press Fight. The battle plays by itself."))??''))+"\n")+(WikiPages.Head("On the way","An event after every third day, and a final boss before the last fight.")??''))),WikiPages.Rule("Gold","Basics","coin",3105464,(((((WikiPages.Head("Income",(((((30+" on day 1, ")+36)+" on day 2, and ")+2)+" more each day after that."))??'')+"\n")+(WikiPages.Head("Interest",(((("Unspent gold is kept. Every "+10)+" you save earns 1 the next day, up to ")+5)+"."))??''))+"\n")+(WikiPages.Head("Selling",(("A hero sells for "+50)+"% of the price, times their stars."))??''))),WikiPages.Rule("The shop","Basics","coin",3105464,(((((WikiPages.Head("Tiers",(("The shop goes up one tier a day, up to "+16)+". Higher tiers bring rarer heroes. Tap the tier in the shop for all the odds."))??'')+"\n")+(WikiPages.Head("Buying","Double tap a hero, or drag them to your team. One tap shows what they do.")??''))+"\n")+(WikiPages.Head("Lock and reroll",(("Lock keeps today's shop for tomorrow. A reroll costs "+3)+" gold and changes everything. The first on day 1 is free."))??''))),WikiPages.Rule("The field","Basics","role_front",3105464,(((WikiPages.Head("Three lines","Front, middle and back, with three places each. Enemies attack the front first, then the middle, then the back. Within a line they pick whoever is nearest.")??'')+"\n")+(WikiPages.Head("Where to stand","A shield marks a hero built for the front. A bow marks one for the back.")??''))),WikiPages.Rule("Ghosts","Basics","coin",3105464,(((WikiPages.Head("Who you fight","Every team you field is saved. Later runs meet one of them on the same day. If there is none for that day, the game makes a rival.")??'')+"\n")+(WikiPages.Head("How strong",(((("They fight at "+83)+"% strength at rating ")+1000)+", and at full strength from about 1525."))??''))),WikiPages.Rule("Ranked","Basics","star_on",3105464,(((WikiPages.Head("Rating",(((((((("It moves once, when the run ends. Finishing pays "+60)+", less ")+8)+" for each round over ")+15)+", but at least ")+30)+"."))??'')+"\n")+(WikiPages.Head("If you fall",(((((("Each win is worth "+4)+" and each round ")+2)+", less ")+72)+". Leaving a run counts it as it stands."))??''))),WikiPages.Rule("Casual","Basics","heart_on",3105464,WikiPages.Head("Twists",WikiPages.TwistList())),WikiPages.Rule("Burn","Status","status_burn",9058984,(("Hurts once a second, "+4)+" for each stack. More burns add up, but half the stacks go out every second. Best all at once.")),WikiPages.Rule("Poison","Status","status_poison",9058984,(("Hurts once a second, "+1)+" for each stack. It adds up all fight and never wears off. Best in long fights.")),WikiPages.Rule("Chill","Status","status_chill",9058984,(((("Each stack makes attacks "+8)+"% slower, up to ")+40)+"%. It lasts all fight.")),WikiPages.Rule("Shock","Status","status_shock",9058984,(("The next attack on the target deals "+5)+" more for each stack. That uses it all up.")),WikiPages.Rule("Sleep","Status","status_sleep",9058984,"The hero does nothing until it ends. Being hit does not wake them."),WikiPages.Rule("Haste","Status","status_haste",9058984,(("Attacks come faster by the percentage shown. It adds up to "+60)+"% at most.")),WikiPages.Rule("Rising attack","Status","status_power",9058984,"The number is how many times this hero has raised their own attack in this fight. The sword under the health bar shows the attack right now, in gold when it is above the start."),WikiPages.Rule("Dodge","Status","status_dodge",9058984,"How many attacks will still miss this hero completely.")]];
 list[2].Picture=ArtLibrary.Unit("Merchant");
 list[4].Picture=ArtLibrary.Item("Event Ghost");
 for(let i=1;(i<=11);i++){

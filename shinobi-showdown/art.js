@@ -1,5 +1,5 @@
 // Every picture: its original size, then the sheet it is on and where.
-const RULES="e2fac0ff22",ART={"Art/Items/item_cleaver_of_echoes":[269,289,"sheet9",1265,242,205,220],
+const RULES="223807e4cd",ART={"Art/Items/item_cleaver_of_echoes":[269,289,"sheet9",1265,242,205,220],
 "Art/Items/item_event_ghost":[384,384,"sheet9",1472,242,220,220],
 "Art/Items/item_event_gold":[384,384,"sheet9",1694,242,220,220],
 "Art/Items/item_event_hero":[384,384,"sheet9",0,484,220,220],
