@@ -750,7 +750,7 @@ return (Math.max(100,(rating+change))-rating);
 }
 class Twists{
  static All(){
-return [Object.assign(new Twist(),{Name:"Fresh Faces",Text:"3 free rerolls every day.",Mods:Object.assign(new RunMods(),{FreeRerollsPerDay:3})}),Object.assign(new Twist(),{Name:"Glass Blades",Text:"Every hero on both teams has double attack.",Mods:Object.assign(new RunMods(),{AllAttackPct:200})}),Object.assign(new Twist(),{Name:"Market Day",Text:"Every hero costs 30% less.",Mods:Object.assign(new RunMods(),{HeroPricePct:70})}),Object.assign(new Twist(),{Name:"Item Rush",Text:"Items cost 3 gold less, and buying more never raises the price.",Mods:Object.assign(new RunMods(),{ItemPriceStep:0,ItemDiscount:3})}),Object.assign(new Twist(),{Name:"Twin Souls",Text:"Two copies make two stars instead of three, but rivals are 15% stronger.",Mods:Object.assign(new RunMods(),{CopiesForLevel2:2,RivalPct:115})}),Object.assign(new Twist(),{Name:"Piggy Bank",Text:"Saved gold earns three times the interest, up to 15 a day.",Mods:Object.assign(new RunMods(),{InterestRate:3,MaxInterest:15})}),Object.assign(new Twist(),{Name:"Spoils of War",Text:"Every win earns a trinket.",Mods:Object.assign(new RunMods(),{TrinketOnWin:true})}),Object.assign(new Twist(),{Name:"Last Stand",Text:"One life, 12 extra gold a day, and 10 wins to finish.",Mods:Object.assign(new RunMods(),{StartingLives:1,GoldPerDay:46,WinsToFinish:10})})];
+return [Object.assign(new Twist(),{Name:"Fresh Faces",Text:"3 free rerolls every day.",Mods:Object.assign(new RunMods(),{FreeRerollsPerDay:3})}),Object.assign(new Twist(),{Name:"Glass Blades",Text:"Every hero on both teams has double attack.",Mods:Object.assign(new RunMods(),{AllAttackPct:200})}),Object.assign(new Twist(),{Name:"Market Day",Text:"Every hero costs 30% less.",Mods:Object.assign(new RunMods(),{HeroPricePct:70})}),Object.assign(new Twist(),{Name:"Item Rush",Text:"Buy up to 3 items a day, for 3 gold less each.",Mods:Object.assign(new RunMods(),{ItemsPerDay:3,ItemDiscount:3})}),Object.assign(new Twist(),{Name:"Twin Souls",Text:"Two copies make two stars instead of three, but rivals are 15% stronger.",Mods:Object.assign(new RunMods(),{CopiesForLevel2:2,RivalPct:115})}),Object.assign(new Twist(),{Name:"Piggy Bank",Text:"Saved gold earns three times the interest, up to 15 a day.",Mods:Object.assign(new RunMods(),{InterestRate:3,MaxInterest:15})}),Object.assign(new Twist(),{Name:"Spoils of War",Text:"Every win earns a trinket.",Mods:Object.assign(new RunMods(),{TrinketOnWin:true})}),Object.assign(new Twist(),{Name:"Last Stand",Text:"One life, 12 extra gold a day, and 10 wins to finish.",Mods:Object.assign(new RunMods(),{StartingLives:1,GoldPerDay:46,WinsToFinish:10})})];
 }
  static ForDay(dayNumber){
 let all=Twists.All();
@@ -769,7 +769,7 @@ class RunMods{
  MaxInterest=5;
  HeroPricePct=100;
  ItemDiscount=0;
- ItemPriceStep=3;
+ ItemsPerDay=1;
  CopiesForLevel2=3;
  StartingLives=3;
  WinsToFinish=12;
@@ -949,7 +949,7 @@ break;
 return t;
 }
  static HeroItems(){
-return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:20}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:[Roster.A(1,15,3)]}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:10}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:[Roster.A(1,8,1)]}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:[Roster.A(2,9,1)]}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:[Roster.A(2,0,3)]}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:[Roster.A(0,11,1)]}),Object.assign(new HeroItem(),{Id:"Power Lens",AttackBonus:3,AddedAbilities:[Roster.A(0,2,3)]}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",HpBonus:25,AddedAbilities:[Roster.A(3,1,15)]}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AttackBonus:7}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",SpeedPct:20}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",HpBonus:20,AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Guardian Plate",HpBonus:45})];
+return [Object.assign(new HeroItem(),{Id:"Rice Ball",HpBonus:20}),Object.assign(new HeroItem(),{Id:"Whetstone",AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Paper Bomb",AddedAbilities:[Roster.A(1,15,3)]}),Object.assign(new HeroItem(),{Id:"Swift Tea",SpeedPct:10}),Object.assign(new HeroItem(),{Id:"Viper Vial",AddedAbilities:[Roster.A(1,8,1)]}),Object.assign(new HeroItem(),{Id:"Frost Charm",AddedAbilities:[Roster.A(2,9,1)]}),Object.assign(new HeroItem(),{Id:"Phoenix Feather",AddedAbilities:[Roster.A(2,0,3)]}),Object.assign(new HeroItem(),{Id:"Lucky Coin",AddedAbilities:[Roster.A(0,11,3)]}),Object.assign(new HeroItem(),{Id:"Power Lens",AttackBonus:3,AddedAbilities:[Roster.A(0,2,3)]}),Object.assign(new HeroItem(),{Id:"Wanderer's Sunhat",HpBonus:25,AddedAbilities:[Roster.A(3,1,15)]}),Object.assign(new HeroItem(),{Id:"Cleaver of Echoes",AttackBonus:7}),Object.assign(new HeroItem(),{Id:"Twin-Fang Daggers",SpeedPct:20}),Object.assign(new HeroItem(),{Id:"Stormveil Cloak",HpBonus:20,AttackBonus:3}),Object.assign(new HeroItem(),{Id:"Guardian Plate",HpBonus:45})];
 }
  static heroItemCost=[6,6,8,8,9,8,8,10,11,10,12,13,11,12];
  static Items(){
@@ -960,6 +960,7 @@ for(let i=0;(i<items.length);i++){list.push(Object.assign(new ItemDef(),{Id:item
 list.push(Object.assign(new ItemDef(),{Id:"Trinket Crate",Kind:0,Cost:15,Weight:22}));
 list.push(Object.assign(new ItemDef(),{Id:"Gift Scroll",Kind:1,Cost:10,Weight:14}));
 list.push(Object.assign(new ItemDef(),{Id:"Merchant's Seal",Kind:3,Cost:18,Weight:14}));
+list.push(Object.assign(new ItemDef(),{Id:"Peddler's Satchel",Kind:4,Cost:16,Weight:14}));
 return list.slice();
 }
 }
@@ -990,6 +991,13 @@ class RunState{
  LastPlunder=0;
  TierBonus=0;
  ItemsUsed=0;
+ ItemBonus=0;
+ get ItemsPerDay(){
+return Math.min(3,(this.Mods.ItemsPerDay+this.ItemBonus));
+}
+ get ItemsLeft(){
+return (this.ItemsPerDay-this.ItemsUsed);
+}
  get Tier(){
 return ShopTiers.ForDay((this.Day+this.TierBonus));
 }
@@ -1071,6 +1079,8 @@ return ((owned.length>0)?owned[this.rng.Next(owned.length)]:null);
 if(item.Kind===0){return true;
 }
 if(item.Kind===3){return (this.Tier<14);
+}
+if(item.Kind===4){return (this.ItemsPerDay<3);
 }
 for(let i=0;(i<this.Units.length);i++){
 if(this.Units[i]==null){continue;
@@ -1510,7 +1520,7 @@ return ActionResult.Done();
 return ((this.FreeRerolls>0)?0:3);
 }
  CostOf(item){
-return Math.max(1,((item.Cost-this.Mods.ItemDiscount)+(this.ItemsUsed*this.Mods.ItemPriceStep)));
+return Math.max(1,(item.Cost-this.Mods.ItemDiscount));
 }
  Reroll(){
 if(this.Status!==0){return ActionResult.Fail("The run is over.");
@@ -1525,7 +1535,7 @@ this.FillShop(false);
 return ActionResult.Done();
 }
  static NeedsTarget(item){
-return (item.Kind!==0&&item.Kind!==3);
+return (item.Kind===2||item.Kind===1);
 }
  UseShopItem(targetIndex){
 if(this.Status!==0){return ActionResult.Fail("The run is over.");
@@ -1554,11 +1564,16 @@ case 2:target.Items.push(item.Gives);
 break;
 case 3:this.TierBonus++;
 break;
+case 4:this.ItemBonus++;
+break;
 case 1:target.Gift=this.giftPool[this.rng.Next(this.giftPool.length)];
 break;
 }
 this.ItemsUsed++;
-this.PlaceItem();
+if((this.ItemsLeft>0)){this.PlaceItem();
+}
+else {this.Shop[4]=this.RandomCreatureSlot();
+}
 return ActionResult.Done();
 }
  NewItem(){
@@ -1815,7 +1830,7 @@ class ItemDef{
  Weight=10;
  Gives=null;
 }
-const ItemKind={0:'TrinketCrate',1:'GiftScroll',2:'ForHero',3:'ShopUp'};
+const ItemKind={0:'TrinketCrate',1:'GiftScroll',2:'ForHero',3:'ShopUp',4:'MoreItems'};
 class ShopTiers{
  static price=[10,15,20,30,40,60];
  static odds=[[100,0,0,0,0,0],[86,14,0,0,0,0],[72,28,0,0,0,0],[60,34,6,0,0,0],[48,36,16,0,0,0],[38,35,23,4,0,0],[29,34,29,8,0,0],[22,30,33,13,2,0],[15,26,35,18,5,1],[11,21,34,23,9,2],[7,17,31,28,14,3],[4,12,28,33,19,4],[2,8,24,35,25,6],[1,5,18,36,32,8]];
@@ -4573,7 +4588,7 @@ this.Report(this.run.BuyCreature(i),((id??'')+" joins your team!"));
 switch(item.Kind){
 case 1:return "Use it on a Gifted hero";
 case 2:return "Drag it onto a hero. It stays for good, and copies add up.";
-case 3:return "Tap to use it";
+case 3:case 4:return "Tap to use it";
 default:return "Tap to open it";
 }
 }
@@ -4581,6 +4596,7 @@ default:return "Tap to open it";
 switch(item.Kind){
 case 2:return GameText.Item(item.Gives);
 case 3:return "Shop goes up 1 tier for this run";
+case 4:return "1 more item a day from now on";
 case 1:return "Teaches a random gift";
 default:return "Holds a random trinket";
 }
@@ -4978,8 +4994,9 @@ return;
 let who=(((this.selected>=0)&&this.run.Units[this.selected]!=null)?this.run.Units[this.selected].Base.Id:"");
 let kind=s.Item.Kind;
 let id=s.Item.Id;
-let words=(kind===0?"Ooh, a shiny one!":(kind===3?"I'll bring out the better stock!":(kind===1?((who??'')+" learned a gift!"):((((who??'')+" is stronger already! The next item costs ")+this.run.Mods.ItemPriceStep)+" more today."))));
-this.Report(this.run.UseShopItem(this.selected),words);
+let words=(kind===0?"Ooh, a shiny one!":(kind===3?"I'll bring out the better stock!":(kind===4?"One more item every day!":(kind===1?((who??'')+" learned a gift!"):((who??'')+" is stronger already!")))));
+let left=(this.run.ItemsLeft-((kind===4?0:1)));
+this.Report(this.run.UseShopItem(this.selected),((words??'')+((((left>0)?((" You can buy "+left)+" more today."):" That was today's item."))??'')));
 }
  Fight(){
 let day=this.run.Day;
