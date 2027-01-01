@@ -108,22 +108,19 @@ async function trade({foe, rings}) {
 
 // ---- duel
 const moves = () => S && S.turn==='p' && !S.over && !busy ? actions(S) : [];
-function preview(i, j) { const T = clone(S), ev = []; strike(T, 'p', i, j, ev); const g = T.e[j], a = T.p[i], w = []; w.push(!g.n ? 'Out' : 'Becomes '+g.n);
-  const more = T.e.filter((h,k)=>k!==j&&!h.n&&S.e[k].n).length; if (more) w.push(more>1?'others out too':'other out too');
-  if (!a.n) w.push('yours out'); else if (a.n>S.p[i].n) w.push(`yours to ${a.n}`); if (T.again && a.n) w.push('go again'); return {text:w.join(', '), kill:!g.n && !!a.n}; }
 function drawHits() {
   const box = $('hits'); if (!S || !$('panel').hidden) { box.innerHTML = ''; $('wick').textContent = ''; $('foe').hidden = true; return; }
-  $('foe').hidden = false; $('foe').innerHTML = `<h2>${FOES[S.foe].name}</h2><p>${FOES[S.foe].rule}</p>${S.rule?`<p class="house"><b>${HOUSE[S.rule].name}</b>${HOUSE[S.rule].text}</p>`:''}${S.e.map((h,i)=>h.rings.map((r,k)=>r?`<p data-tip="e,${i},${k}" tabindex="0">${dot(r)} ${RINGS[r].name} on ${k+1}${S.e.length>1?', '+(S.e.length===3?['left','middle','right']:['left','right'])[i]:''}</p>`:'').join('')).join('')}`;
+  $('foe').hidden = false; $('foe').innerHTML = `<h2>${FOES[S.foe].name}</h2><p>${S.foe==='heron2'&&!S.took?'A third hand and a faster candle.':FOES[S.foe].rule}</p>${S.rule?`<p class="house"><b>${HOUSE[S.rule].name}</b>${HOUSE[S.rule].text}</p>`:''}${S.e.map((h,i)=>h.rings.map((r,k)=>r?`<p data-tip="e,${i},${k}" tabindex="0">${dot(r)} ${RINGS[r].name} on ${k+1}${S.e.length>1?', '+(S.e.length===3?['left','middle','right']:['left','right'])[i]:''}</p>`:'').join('')).join('')}`;
   const keyOn = keySide(), can = moves(), tgt = mode==='split' ? [] : mode==='offer' ? canOffer(S).map(i=>'p,'+i) : mode==='offer2' ? S.e.map((h,i)=>h.n?'e,'+i:'').filter(Boolean) : mode ? itemTargets(S, mode).map(x=>x.join()) : null, out = [];
   for (const side of ['e','p']) S[side].forEach((h,i) => { let on, tag = '';
     if (tgt) on = tgt.includes([side,i].join());
     else if (side==='p') on = can.some(a=>a.t==='tap'&&a.from===i);
-    else { on = sel>=0 && can.some(a=>a.t==='tap'&&a.from===sel&&a.to===i); if (on) { const p = preview(sel,i); tag = `<em class="${p.kill?'kill':''}">${p.text}</em>`; } }
+    else { on = sel>=0 && can.some(a=>a.t==='tap'&&a.from===sel&&a.to===i); if (on) { const p = forecast(S,sel,i); tag = `<em class="${p.kill?'kill':''}">${p.text}</em>`; } }
     if (side==='e' && S.bound===i) tag = '<em>Tied</em>' ;
     out.push(`<button class="hit ${side==='p'&&i===sel||tgt&&on?'sel':''} ${h.n?'':'shut'}" data-s="${side}" data-i="${i}" ${on?'':'disabled'} aria-label="${side==='p'?'Your '+SIDE(i,S.p.length).toLowerCase():'Their'} hand, ${h.n?h.n+' up':'closed'}"><i>${h.n||'out'}</i>${on&&side===keyOn?`<kbd>${KEYCAP[slotOf(i,S[side].length)]}</kbd>`:''}${tag}</button>`);
     const m = Scene.hands[side][i]; if (m) { m.sel = side==='p' && i===sel; m.hot = !!(tgt ? on : side==='e' && on); } });
   box.innerHTML = out.join(''); box.querySelectorAll('button').forEach(b => b.onclick = () => clickHand(b.dataset.s, +b.dataset.i));
-  $('wick').className = S.clock<=1 ? 'soon' : ''; $('wick').innerHTML = `<b>${S.clock}</b>${S.clock<=1 ? S.rule==='turn' ? 'then counts swap' : 'then hands gain 1' : 'rounds of candle'}`;
+  $('wick').className = S.clock<=1 ? 'soon' : ''; $('wick').innerHTML = `<b>${S.clock}</b>${S.clock<=1 ? S.rule==='turn' ? 'then counts swap' : S.charms.includes('wick') ? 'then theirs gain 2' : 'then hands gain 1' : 'rounds of candle'}`;
   Scene.wick((S.clock-1)/(S.clockMax-1)); place();
 }
 function place() {
@@ -144,12 +141,13 @@ function drawDock() {
   const can = moves(), splits = can.filter(a=>a.t==='split'), mine = S.turn==='p' && !busy;
   const aw = sel>=0 ? awake(S.p[sel]).map(k=>RINGS[S.p[sel].rings[k]].name) : [], left2 = S.rule==='twice' ? ` ${S.acts} ${S.acts===1?'action':'actions'} left.` : '', tr = sel>=0 && TRAITS[S.p[sel].trait];
   if (mode==='split') {
-    $('tip').textContent = S.p.length===3 ? 'Move fingers between your left and right hands. This uses your turn.' : 'Move fingers between your hands. This uses your turn.';
+    $('tip').textContent = S.p.length===3 ? 'Move fingers between your left and right hands.' : 'Move fingers between your hands.';
+    $('tip').textContent += S.charms.includes('palm') && S.splitFree ? ' Open palm: this one is free.' : S.rule==='twice' && S.acts>1 ? ' This uses one action.' : ' This uses your turn.';
     const seen = splits.map(a => { const n = S.p.map(h=>h.n); n[a.a]-=a.k; n[a.b]+=a.k; return {a, n:own(n)}; }).sort((x,y)=>x.n[0]-y.n[0]||x.n[1]-y.n[1]);
     $('acts').innerHTML = seen.map((x,i)=>`<button data-k="${i}" class="${S.home&&x.n.every(v=>v===1)?'win':''}">${x.n.join(' and ')}${S.home&&x.n.every(v=>v===1)?', wins':''}</button>`).join('')+'<button data-k="x">Cancel</button>';
     $('acts').querySelectorAll('button').forEach(b => b.onclick = () => { mode = null; b.dataset.k==='x' ? draw() : commit(seen[b.dataset.k].a); }); return;
   }
-  $('tip').textContent = !mine ? (S.over ? '' : 'Their move.') : mode==='offer' ? 'Give up a finger for good, and one of their hands goes out. Which hand pays?' : mode==='offer2' ? 'Which of their hands goes out?' : mode ? ITEMS[mode].text+(ITEMS[mode].target==='none' ? '' : ' Choose a hand.'+(keyed && ITEMS[mode].target==='any' ? ' S switches sides.' : '')) : sel<0 ? 'Choose a hand to strike with, or split your fingers.'+left2 : `Strikes for ${power(S,'p',sel)}${aw.length?' with '+aw.join(', '):''}. Choose one of their hands.${tr?` ${tr.name}: ${tr.text}`:''}`;
+  $('tip').textContent = !mine ? (S.turn==='e' && !S.over ? 'Their move.' : '') : mode==='offer' ? 'Give up a finger for good, and one of their hands goes out. Which hand pays?' : mode==='offer2' ? 'Which of their hands goes out?' : mode ? ITEMS[mode].text+(ITEMS[mode].target==='none' ? '' : ' Choose a hand.'+(keyed && ITEMS[mode].target==='any' ? ' S switches sides.' : '')) : sel<0 ? (S.again ? 'Go again. ' : '')+(splits.length ? 'Choose a hand to strike with, or split your fingers.' : 'Choose a hand to strike with.')+left2 : `Strikes for ${power(S,'p',sel)}${aw.length?', with '+aw.join(', ')+' awake':''}. Choose one of their hands.${tr?` ${tr.name}: ${tr.text}`:''}`;
   $('acts').innerHTML = `<button id="bSplit" ${splits.length&&!mode?'':'disabled'} class="${homeSplit()?'win':''}"><kbd>${KEYCAP.down}</kbd>${homeSplit()?'Split to win':'Split'}</button>` + run.items.map((x,i)=>`<button data-it="${i}" data-tip="item,${x}" ${mine&&(!mode)&&itemTargets(S,x).length?'':'disabled'}><kbd>${i+1}</kbd>${ITEMS[x].name}</button>`).join('') + (mode ? '' : `<button id="bOffer" data-tip="offer" ${mine&&canOffer(S).length?'':'disabled'}><kbd>${KEYCAP.offer}</kbd>${S.offered?'Finger given':'Offer a finger'}</button>`) + (mode&&ITEMS[mode]&&ITEMS[mode].target==='none'?'<button id="bUse">Use it</button>':'')+(mode?'<button id="bNo">Cancel</button>':'');
   $('bSplit').onclick = () => { mode = 'split'; sel = -1; draw(); };
   if ($('bOffer')) $('bOffer').onclick = () => { SFX.click(); mode = 'offer'; sel = -1; draw(); };
@@ -162,7 +160,7 @@ const draw = () => { drawHits(); drawDock(); if (tipEl && !tipEl.isConnected) hi
 // ---- descriptions on hover, keyboard focus or tap
 let tipEl = null;
 function tipHTML(key) {
-  const [a,b,c] = key.split(','); if (a==='charm') return `<b>${charmMark}${CHARMS[b].name}</b>${CHARMS[b].text}<small>Charm. Lasts the whole run.</small>`; if (a==='offer') return '<b>Offer a finger</b>One of their hands goes out at once, whatever it wears. That finger is gone for the rest of the run, with any ring on your last one.<small>Free to use. Once a duel.</small>'; if (a==='item') return `<b>${ITEMS[b].name}</b>${ITEMS[b].text}<small>Free to use. Works once.</small>`; if (a==='trait') return `<b>${TRAITS[b].name}</b>${TRAITS[b].text}<small>Always on for this hand.</small>`;
+  const [a,b,c] = key.split(','); if (a==='charm') return `<b>${charmMark}${CHARMS[b].name}</b>${CHARMS[b].text}<small>Charm. Lasts the whole run.</small>`; if (a==='offer') return '<b>Offer a finger</b>One of their hands goes out at once, whatever it wears. That finger is gone for the rest of the run, along with any ring on that hand’s highest slot. Needs a hand that closes at 4 or more.<small>Free to use. Once a duel.</small>'; if (a==='item') return `<b>${ITEMS[b].name}</b>${ITEMS[b].text}<small>Free to use. Works once.</small>`; if (a==='trait') return `<b>${TRAITS[b].name}</b>${TRAITS[b].text}<small>Always on for this hand.</small>`;
   const h = S ? S[a][b] : a==='p' && run && run.hands[b], r = h && h.rings[c]; if (!r) return ''; const k = +c+1;
   const state = !S ? `Works while finger ${k} is up.` : RINGS[r].once && h.used[c] ? 'Used up for this duel.' : h.n>=k ? 'Awake now.' : `Asleep. Wakes when this hand shows ${k} or more.`;
   return `<b>${dot(r)}${RINGS[r].name}</b>${RINGS[r].text}<small>${state}</small>`;
@@ -252,22 +250,24 @@ async function play(ev) {
     else if (e.t==='hollow') { await pause(260); Scene.show(e.side, e.i, 1); pop(e.side, e.i, 'Open'); SFX.ring(); await pause(350); }
     else if (e.t==='shed') { Scene.show(e.side, e.i, e.n); pop(e.side, e.i, 'Sheds'); await pause(320); }
     else if (e.t==='split') await Scene.clap(e.side, e.a, e.b, () => { SFX.knock(); Scene.show(e.side, e.a, e.na); Scene.show(e.side, e.b, e.nb); });
-    else if (e.t==='candle') { Scene.wick(0); say(e.turn ? 'The table turns. The counts change sides.' : S.charms.includes('wick') ? 'You eat the flame. Their hands gain two.' : 'The candle burns out. Every open hand gains a finger.'); SFX.candle(); await pause(900); }
+    else if (e.t==='candle') { Scene.wick(0); say(e.turn ? 'The candle burns out and the table turns. Left and right hands swap counts.' : S.charms.includes('wick') ? 'You eat the flame. Their open hands gain two.' : S.p.some(h=>h.trait==='lamplit') ? 'The candle burns out. Open hands gain a finger, except your Lamplit one.' : 'The candle burns out. Every open hand gains a finger.'); SFX.candle(); await pause(900); }
+    else if (e.t==='swift') { pop(e.side, e.i, 'Swift', 'fire'); await pause(200); }
     else if (e.t==='again') { say(e.side==='p' ? 'Go again.' : `${FOES[S.foe].name} goes again.`); await pause(450); }
     else if (e.t==='skip') { say('The bell rings. They lose the turn.'); await pause(700); }
   }
 }
 async function duel(T) {
-  const foe = T.foe; Scene.setFoe(foe); S = newDuel(run.hands, foe, {...T, charms:run.charms}); const took = foe==='heron2' ? steal(S) : null; busy = true; sel = -1; mode = null;
+  const foe = T.foe; Scene.setFoe(foe); S = newDuel(run.hands, foe, {...T, charms:run.charms}); const took = foe==='heron2' ? steal(S) : null; S.took = !!took; busy = true; sel = -1; mode = null;
   const mine = S; Scene.setHands('p', S.p); Scene.setHands('e', S.e); panel(''); draw(); say(took ? `Now I will stand up. And this ${RINGS[took.r].name} is mine.` : TALK[foe][0]); await pause(took ? 2000 : 900);
   const first = run.step===0; let turns = 0;
   while (!S.over) {
     let A;
     if (S.turn==='p') { turns++; busy = false; draw();
-      if (first && turns===1) say('Strike a hand to add your fingers to it. At five, it is out.'); else if (first && turns===2) say('Rings work while their finger is up. More fingers, more rings, less room.'); else if (first && turns===3) say('When the candle runs out, your open hands gain one.');
+      if (S.again) say('Go again.'); else if (first && turns===1) say('Strike a hand to add your fingers to it. At five, it is out.'); else if (first && turns===2) say('Rings work while their finger is up. More fingers, more rings, less room.'); else if (first && turns===3) say(S.charms.includes('wick') ? 'When the candle runs out, my open hands gain two. You eat well.' : 'When the candle runs out, every open hand gains one.');
       A = await new Promise(r => done = r); if (S.over) break;
-    } else { draw(); await pause(520); const f = FOES[S.foe]; A = think(S, f.depth, f.slip); if (turns===3 && !first) say(TALK[foe][1]); Scene.lean(); }
-    busy = true; const ev = []; act(S, A, ev); drawHitsOff(); await play(ev); draw();
+    } else { draw(); await pause(520); const f = FOES[S.foe]; A = think(S, f.depth, f.slip); say(''); if (turns===3 && !first) say(TALK[foe][1]); Scene.lean(); }
+    if (S.turn==='p') say(''); // lines only stand until the next move, so none goes stale
+    busy = true; if (S.turn==='p') drawDock(); const ev = []; act(S, A, ev); if (!A) say('They can’t move.'); drawHitsOff(); await play(ev); draw();
   }
   busy = true; drawDock(); const won = S.over==='p'; run.duels++; run.turns += turns; won ? SFX.win() : SFX.lose(); say(S.cameHome ? 'Back to one and one. You are home, and they are beaten.' : won ? 'All their hands are out. They are beaten.' : 'All your hands are out.'); await pause(1300);
   S = null; say(''); Scene.wick(1); return won;
@@ -328,7 +328,7 @@ function begin() { run = fresh(); panel(''); go(); }
 $('bRules').onclick = () => {
   let d = $('rules'); if (d) return d.remove();
   d = document.createElement('div'); d.id = 'rules'; d.style.cssText = 'position:absolute;inset:0;z-index:5;overflow:auto;padding:64px 12px 12px;background:#12060cd0;display:grid;justify-items:center;align-items:start';
-  d.innerHTML = `<div class="card"><h2>How to play</h2><ul class="rules"><li>On your turn, strike with one hand or split. Striking adds your hand’s count to theirs. Yours stays the same.</li><li>A hand is out when it reaches its limit, usually five. Put out every hand across the table to win.</li><li>Rings work while the finger they sit on is up, and they stack. A hand with more fingers up fires more rings, but is closer to going out.</li><li>Charms change your rules for the whole run. You start with one. Tables with a house rule pay another.</li><li>Once a duel you can offer a finger. One of their hands goes out at once, and your finger is gone for good unless the Bonesetter adds one back.</li><li>Splitting moves fingers between your hands. It can reopen a hand that is out. A third hand can’t split, for you or for them, and the Homecoming charm ignores it.</li><li>Beat a guest and you can trade one of your hands for one of theirs, or take one if they have three. A traded hand keeps its limit, rings and quirk.</li><li>Hover over a ring, charm or item, or tap it, to see what it does.</li><li>When the candle runs out, every open hand gains a finger. If that puts out both sides, you win.</li><li>Keyboard: A, W and D, or the left, up and right arrows, pick your left, middle and right hand. Press again to pick which of theirs to strike. S or down splits, or goes back. 1 to 4 use items. F offers a finger. In menus, move with the same keys and press Enter.</li><li>Items are free to use and don’t end your turn.</li><li>Each loss costs a finger. The third ends the run, and your best hand waits on the wall for the next one.</li></ul><h2>Rings</h2><div class="opts" style="text-align:left">${Object.values(RINGS).map(r=>`<div><b><i class="dot" style="--c:${r.color}"></i>${r.name}</b><span>${r.text}</span></div>`).join('')}</div><h2 style="margin-top:18px">Charms</h2><div class="opts" style="text-align:left">${Object.values(CHARMS).map(c=>`<div><b>${charmMark}${c.name}</b><span>${c.text}</span></div>`).join('')}</div><p><button id="bShut">Close</button></p></div>`;
+  d.innerHTML = `<div class="card"><h2>How to play</h2><ul class="rules"><li>On your turn, strike with one hand or split. Striking adds your hand’s count to theirs. Yours stays the same.</li><li>A hand is out when it reaches its limit, usually five. Put out every hand across the table to win.</li><li>Rings work while the finger they sit on is up, and they stack. A hand with more fingers up fires more rings, but is closer to going out.</li><li>Charms change your rules for the whole run. You start with one. Tables with a house rule pay another.</li><li>Once a duel you can offer a finger. One of their hands goes out at once, and your finger is gone for good unless the Bonesetter adds one back.</li><li>Splitting moves fingers between your hands. It can reopen a hand that is out. A third hand can’t split, for you or for them, and the Homecoming charm ignores it.</li><li>Beat a guest and you can trade one of your hands for one of theirs, or take one if they have three. A traded hand keeps its limit, rings and quirk.</li><li>Hover over a ring, charm or item, or tap it, to see what it does.</li><li>When the candle runs out, every open hand gains a finger, unless a charm, quirk or house rule says otherwise. If that puts out both sides, you win.</li><li>Keyboard: A, W and D, or the left, up and right arrows, pick your left, middle and right hand. Press again to pick which of theirs to strike. S or down splits, or goes back. 1 to 4 use items. F offers a finger. In menus, move with the same keys and press Enter.</li><li>Items are free to use and don’t end your turn.</li><li>Each loss costs a finger. The third ends the run, and your best hand waits on the wall for the next one.</li></ul><h2>Rings</h2><div class="opts" style="text-align:left">${Object.values(RINGS).map(r=>`<div><b><i class="dot" style="--c:${r.color}"></i>${r.name}</b><span>${r.text}</span></div>`).join('')}</div><h2 style="margin-top:18px">Charms</h2><div class="opts" style="text-align:left">${Object.values(CHARMS).map(c=>`<div><b>${charmMark}${c.name}</b><span>${c.text}</span></div>`).join('')}</div><p><button id="bShut">Close</button></p></div>`;
   $('stage').append(d); $('bShut').onclick = () => d.remove(); $('bShut').focus({preventScroll:true});
 };
 $('load').hidden = true; title();

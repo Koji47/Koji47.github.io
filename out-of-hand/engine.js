@@ -4,11 +4,11 @@
 const RINGS = {
   hammer: {name:'Hammer', color:'#e0562f', text:'Strikes for 1 more.'},
   ember:  {name:'Ember',  color:'#ff9d3c', text:'Strikes for 1 more for every other ring awake on this hand.'},
-  fork:   {name:'Fork',   color:'#e7c94b', text:'Striking also adds 1 to their other open hands.'},
-  chain:  {name:'Chain',  color:'#9fb4c4', text:'When this hand puts one of theirs out, go again.'},
+  fork:   {name:'Fork',   color:'#e7c94b', text:'Striking also adds 1 to each of their other open hands.'},
+  chain:  {name:'Chain',  color:'#9fb4c4', text:'When a strike from this hand puts a hand out, go again.'},
   swift:  {name:'Swift',  color:'#f2f0e6', text:'Once a duel: after striking, go again.', once:true},
   leech:  {name:'Leech',  color:'#b04a8f', text:'After striking, this hand sheds 1 finger, down to 1.'},
-  ward:   {name:'Ward',   color:'#5fb4d8', text:'Strikes on this hand land for 1 less, but at least 1.'},
+  ward:   {name:'Ward',   color:'#5fb4d8', text:'Strikes on this hand land for 1 less, but for at least 1.'},
   thorn:  {name:'Thorn',  color:'#8fae4a', text:'Whoever strikes this hand gains 1 finger.'},
   spite:  {name:'Spite',  color:'#7d6bd6', text:'Once a duel: if this hand is struck out, the striking hand goes out too.', once:true},
   hollow: {name:'Hollow', color:'#c9a98a', text:'Once a duel: when this hand should go out, it returns to 1.', once:true},
@@ -28,12 +28,12 @@ const TRAITS = {
 };
 // Charms are the player's only, and last the whole run.
 const CHARMS = {
-  hound: {name:'Bloodhound',  text:'Whenever you strike a hand out, go again.'},
+  hound: {name:'Bloodhound',  text:'When your strike puts a hand out, go again.'},
   clap:  {name:'Thunderclap', text:'Splitting also adds 1 finger to every open hand of theirs.'},
   palm:  {name:'Open palm',   text:'Your first split each round doesn’t use your turn.'},
   echo:  {name:'Echo',        text:'Every third strike you make counts double.'},
   left:  {name:'Sinister',    text:'Your left hand strikes for 1 more.'},
-  wick:  {name:'Candle-eater', text:'The candle skips your hands and adds 2 to theirs.'},
+  wick:  {name:'Candle-eater', text:'When the candle adds fingers, it skips your hands and adds 2 to theirs.'},
   wind:  {name:'Second wind', text:'Once a duel: when all your hands are out, your left hand reopens at 1.'},
   home:  {name:'Homecoming',  text:'Once your fingers have changed, bring your left and right hands back to 1 to win the duel.'},
 };
@@ -43,9 +43,9 @@ const HOUSE = {
   heavy: {name:'Heavy hands', text:'Every strike lands for 1 more.'},
   short: {name:'Short wick', text:'The candle burns out every 2 rounds.'},
   twice: {name:'Double deal', text:'Everyone takes two actions a turn.'},
-  blood: {name:'Blood price', text:'Striking a hand out adds 1 finger to the hand that did it.'},
+  blood: {name:'Blood price', text:'A strike that puts a hand out adds 1 finger to the hand that struck.'},
   deep:  {name:'Deep end', text:'Every hand starts on 2.'},
-  turn:  {name:'Turntable', text:'When the candle burns out, the two sides swap counts.'},
+  turn:  {name:'Turntable', text:'A burnt-out candle adds no fingers. Left and right hands swap counts across the table instead.'},
 };
 const FOES = {
   moth:   {name:'The Lamplighter', rule:'Plays it straight, and not very well.', hands:[1,1], gives:'lamplit', depth:1, slip:.75},
@@ -98,24 +98,35 @@ function power(S, side, from) {
 }
 function strike(S, side, from, to, ev) {
   const foe = other(side), a = S[side][from], pow = power(S, side, from), fork = count(a,'fork'), chain = count(a,'chain'), leech = count(a,'leech');
-  const fired = awake(a).map(k => a.rings[k]).filter(r => ['hammer','ember','fork','swift','leech'].includes(r));
+  const fired = awake(a).map(k => a.rings[k]).filter(r => ['hammer','ember','fork','leech'].includes(r));
   ev.push({t:'strike', side, from, to, pow, rings:fired, echo:side==='p' && S.charms.includes('echo') && S.strikes%3===2});
   if (side==='p') S.strikes++;
-  if (spend1(a,'swift')) S.again = true;
-  if (a.trait==='hasty') { a.used.strikes = ((a.used.strikes||0)+1)%3; if (!a.used.strikes) S.again = true; }
+  const swift = awake(a).find(k => a.rings[k]==='swift'); // as the strike lands, before the count changes
   let back = 0, spite = false, outs = 0;
-  const hit = (i, d, why) => {
+  const hit = (i, d, full) => {
     const h = S[foe][i], was = clone({p:[h],e:[]}).p[0];
-    const shut = raise(S, foe, i, Math.max(1, d-count(was,'ward')), ev, why);
-    back += count(was,'thorn') + (was.trait==='nettle' ? 1 : 0);
-    if (shut) { outs++; if (count(was,'spite')) { spend1(h,'spite'); spite = true; } }
+    const shut = raise(S, foe, i, full ? Math.max(1, d-count(was,'ward')) : d, ev, 'strike');
+    if (full) back += count(was,'thorn') + (was.trait==='nettle' ? 1 : 0); // a Fork's extra finger is not a strike on that hand
+    if (shut) { outs++; if (full && count(was,'spite')) { spend1(h,'spite'); spite = true; } }
   };
-  hit(to, pow, 'strike');
-  if (fork) S[foe].forEach((h,i) => { if (i!==to && h.n) hit(i, fork, 'strike'); });
+  hit(to, pow, true);
+  if (fork) S[foe].forEach((h,i) => { if (i!==to && h.n) hit(i, fork, false); });
   if (outs) { if (chain || side==='p' && S.charms.includes('hound')) S.again = true; if (S.rule==='blood') back++; }
+  // One extra turn at a time: a ready Hasty hand or Swift ring waits if something else already gave this one.
+  if (a.trait==='hasty') { const n = (a.used.strikes||0)+1; if (n<3) a.used.strikes = n; else if (!S.again) { S.again = true; a.used.strikes = 0; } }
+  if (swift!==undefined && !S.again) { a.used[swift] = 1; S.again = true; ev.push({t:'swift', side, i:from}); }
   if (leech && a.n>1) { a.n = Math.max(1, a.n-leech); ev.push({t:'shed', side, i:from, n:a.n}); }
-  if (spite) { a.n = 0; ev.push({t:'close', side, i:from, why:'spite'}); }
+  if (spite) { if (spend1(a,'hollow')) { a.n = 1; ev.push({t:'hollow', side, i:from}); } else { a.n = 0; ev.push({t:'close', side, i:from, why:'spite'}); } }
   else if (back) raise(S, side, from, back, ev, 'sting');
+}
+// What the player's strike will really do, in words. Uses the rules themselves, so it can't drift from them.
+function forecast(S, from, to) {
+  const T = clone(S); T.again = false; strike(T, 'p', from, to, []); const wind = T.windUsed; settle(T, []);
+  const g = T.e[to], a = T.p[from], w = [g.n ? 'Becomes '+g.n : 'Out'], more = T.e.filter((h,k) => k!==to && !h.n && S.e[k].n).length;
+  if (more) w.push(more>1 ? 'others out too' : 'other out too');
+  if (T.windUsed!==wind) w.push('second wind'); else if (!a.n) w.push('yours out'); else if (a.n!==S.p[from].n) w.push(`yours to ${a.n}`);
+  if (T.over) w.push(T.over==='p' ? 'you win' : 'you lose'); else if (T.again) w.push('go again');
+  return {text:w.join(', '), kill:!g.n && T.over!=='e', again:!T.over && T.again, over:T.over, n:g.n, mine:a.n};
 }
 function actions(S) {
   const side = S.turn, me = S[side], foe = S[other(side)], out = [];
@@ -226,4 +237,4 @@ function think(S, depth, slip, rnd=Math.random) {
   for (const A of as) { const T = clone(S); act(T, A); const v = look(T, S.turn, depth-1); if (v>best+1e-9) { best=v; pick=[A]; } else if (Math.abs(v-best)<1e-9) pick.push(A); }
   return pick[Math.floor(rnd()*pick.length)];
 }
-if (typeof module!=='undefined') module.exports = {foeHands,RINGS,ITEMS,FOES,CHARMS,HOUSE,ROUTE,TRAITS,newDuel,clone,awake,actions,act,useItem,itemTargets,think,offer,canOffer,loseFinger,tables,steal,strike};
+if (typeof module!=='undefined') module.exports = {foeHands,RINGS,ITEMS,FOES,CHARMS,HOUSE,ROUTE,TRAITS,newDuel,clone,awake,actions,act,useItem,itemTargets,think,offer,canOffer,loseFinger,tables,steal,strike,forecast,power,HOUSE,CLOCK};
