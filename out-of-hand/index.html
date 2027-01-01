@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Out of Hand</title>
+<meta name="claude:search" content="A playable prototype of a roguelike built on the chopsticks finger-counting hand game. You duel strange guests across a red lacquer table by candlelight, tapping and splitting fingers, earning rings that wake at certain counts, trading hands with the guests you beat, and losing fingers when you lose. Dark, grainy 3D look, single player, runs of about ten minutes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A roguelike built on chopsticks, the finger-counting hand game. Duel strange guests by candlelight, and lose fingers when you lose. Plays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Out of Hand: play in your browser">
+<meta property="og:description" content="A roguelike built on chopsticks, the finger-counting hand game. Duel strange guests by candlelight, and lose fingers when you lose. For computers and phones, no install.">
+<meta property="og:url" content="https://koji47.github.io/out-of-hand/">
+<meta property="og:image" content="https://koji47.github.io/out-of-hand/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234d1219'/%3E%3Cg stroke='%23f3e2d2' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 8v16M13 8v16M19 8v16M25 8v16'/%3E%3Cpath d='M4 21 28 11' stroke='%23a8f5e6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#12060c;color:#f3e2d2;font:400 18px/1.35 Grenze,Georgia,serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;overflow:hidden}#view{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+button{font:600 17px/1.2 Grenze,Georgia,serif;color:#f3e2d2;background:#4d1219;border:1px solid #a8434a;border-radius:3px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){background:#6d1a22}button:disabled{opacity:.42;cursor:default}
+button:focus-visible{outline:3px solid #a8f5e6;outline-offset:2px}
+h1,h2{font-family:'Grenze Gotisch',Georgia,serif;font-weight:700;line-height:1.05;margin:0}h1{font-size:clamp(44px,8vw,68px)}h2{font-size:32px}p{margin:6px 0 0;text-wrap:pretty}
+#foe{position:absolute;left:16px;top:12px;width:min(230px,42%);text-shadow:0 1px 3px #000}#foe h2{font-size:26px}#foe p{font-size:16px;margin-top:2px}
+#menu{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:6}#menu button{background:#2a0d16cc;font-size:16px;padding:6px 12px}
+#say{position:absolute;right:16px;top:66px;width:min(270px,46%);text-align:right;font-size:19px;text-shadow:0 1px 3px #000,0 0 8px #000}
+#wick{position:absolute;transform:translate(-50%,0);text-align:center;font-size:16px;line-height:1.15;color:#c9fff4;text-shadow:0 1px 3px #000,0 0 6px #000;width:96px;pointer-events:none}
+#wick b{display:block;font-size:24px}#wick.soon{color:#ffb39c}
+.hit{position:absolute;background:none!important;border:0;padding:0;border-radius:14px;min-height:0}
+.hit i{position:absolute;transform:translate(-50%,-50%);font:600 27px/38px Grenze,serif;width:40px;height:40px;border-radius:50%;background:#1a0910e6;border:2px solid #cfa894;color:#fff}
+.hit.sel i{background:#a8f5e6;color:#12060c;border-color:#a8f5e6}.hit.shut i{opacity:.6;font-size:15px}.hit:hover:not(:disabled) i{border-color:#a8f5e6}.hit:disabled{opacity:1}
+.hit em{position:absolute;transform:translate(-50%,24px);white-space:nowrap;font:600 15px/1.2 Grenze,serif;background:#12060ce8;padding:3px 7px;border-radius:3px;color:#f3e2d2}.hit[data-s=e] em{transform:translate(-50%,-48px)}.hit em.kill{background:#a8f5e6;color:#12060c}
+.pop{position:absolute;transform:translate(-50%,-50%);font:700 34px 'Grenze Gotisch',serif;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;pointer-events:none;animation:up .9s forwards;z-index:3;white-space:nowrap}
+@keyframes up{to{transform:translate(-50%,-170%);opacity:0}}
+#dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;background:#25090f;border-top:2px solid #7a2028;padding:10px 16px 12px}
+#hands{display:flex;gap:10px}.slots{font-size:16px;width:178px}.slots small{display:block;font-size:15px;color:#a8f5e6;line-height:1.2;padding-left:5px}#info{position:fixed;z-index:20;width:max-content;max-width:min(270px,calc(100vw - 20px));background:#12060cf5;border:2px solid #a8f5e6;border-radius:4px;padding:8px 11px;pointer-events:none;font-size:16px;line-height:1.3}#info[hidden]{display:none}#info b{display:flex;gap:7px;align-items:center;font-size:18px}#info small{display:block;font-size:15px;color:#a8f5e6;margin-top:3px}[data-tip]{cursor:help}button[data-tip]{cursor:pointer}.slots [data-tip]:hover{outline:1px solid #a8f5e6;border-radius:3px}.slots [data-tip]:focus-visible{outline:3px solid #a8f5e6}#foe{z-index:2}kbd{display:none;font:600 14px/20px Grenze,serif;min-width:20px;height:22px;padding:0 5px;text-align:center;border:1px solid #cfa894;border-bottom-width:3px;border-radius:4px;background:#12060c;color:#f3e2d2}@media(hover:hover){kbd{display:inline-block}}.hit kbd{position:absolute;transform:translate(24px,-50%)}#acts kbd{margin-right:7px}#acts .win{background:#a8f5e6;color:#12060c;border-color:#a8f5e6}#charm{font-size:15px;color:#a8f5e6}#charm:empty{display:none}.slots b{display:block;font-size:17px}.slots div{display:flex;gap:7px;align-items:center;line-height:1.3;color:#d9b9a8;padding:0 5px}.slots .on{background:#a8f5e6;color:#12060c;border-radius:3px}.slots .used{text-decoration:line-through}
+.dot{flex:none;width:13px;height:13px;border-radius:50%;border:4px solid var(--c,#6b3a3e);display:inline-block}
+#mid{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}#tip{min-height:48px;display:grid;place-items:center;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#panel{position:absolute;inset:0;display:grid;align-items:end;justify-items:center;padding:12px;overflow:auto;background:linear-gradient(#12060c00 20%,#12060ce0 62%);z-index:4}#panel[hidden],#dock[hidden]{display:none}
+.card{width:min(760px,100%);background:#25090ff5;border:2px solid #7a2028;border-radius:5px;padding:18px 20px 20px;text-align:center}
+.title{width:100%;text-align:center;padding-bottom:3vh;text-shadow:0 2px 4px #000}.title p{max-width:36em;margin-inline:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}.opts button{text-align:left;padding:11px 13px;display:block}.opts b{display:flex;gap:8px;align-items:center;font-size:20px}.opts span{font-weight:400;font-size:16px;display:block;margin-top:3px}
+.two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:12px}.two button{display:flex;gap:8px;align-items:center;width:100%;margin-top:5px;padding:4px 10px}
+.path{display:flex;justify-content:center;gap:5px;margin-bottom:10px;font-size:15px;flex-wrap:wrap}.path span{padding:1px 9px;border-radius:3px;background:#3d1119;color:#c99f92}.path .now{background:#a8f5e6;color:#12060c}.path .done{text-decoration:line-through}
+.rules{text-align:left;padding-left:20px;margin:8px 0 14px}.rules li{margin-top:5px}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;z-index:9;background:#12060c}#load[hidden]{display:none}
+@media(max-width:700px){#dock{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px}#hands{gap:6px}.slots{flex:1;width:auto}.slots div{padding:0 3px;gap:5px}.two{gap:6px}.two button{padding:4px 7px;gap:5px;font-size:15px}#tip{min-height:44px;font-size:16px}.slots{font-size:15px}.card{padding:14px}.opts{grid-template-columns:1fr;gap:7px}.opts button{padding:8px 11px}#say{font-size:17px}#foe p{font-size:15px}h2{font-size:27px}}
+@media(max-width:900px){#dock:has(.slots:nth-child(3)){grid-template-columns:minmax(0,1fr);gap:8px}.slots:nth-child(3),.slots:has(~.slots:nth-child(3)){flex:1;width:auto}}
+@media(max-height:640px){#tip{min-height:24px}.title p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pop{animation-duration:.9s;animation-timing-function:steps(1,start)}}
+</style></head><body>
+<div id="app"><main id="stage"><canvas id="view" aria-hidden="true"></canvas>
+<div id="foe"></div><div id="say" aria-live="polite"></div><div id="wick"></div><div id="hits"></div>
+<div id="menu"><button id="bRules">Rules</button><button id="bSound" aria-pressed="true">Sound on</button></div>
+<div id="panel" hidden></div><div id="load">Lighting the candle…</div></main>
+<div id="info" role="tooltip" hidden></div><section id="dock" hidden><div id="mid"><div id="tip"></div><div id="charm"></div><div class="row" id="acts"></div></div><div id="hands"></div></section></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="engine.js"></script><script src="scene.js"></script><script src="game.js"></script>
+</body></html>
