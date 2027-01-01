@@ -95,7 +95,7 @@ const Scene = (() => {
   const SETS = {2:['index'], 3:['index','middle'], 4:['index','middle','ring'], 5:['index','middle','ring','pinky'], 6:['index','middle','ring','pinky','sixth']};
   const LEN = {index:.86, middle:.98, ring:.9, pinky:.68, sixth:.56};
   // m = +1 when the index finger is on the -x side. Fingers point to -z.
-  function makeHand(lim, rings, skin, sleeve, m) {
+  function makeHand(lim, rings, skin, sleeve, m, reach) {
     const g = new T.Group(), body = new T.Group(); g.add(body);
     const sm = mat(skin), nail = mat(new T.Color(skin).lerp(new T.Color('#fff'),.35)), fingers = [];
     body.add(mesh(palmGeo, sm));
@@ -116,7 +116,7 @@ const Scene = (() => {
     const th = finger('thumb', -m*.44, .74, .135, true); fingers.push(th);
     const fore = new T.Group(); fore.position.z = .1; g.add(fore); // forearm bends at the wrist
     const arm = mesh(new T.CylinderGeometry(.26,.34,1,9), sm, 0,0,.32); arm.rotation.x = Math.PI/2; fore.add(arm);
-    const slv = mesh(new T.CylinderGeometry(.42,.72,2.6,9), mat(sleeve), 0,-.02,1.9); slv.rotation.x = Math.PI/2; fore.add(slv);
+    const slv = mesh(new T.CylinderGeometry(.42,.42+reach*.115,reach,9), mat(sleeve), 0,-.02,.6+reach/2); slv.rotation.x = Math.PI/2; fore.add(slv);
     const cuff = mesh(new T.TorusGeometry(.42,.07,5,12), mat(new T.Color(sleeve).lerp(new T.Color('#fff'),.25)), 0,-.02,.62); fore.add(cuff);
     return {g, body, fore, fingers, sm, base:new T.Color(skin), lim, n:1, dead:0, home:V(0,0,0), off:V(0,0,0), pick:0, roll:0};
   }
@@ -129,7 +129,7 @@ const Scene = (() => {
     list.forEach((d,i) => { const k = list.length, x = k===3 ? (i-1)*1.95 : (i ? 1.4 : -1.4);
       const facing = side==='p' ? 1 : -1, m = (x>0||(k===3&&i===1) ? 1 : -1) * facing;
       const own = d.from ? d.from==='you' ? null : LOOK[d.from] : side==='e' ? {skin:skinE, robe:sleeveE} : null; // a traded hand keeps its old skin and sleeve
-      const h = makeHand(d.lim, d.rings, own ? own.skin : '#e8c3a4', own ? own.robe : '#2d4a52', m);
+      const h = makeHand(d.lim, d.rings, own ? own.skin : '#e8c3a4', own ? own.robe : '#2d4a52', m, side==='p' ? 5.2 : 3.2);
       h.home.set(x, side==='p' ? .5 : 1.05, side==='p' ? 2.25 : -2.35 + (k===3&&i===1 ? -.25:0)); h.g.position.copy(h.home);
       h.g.rotation.y = side==='p' ? x*.1 : Math.PI - x*.1; h.ry = h.g.rotation.y; h.tilt = side==='p' ? .1 : .42;
       scene.add(h.g); hands[side].push(h); show(h, d.n); h.fingers.forEach(f=>f.c=f.to); });
@@ -161,8 +161,10 @@ const Scene = (() => {
       pair(s=>{ H.add(sph(.11,eyeM('#ffe14d'),s*.3,.45,.38), sph(.045,eyeM('#100'),s*.33,.45,.48)); const c=cone(.07,1.3,mat('#20242e'),s*.16,.72,-.6,-1.15,0,4); H.add(c); H.add(cone(.05,1,m,s*.25,-1.1,.35,Math.PI,0,4)); }); }},
   };
   LOOK.heron2 = LOOK.heron; let foeId = null;
+  const given = []; // fingers the player has offered lie on the table until the guest changes
+  function dropFinger() { const f = new T.Group(), s = mat('#e8c3a4'); f.add(mesh(cap(.1,.42), s).rotateX(Math.PI/2), mesh(new T.CylinderGeometry(.1,.1,.03,7), mat('#8e1622'),0,0,.32).rotateX(Math.PI/2)); f.position.set(-.3+given.length*.3, .11, .1); f.rotation.y = .9; scene.add(f); given.push(f); tween(260, k => { f.position.y = .11+1.4*(1-k)*(1-k); }); }
   function setFoe(id) {
-    if (foeId===id) return; foeId = id;
+    if (foeId===id) return; foeId = id; given.splice(0).forEach(f => scene.remove(f));
     while (foe.children.length) foe.remove(foe.children[0]);
     if (!id) { head = null; clear('e'); return; }
     const L = LOOK[id], tall = id==='heron2'; skinE = L.skin; sleeveE = L.robe; const r = mat(L.robe);
@@ -213,7 +215,7 @@ const Scene = (() => {
       h.g.position.copy(h.home).add(h.off); h.g.position.y += bob + h.pick*.28 - h.dead*.3 - h.kick*.18; h.g.position.z += (side==='p'?1:-1)*(h.kick*.25+h.dead*.55) - (side==='p'?h.pick*.15:0);
       h.g.rotation.x = h.tilt*(1-h.dead); if (side==='e') h.fore.rotation.x = h.g.rotation.x + .06; h.body.rotation.z = h.dead*.55*(i?1:-1);
       h.sm.color.copy(h.base).lerp(dark, h.dead*.75); h.sm.emissive.copy(h.hot ? sel : col.set(0)).multiplyScalar(h.hot ? .22+.08*Math.sin(t*5) : 0);
-      h.fingers.forEach((f,j) => { if (f.ring) f.ring.material.emissiveIntensity = (j===h.n-1 && h.n<h.lim) ? 1.1+.4*Math.sin(t*4) : .12; });
+      h.fingers.forEach((f,j) => { if (f.ring) f.ring.material.emissiveIntensity = (j<h.n && h.n<h.lim) ? 1.1+.4*Math.sin(t*4) : .12; });
     });
     wick += (wickTo-wick)*k*.5; const ch = .25+wick*1.35; stick.scale.y = ch; stick.position.y = ch/2+.1;
     const fl = calm ? 1 : 1+.1*Math.sin(t*13)+.07*Math.sin(t*29.3); flame.position.y = ch+.34; flame.scale.set(1,fl*1.15,1); glow.position.y = ch+.75; glow.intensity = 2.5*fl*(wickTo<.25 ? .75 : 1);
@@ -231,5 +233,5 @@ const Scene = (() => {
   const rw = V(0,0,0);
   function ringAt(x, y) { let best = null, bd = 24; for (const side of ['p','e']) hands[side].forEach((h,i) => h.fingers.forEach((f,k) => { if (!f.ring) return; f.ring.getWorldPosition(rw); const q = project(rw.x,rw.y,rw.z), d = Math.hypot(q[0]-x,q[1]-y); if (d<bd) { bd = d; best = {side,i,k,x:q[0],y:q[1]}; } })); return best; }
   return {ringAt, setHands, setFoe, show:(s,i,n)=>show(hands[s][i],n), reach, clap, wait, where, project, hands,
-    wick:x=>{wickTo=x}, hurt:()=>{hurt=1; shake=calm?0:.3}, lean:()=>{lean=1}, frame:f=>{onFrame=f}};
+    wick:x=>{wickTo=x}, hurt:()=>{hurt=1; shake=calm?0:.3}, slam:()=>{shake=calm?0:.32}, dropFinger, lean:()=>{lean=1}, frame:f=>{onFrame=f}};
 })();
