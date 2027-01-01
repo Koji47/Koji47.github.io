@@ -86,7 +86,7 @@ async function trade(foe) {
   const theirs = foeHands(foe), take = theirs.length===3, who = FOES[foe].name;
   const same = theirs.every(h => JSON.stringify(h)===JSON.stringify(theirs[0])), show = same ? [theirs[0]] : theirs;
   if (take && run.hands.length>=3) return;
-  const i = await ask(take ? 'Take a hand?' : 'Trade hands?', take ? `${who} has one more than anyone needs. Take it and you play with three.` : `${who} holds out a hand and looks at yours. A trade lasts for the rest of the run.`,
+  const i = await ask(take ? 'Take a hand?' : 'Trade hands?', take ? `${who} has one more than anyone needs. Take it and you play with three. It strikes and can be struck, but you can’t split with it, and homecoming ignores it.` : `${who} holds out a hand and looks at yours. A trade lasts for the rest of the run.`,
     [...show.map((h,k)=>({name:take ? 'Take a third hand' : same ? 'Trade for their hand' : `Trade for their ${SIDE(k,2).toLowerCase()} hand`, text:handNotes(h)})), {name:'Keep your own', text:take ? 'Stay with two.' : 'Change nothing.'}]);
   const got = show[i]; if (!got) return;
   const left = theirs.map(h=>({...h, n:1}));
@@ -124,18 +124,18 @@ function place() {
   const c = Scene.project(-3.25,0,.35); $('wick').style.left = Math.max(54,c[0])+'px'; $('wick').style.top = c[1]+'px';
 }
 Scene.frame(place);
-const homeSplit = () => S.home && S.moved && moves().some(a => a.t==='split' && S.p.every((h,i) => h.n + (i===a.b?a.k:0) - (i===a.a?a.k:0) === 1));
+const homeSplit = () => S.home && S.moved && moves().some(a => a.t==='split' && S.p.every((h,i) => isThird(S.p,i) || h.n + (i===a.b?a.k:0) - (i===a.a?a.k:0) === 1));
 function drawDock() {
   if (!S) return;
-  const out = []; S.p.forEach((h,i) => { out.push(`<div class="slots"><b>${SIDE(i,S.p.length)}${S.p.length<3?' hand':''}, closes at ${h.lim}</b>${h.trait?`<small data-tip="trait,${h.trait}" tabindex="0">${TRAITS[h.trait].name}${h.trait==='hasty'?`, strike ${(h.used.strikes||0)+1} of 3`:''}</small>`:''}` + Array.from({length:h.lim-1},(_,k)=>{ const r = h.rings[k], u = r && RINGS[r].once && h.used[k];
+  const out = []; S.p.forEach((h,i) => { out.push(`<div class="slots"><b>${SIDE(i,S.p.length)}${S.p.length<3?' hand':''}, closes at ${h.lim}</b>${h.trait?`<small data-tip="trait,${h.trait}" tabindex="0">${TRAITS[h.trait].name}${h.trait==='hasty'?`, strike ${(h.used.strikes||0)+1} of 3`:''}</small>`:''}${isThird(S.p,i)?'<small>Can’t split</small>':''}` + Array.from({length:h.lim-1},(_,k)=>{ const r = h.rings[k], u = r && RINGS[r].once && h.used[k];
     return `<div class="${h.n===k+1?'on':''} ${u?'used':''}" ${r?`data-tip="p,${i},${k}" tabindex="0"`:''}>${k+1} ${dot(r)} ${r?RINGS[r].name:'no ring'}</div>`; }).join('')+'</div>'); }); $('hands').innerHTML = out.join('');
-  $('charm').textContent = S.home ? homeSplit() ? 'You can split back to 1 on every hand and win now.' : 'Homecoming: bring every hand back to 1 to win.' : '';
+  $('charm').textContent = S.home ? homeSplit() ? 'You can split back to 1 and 1 and win now.' : `Homecoming: bring your left and right hands back to 1 to win.` : '';
   const can = moves(), splits = can.filter(a=>a.t==='split'), mine = S.turn==='p' && !busy;
   const r = sel>=0 && live(S.p[sel]), tr = sel>=0 && TRAITS[S.p[sel].trait];
   if (mode==='split') {
-    $('tip').textContent = 'Move fingers between your hands. This uses your turn.';
-    const seen = splits.map(a => { const n = S.p.map(h=>h.n); n[a.a]-=a.k; n[a.b]+=a.k; return {a,n}; }).sort((x,y)=>x.n[0]-y.n[0]||x.n[1]-y.n[1]);
-    $('acts').innerHTML = seen.map((x,i)=>`<button data-k="${i}" class="${S.home&&x.n.every(v=>v===1)?'win':''}">${x.n.length<3?x.n.join(' and '):x.n.join(', ')}${S.home&&x.n.every(v=>v===1)?', wins':''}</button>`).join('')+'<button data-k="x">Cancel</button>';
+    $('tip').textContent = S.p.length===3 ? 'Move fingers between your left and right hands. This uses your turn.' : 'Move fingers between your hands. This uses your turn.';
+    const seen = splits.map(a => { const n = S.p.map(h=>h.n); n[a.a]-=a.k; n[a.b]+=a.k; return {a, n:own(n)}; }).sort((x,y)=>x.n[0]-y.n[0]||x.n[1]-y.n[1]);
+    $('acts').innerHTML = seen.map((x,i)=>`<button data-k="${i}" class="${S.home&&x.n.every(v=>v===1)?'win':''}">${x.n.join(' and ')}${S.home&&x.n.every(v=>v===1)?', wins':''}</button>`).join('')+'<button data-k="x">Cancel</button>';
     $('acts').querySelectorAll('button').forEach(b => b.onclick = () => { mode = null; b.dataset.k==='x' ? draw() : commit(seen[b.dataset.k].a); }); return;
   }
   $('tip').textContent = !mine ? (S.over ? '' : 'Their move.') : mode ? ITEMS[mode].text+(ITEMS[mode].target==='none' ? '' : ' Choose a hand.'+(keyed && ITEMS[mode].target==='any' ? ' S switches sides.' : '')) : sel<0 ? 'Choose a hand to strike with, or split your fingers.' : r ? `${RINGS[r].name} is awake: ${RINGS[r].text.toLowerCase()}` : (tr ? `${tr.name}: ${tr.text} ` : '')+'Choose one of their hands to strike.';
@@ -243,7 +243,7 @@ async function duel(foe) {
     } else { draw(); await pause(520); const f = FOES[S.foe]; A = think(S, f.depth, f.slip); if (turns===3 && !first) say(TALK[foe][1]); Scene.lean(); }
     busy = true; const ev = []; act(S, A, ev); drawHitsOff(); await play(ev); draw();
   }
-  busy = true; drawDock(); const won = S.over==='p'; run.duels++; run.turns += turns; won ? SFX.win() : SFX.lose(); say(S.cameHome ? 'Every hand back to one. You are home, and they are beaten.' : won ? 'All their hands are out. They are beaten.' : 'All your hands are out.'); await pause(1300);
+  busy = true; drawDock(); const won = S.over==='p'; run.duels++; run.turns += turns; won ? SFX.win() : SFX.lose(); say(S.cameHome ? 'Back to one and one. You are home, and they are beaten.' : won ? 'All their hands are out. They are beaten.' : 'All your hands are out.'); await pause(1300);
   S = null; say(''); Scene.wick(1); return won;
 }
 function drawHitsOff() { Scene.hands.p.concat(Scene.hands.e).forEach(h => { h.sel = h.hot = false; }); $('hits').innerHTML = ''; }
@@ -296,7 +296,7 @@ function begin() { run = fresh(); panel(''); go(); }
 $('bRules').onclick = () => {
   let d = $('rules'); if (d) return d.remove();
   d = document.createElement('div'); d.id = 'rules'; d.style.cssText = 'position:absolute;inset:0;z-index:5;overflow:auto;padding:64px 12px 12px;background:#12060cd0;display:grid;justify-items:center;align-items:start';
-  d.innerHTML = `<div class="card"><h2>How to play</h2><ul class="rules"><li>On your turn, strike with one hand or split. Striking adds your hand’s count to theirs. Yours stays the same.</li><li>A hand is out when it reaches its limit, usually five. Put out every hand across the table to win.</li><li>You also win by homecoming: once your fingers have changed, bring every hand you have back to 1. If one hand is out and the other shows 2, split them and you win. Guests can’t do this.</li><li>Splitting moves fingers between your hands. It can reopen a hand that is out.</li><li>Beat a guest and you can trade one of your hands for one of theirs, or take one if they have three. A traded hand keeps its limit, rings and quirk.</li><li>Hover over a ring, or tap it, to see what it does. A ring sits on one count. It works only while that hand shows exactly that count.</li><li>When the candle runs out, every open hand gains a finger. If that puts out both sides, you win.</li><li>Keyboard: A, W and D, or the left, up and right arrows, pick your left, middle and right hand. Press again to pick which of theirs to strike. S or down splits, or goes back. 1 to 4 use items. In menus, move with the same keys and press Enter.</li><li>Items are free to use and don’t end your turn.</li><li>Each loss costs a finger. The third ends the run.</li></ul><h2>Rings</h2><div class="opts" style="text-align:left">${Object.values(RINGS).map(r=>`<div><b><i class="dot" style="--c:${r.color}"></i>${r.name}</b><span>${r.text}</span></div>`).join('')}</div><p><button id="bShut">Close</button></p></div>`;
+  d.innerHTML = `<div class="card"><h2>How to play</h2><ul class="rules"><li>On your turn, strike with one hand or split. Striking adds your hand’s count to theirs. Yours stays the same.</li><li>A hand is out when it reaches its limit, usually five. Put out every hand across the table to win.</li><li>You also win by homecoming: once your fingers have changed, bring your left and right hands back to 1. If one hand is out and the other shows 2, split them and you win. Guests can’t do this.</li><li>Splitting moves fingers between your hands. It can reopen a hand that is out. A third hand can’t split, for you or for them, and homecoming ignores it.</li><li>Beat a guest and you can trade one of your hands for one of theirs, or take one if they have three. A traded hand keeps its limit, rings and quirk.</li><li>Hover over a ring, or tap it, to see what it does. A ring sits on one count. It works only while that hand shows exactly that count.</li><li>When the candle runs out, every open hand gains a finger. If that puts out both sides, you win.</li><li>Keyboard: A, W and D, or the left, up and right arrows, pick your left, middle and right hand. Press again to pick which of theirs to strike. S or down splits, or goes back. 1 to 4 use items. In menus, move with the same keys and press Enter.</li><li>Items are free to use and don’t end your turn.</li><li>Each loss costs a finger. The third ends the run.</li></ul><h2>Rings</h2><div class="opts" style="text-align:left">${Object.values(RINGS).map(r=>`<div><b><i class="dot" style="--c:${r.color}"></i>${r.name}</b><span>${r.text}</span></div>`).join('')}</div><p><button id="bShut">Close</button></p></div>`;
   $('stage').append(d); $('bShut').onclick = () => d.remove(); $('bShut').focus({preventScroll:true});
 };
 $('load').hidden = true; title();

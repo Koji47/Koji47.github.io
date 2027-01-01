@@ -49,6 +49,9 @@ const clone = S => { const c = h => ({n:h.n, lim:h.lim, rings:h.rings, trait:h.t
   return {...S, p:S.p.map(c), e:S.e.map(c)}; };
 const live = h => { const r = h.n>0 && h.n<h.lim && h.rings[h.n-1]; return r && !(RINGS[r].once && h.used[h.n-1]) ? r : null; };
 const other = s => s==='p' ? 'e' : 'p';
+// With three hands, the middle one is the extra: it strikes and is struck, but never splits and doesn't count for homecoming.
+const isThird = (hs, i) => hs.length===3 && i===1;
+const own = hs => hs.filter((_,i) => !isThird(hs,i));
 const open = hs => hs.some(h => h.n>0);
 
 // Add d fingers and settle a closing hand. Returns true when it really closed.
@@ -82,13 +85,13 @@ function strike(S, side, from, to, ev) {
 function actions(S) {
   const side = S.turn, me = S[side], foe = S[other(side)], out = [];
   me.forEach((h,i) => { if (h.n && !(side==='e' && S.bound===i)) foe.forEach((g,j) => { if (g.n) out.push({t:'tap', from:i, to:j}); }); });
-  me.forEach((a,i) => me.forEach((b,j) => { if (i!==j) for (let k=1; k<a.n && b.n+k<b.lim; k++) out.push({t:'split', a:i, b:j, k}); }));
+  me.forEach((a,i) => me.forEach((b,j) => { if (i!==j && !isThird(me,i) && !isThird(me,j)) for (let k=1; k<a.n && b.n+k<b.lim; k++) out.push({t:'split', a:i, b:j, k}); }));
   return out;
 }
 function settle(S) {
   if (S.over) return S.over;
   S.over = !open(S.e) ? 'p' : !open(S.p) ? 'e' : null;
-  if (!S.over) { if (S.p.some(h => h.n!==1)) S.moved = true; else if (S.home && S.moved) { S.over = 'p'; S.cameHome = true; } }
+  if (!S.over) { if (own(S.p).some(h => h.n!==1)) S.moved = true; else if (S.home && S.moved) { S.over = 'p'; S.cameHome = true; } }
   return S.over;
 }
 function act(S, A, ev=[]) {
