@@ -194,7 +194,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .reveal .chip{font-size:.9em;padding:0 .1em .08em;background-position:0 95%;background-size:100% .28em}
 @media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:6rem 0}.reveal .w{opacity:1}}
 </style>
-<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, <a href="https://koji47.github.io/shinobi-showdown/">Shinobi Showdown</a> or <a href="https://koji47.github.io/out-of-hand/">Out of Hand</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
+<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, <a href="https://koji47.github.io/shinobi-showdown/">Shinobi Showdown</a> <a href="https://koji47.github.io/out-of-hand/">Out of Hand</a> or <a href="https://koji47.github.io/ninjutsu-survivor/">Ninjutsu Survivor</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
 <section class="hello" id="hello" aria-label="Hello">
   <div class="pin"><div class="wrap"><p class="reveal" id="reveal"></p></div></div>
 </section>
@@ -203,7 +203,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .edge{display:block;width:100%;height:4.375rem;margin-bottom:-2px}
 .edge.btm{transform:scaleY(-1);margin:-2px 0 0}
 .dark{background:var(--ink);color:var(--paper);position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 .86 0 0 0 .5 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
-.dark .wrap{padding-block:clamp(4.5rem,6vw,6rem)}
+.dark .wrap{padding-block:clamp(3rem,4.5vw,4.5rem) 0}
 .sec-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36ch);align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.75rem,4vw,3.5rem)}
 .sec-title h2{font-size:clamp(3rem,7vw,6.25rem)}
 .sec-title .sw{grid-column:1;width:min(20rem,70%);height:1rem;margin-top:6px;background-size:100% 100%}
@@ -211,26 +211,41 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .sec-title p{grid-column:2}
 @media(max-width:760px){.sec-title{grid-template-columns:1fr}.sec-title p{grid-column:1;grid-row:auto}}
 .in{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
-.feat{padding-bottom:clamp(4.5rem,8vw,8rem)}
+/* the folding screen: one tall panel per game, and the open game underneath */
+.screen{--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 120 5, 205 8 S 345 5, 397 9 C 399 14, 384 18, 344 17 C 262 15, 152 21, 62 19 C 30 19, 6 20, 3 13Z' fill='%23B21E14'/%3E%3C/svg%3E");display:grid;grid-template-columns:var(--cols);column-gap:0;transition:grid-template-columns .45s cubic-bezier(.3,.7,.2,1);padding-bottom:clamp(4rem,6vw,6rem)}
+.panel{grid-row:1;grid-column:var(--i);scroll-margin-top:5rem;position:relative;height:clamp(19rem,47svh,28rem);isolation:isolate}
+.panel .pic{position:absolute;inset:0;overflow:hidden;background:#1c1c20;clip-path:polygon(0 0,100% 1.1rem,100% calc(100% - 1.1rem),0 100%)}
+.panel.odd .pic{clip-path:polygon(0 1.1rem,100% 0,100% 100%,0 calc(100% - 1.1rem))}
+.panel .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,22,.96) 8%,rgba(20,20,22,.72) 30%,transparent 58%),linear-gradient(to right,rgba(20,20,22,.5),transparent 14%)}
+.panel.odd .pic::after{background:linear-gradient(to top,rgba(20,20,22,.96) 8%,rgba(20,20,22,.72) 30%,transparent 58%),linear-gradient(to left,rgba(20,20,22,.5),transparent 14%)}
+.panel .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72) saturate(.8);transition:filter .3s;transform:scale(var(--zoom));transform-origin:50% 100%}
+.panel:hover .pic img,.panel.on .pic img{filter:none}
+.pick{position:absolute;inset:0;z-index:1;width:100%;border:0;background:none;color:var(--paper);cursor:pointer;text-align:left;padding:0 1.15rem 5.1rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem}
+.pick:focus-visible{outline-color:var(--paper);outline-offset:-10px}
+.pick b{font:400 clamp(1.35rem,1.9vw,1.875rem)/1.15 "Reggae One","Zen Kaku Gothic New",sans-serif;align-self:flex-start;padding-bottom:.45rem;background:no-repeat 0 100%/0 .5rem;transition:background-size .35s}
+.panel.on .pick b{background-image:var(--brush);background-size:100% .5rem}
+.pick span{font:500 .9375rem/1.35 "Zen Kaku Gothic New",sans-serif}
+.panel .go{position:absolute;z-index:2;left:1.15rem;bottom:1.9rem;min-height:2.75rem;display:inline-flex;align-items:center;font:700 .9375rem "Zen Kaku Gothic New",sans-serif;text-decoration:none}
+.panel a.go:hover{text-decoration:underline;text-underline-offset:.3em}
+.panel .go.none{pointer-events:none;opacity:.75;font-weight:500}
+.feat{grid-row:2;grid-column:1/-1;padding-top:clamp(2rem,3.5vw,3.25rem);scroll-margin-top:5rem}
+.show{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.5rem clamp(1.75rem,3.5vw,3.5rem);align-items:start}
+.side{grid-column:2;grid-row:1/3}
 .stagewide{position:relative;overflow:hidden}
-.inktop,.inkmass{position:absolute;left:0;width:100%;pointer-events:none;overflow:visible;display:block}
-.inktop{top:-1px;height:clamp(16px,2.6vw,48px)}
-.inkmass{bottom:-1px;height:34%}
-.head{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19.5rem);gap:1rem 2rem;align-items:end;margin-top:calc(clamp(3.25rem,7.4vw,7.25rem)*-1.02)}
-.media{position:relative;aspect-ratio:16/9;max-height:88svh;width:100%;background:#1c1c20;touch-action:pan-y;outline-offset:-10px}
-.media img{object-position:50% 2%}
+.inktop,.inkbtm{position:absolute;left:0;width:100%;height:clamp(10px,1.3vw,20px);pointer-events:none;overflow:visible;display:block}
+.inktop{top:-1px}.inkbtm{bottom:-1px;transform:scaleY(-1)}
+.media{position:relative;aspect-ratio:16/9;width:100%;background:#1c1c20;touch-action:pan-y;outline-offset:-10px}
 .media img.fit{object-fit:contain}
-@media(min-width:861px){.feat h3{white-space:nowrap}.feat h3.long{font-size:clamp(2.9rem,5.2vw,5.2rem);line-height:1.25}.feat:nth-child(3) .inkmass{height:21%}.feat:nth-child(3) .head{margin-top:-3.6rem}}
 .media>img,.media>video,.media>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
 .media .a{mix-blend-mode:multiply}
-.capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;min-height:3.2rem}
+.capline{display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;min-height:3.2rem;margin-top:.8rem}
 .cap{margin:0;font-size:.95rem;line-height:1.5;opacity:.85}
 .mnav{display:flex;align-items:center;gap:.4rem;flex:none}
 .mnav button{position:relative;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--ink);font-weight:700;font-size:1.125rem;cursor:pointer}
 .mnav button::before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:50%;filter:url(#rough2);z-index:-1}
 .mnav button:hover::before{background:var(--red)}.mnav button:hover{color:var(--paper)}
 .mnav span{font:700 0.8125rem "Zen Kaku Gothic New",sans-serif;color:var(--paper);min-width:2.125rem;text-align:center}
-.vbtn{position:absolute;right:calc(max(0px,(100vw - var(--wrap))/2) + var(--gut));bottom:22%;z-index:3;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--paper);cursor:pointer;isolation:isolate;display:grid;place-items:center}
+.vbtn{position:absolute;right:1rem;bottom:1.4rem;z-index:3;width:2.75rem;height:2.75rem;border:0;background:none;color:var(--paper);cursor:pointer;isolation:isolate;display:grid;place-items:center}
 .vbtn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);opacity:.86;filter:url(#rough2);z-index:-1}
 .vbtn:hover::before{background:var(--red);opacity:1}.vbtn svg{width:1rem;height:1rem;display:block}
 .gal .mv::before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:.55rem solid transparent;border-left:.85rem solid var(--paper);border-right:0;z-index:1;filter:drop-shadow(0 0 3px #000)}
@@ -247,11 +262,11 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .built th,.built td{text-align:left;padding:.45rem .6rem .45rem 0;border-bottom:1px solid rgba(242,235,221,.22);vertical-align:top}
 .built th{font-weight:700;font-size:.8125rem;opacity:.7}.built td:nth-child(n+2),.built th:nth-child(n+2){text-align:right;padding-right:0;padding-left:.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .built p{margin:0;opacity:.9}
-.feat h3{font-size:clamp(3.25rem,7.4vw,7.25rem);line-height:1;margin:0}
+.feat h3{font-size:clamp(2.5rem,3.9vw,3.875rem);line-height:1.05;margin:0 0 1rem}
 .feat .meta{font:700 .9375rem/1.4 "Zen Kaku Gothic New",sans-serif;margin:0 0 .35rem;opacity:.85}
-.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);margin-top:clamp(2rem,3.4vw,3.25rem)}
-.feat .lead{margin:0 0 .9rem;font-size:clamp(1.375rem,2.1vw,2rem);line-height:1.35;font-weight:700}
-.feat .desc{margin:0 0 1.5rem;opacity:.88;max-width:58ch;font-size:1.0938rem}
+.feat .lead{margin:0 0 1.25rem;font-size:clamp(1.1875rem,1.55vw,1.5rem);line-height:1.4;font-weight:700}
+.feat .links{margin-bottom:1.5rem}
+.feat .desc{margin:0;opacity:.88;max-width:66ch;font-size:1.0625rem}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem 1.375rem;margin:0 0 1.125rem;font-size:0.9375rem}
 .facts span{display:flex;flex-direction:column}.facts b{font:700 0.7812rem "Zen Kaku Gothic New",sans-serif;opacity:.6}
 .tags{font:500 0.8438rem/1.7 "Zen Kaku Gothic New",sans-serif;opacity:.7}
@@ -261,20 +276,34 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .links a.play{position:relative;color:var(--paper);background:none;padding:0.625rem 1.375rem}
 .links a.play::before{content:"";position:absolute;inset:0;background:var(--red);filter:url(#rough);z-index:-1}
 .gal::-webkit-scrollbar{display:none}
-.gal{scrollbar-width:none;display:flex;gap:.9rem;overflow-x:auto;margin:1.4rem 0 0;padding:6px 4px 0.5rem;scroll-snap-type:x mandatory}
-.gal button{position:relative;flex:1 0 8.5rem;max-width:14rem;aspect-ratio:16/9;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
+.gal{scrollbar-width:none;display:flex;gap:.7rem;overflow-x:auto;margin:.5rem 0 0;padding:6px 4px 0.5rem;scroll-snap-type:x mandatory}
+.gal button{position:relative;flex:1 0 4.5rem;max-width:14rem;aspect-ratio:16/9;padding:0;border:0;background:#2a2a2e;cursor:pointer;scroll-snap-align:start;opacity:.6;transition:opacity .2s}
 .gal button::after{content:"";position:absolute;inset:-3px;border:2px solid var(--paper);filter:url(#rough2)}
 .gal button[aria-current=true],.gal button:hover{opacity:1}
 .gal button[aria-current=true]::after{border-width:4px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:860px){.media{aspect-ratio:4/3.3}.inkmass{height:27%}.head{grid-template-columns:1fr;margin-top:-2.1rem;gap:.9rem}.feat h3{font-size:clamp(2.9rem,14.4vw,5.5rem)}.body{grid-template-columns:1fr;gap:1.4rem}.gal{margin-top:.6rem}.gal button{flex:none;width:6.6rem}.vbtn{bottom:30%}.feat{padding-bottom:4rem}}
+/* phones and narrow windows: the panels lie flat, and the open game unfolds under its own panel */
+@media(max-width:860px){
+  .screen{grid-template-columns:minmax(0,1fr);row-gap:.5rem;padding-inline:0}
+  .panel,.feat{grid-row:auto;grid-column:1}
+  .panel{height:8.25rem;scroll-margin-top:.5rem}
+  .panel .pic,.panel.odd .pic{clip-path:polygon(0 0,100% .5rem,100% 100%,0 calc(100% - .5rem))}
+  .panel .pic::after,.panel.odd .pic::after{background:linear-gradient(to right,rgba(20,20,22,.94) 12%,rgba(20,20,22,.62) 52%,transparent 92%)}
+  .pick{padding:0 var(--gut) 3.1rem}.pick b{font-size:1.5rem}
+  .panel .go{left:var(--gut);bottom:.55rem}
+  .feat{padding:1rem var(--gut) 2.5rem}
+  .show{display:flex;flex-direction:column;align-items:stretch;gap:0}.shots{margin-bottom:1.5rem}
+  .side{display:contents}.feat .desc{order:1;margin-bottom:1.25rem}.more{order:2}
+  .gal button{flex:none;width:6.6rem}
+}
+@media(pointer:coarse) and (min-width:861px){.gal button{flex-basis:6.6rem}}
 </style>
 <svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 38 C 90 30, 160 46, 260 36 C 360 26, 420 44, 540 34 C 650 24, 720 48, 840 36 C 950 26, 1040 42, 1120 30 C 1160 24, 1190 32, 1200 30 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/><path d="M40 26 C 200 18, 380 24, 520 20" stroke="#141416" stroke-width="2" fill="none" opacity=".5" filter="url(#rough)"/></svg>
 <section class="dark" id="work" aria-label="Now making">
   <div class="wrap">
-    <div class="sec-title"><h2>Now making</h2><p data-v="game-dev">Four games I'm building on my own, from the code to the look.</p><p data-v="software-dev">Four games I'm building on my own. Under the hood they're serious software: networking, deterministic simulation and tooling.</p><div class="sw stroke-red rough" aria-hidden="true"></div></div>
+    <div class="sec-title"><h2>Now making</h2><p data-v="game-dev">Five games I'm building on my own, from the code to the look. Pick one to see more.</p><p data-v="software-dev">Five games I'm building on my own. Under the hood they're serious software: networking, deterministic simulation and tooling.</p><div class="sw stroke-red rough" aria-hidden="true"></div></div>
   </div>
-  <div id="featList"></div>
+  <div class="in screen" id="featList"></div>
 </section>
 <svg class="edge btm" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100 L-20 36 L0 34 C 120 44, 220 26, 330 36 C 450 46, 560 24, 680 34 C 800 44, 900 28, 1010 38 C 1100 46, 1160 34, 1200 38 L1220 34 L1220 100Z" fill="#141416" filter="url(#rough)"/></svg>
 
@@ -433,9 +462,10 @@ const TIMELINE = [
 
 /* GAMES. status: "current" or "previous". progress (0-100) is optional.
    Leave any field "" to hide it. play / trailer / code: links (itch.io, Steam, YouTube, ArtStation).
+   panel: the picture on the game's panel, which part of its width to keep in view, and how far to zoom in (to crop a HUD off the top).
    image: path to a screenshot or render, e.g. "images/temple.jpg" (works once you host the site yourself). */
 const GAMES = [
-  {title:"SumiRush", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5.8",
+  {title:"SumiRush", panel:["img/sumirush-run.webp","42%", 1.3], status:"current", featured:true, year:"2026", engine:"Unreal Engine 5.8",
    genre:"3v3 parkour brawler", platform:"PC, Steam Deck, mobile", role:"Design, programming and art direction", team:"Solo project", length:"Playable prototype",
    desc:"A 3v3 parkour brawler painted in black sumi-e ink. Race through rooftops, bamboo and floating islands, steal the enemy core and get it home. You play as a Fox, Crow or Bear, each with their own skills. Running, dashing, sliding, wall-running and gliding all chain together, and a well-timed parry beats a bigger health bar. There are six maps so far, playable online or against bots.",
    swDesc:"A 3v3 online parkour brawler, with all its gameplay in a single C++ plugin. It has predicted movement, server-side combat, lobbies, bots and a HUD drawn entirely in code. I profile it on every pass and keep a written performance budget for anything that goes into a map.",
@@ -446,7 +476,7 @@ const GAMES = [
    jam:"", play:"", trailer:"", code:"", image:"img/sumirush-clip.webp",
    gallery:[["vid/sumirush.mp4","In motion: sprint, ink dash, launch and the Bear's roar, slowed down","img/sumirush-clip.webp"],["img/sumirush-dash.webp","Bamboo Grove: the Fox's dash leaves brush strokes behind it"],["img/sumirush-roar.webp","The Bear's roar slams ink across the rooftops"],["img/sumirush-flame.webp","Dashing with fire on Ink Rapids"],["img/sumirush-run.webp","Sprinting past the red wall on Lantern Rooftops"],["img/sumirush-crossing.webp","Ink Crossing: a torii gate marks the way over"],["img/sumirush-classes.webp","Pick a map and a class: Fox, Crow or Bear"],["img/sumirush-pagoda.webp","Ink Abyss, the pagoda island"]]},
 
-  {title:"Overkill", status:"current", featured:true, year:"2026", engine:"Unreal Engine 5",
+  {title:"Overkill", panel:["img/overkill-robots.webp","43%", 1.25], status:"current", featured:true, year:"2026", engine:"Unreal Engine 5",
    genre:"Roguelike FPS", platform:"PC, with a browser version", role:"Design, programming and 3D art", team:"Solo project", length:"Playable prototype",
    desc:"A roguelike shooter where every upgrade bolts onto your gun, and you can see all of it. You start with a bare pistol and end the run holding a 40-part monster. Slide, dash and wall-run through a scrapyard that's different every time, while the enemies get tougher by the minute. You can play it right now in your browser, on a computer or a phone.",
    swDesc:"A roguelike shooter built around a weapon you assemble while you play. The Unreal version is mostly C++, and there's a browser version you can play right now, on a computer or a phone.",
@@ -456,7 +486,7 @@ const GAMES = [
    jam:"", play:"https://koji47.github.io/overkill/", playLabel:"Play in browser", trailer:"", code:"", image:"img/overkill-clip.webp",
    more:[["Art direction page","https://claude.ai/artifact/CF2ah8zLgmHMGD2HXm4fFJ"]],
    gallery:[["vid/overkill.mp4","Real gameplay from the browser version, HUD hidden","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
-  {title:"Shinobi Showdown", status:"current", year:"2026", engine:"Unity 6",
+  {title:"Shinobi Showdown", panel:["img/shinobi-menu.webp","74%"], status:"current", year:"2026", engine:"Unity 6",
    genre:"Anime auto battler", platform:"PC, with a browser version", role:"Design, programming and art direction", team:"Solo project", length:"Playable prototype",
    desc:"An anime auto battler where you draft the team and they do the fighting. Hire heroes from a shop, merge copies to level them up, and place them in three lines so the tough ones shield the fragile ones. Pick one item a day and stack them on your favourites. Save gold and hold your nerve, and late in a run a legend like Sun Wukong or Miyamoto Musashi might turn up. Every third day brings an event: hunt a boss, fight a duel, or gamble on haunted lanterns. There are 32 heroes, a daily twist mode and a ranked mode. You can play it right now in your browser, on a computer or a phone. The character art is made with AI image tools, which I direct, clean up and fit to the game.",
    swDesc:"An auto battler built around a rules engine I can test without opening Unity. The rules are plain C#, the Unity side only draws them, and a browser version is generated from the same code. The character art is made with AI image tools.",
@@ -464,7 +494,7 @@ const GAMES = [
    swOrder:3,
    tags:["Unity","C#","Deterministic simulation","Balance simulation","Edit Mode tests","Roslyn","HTML Canvas","Game design"], jam:"", play:"https://koji47.github.io/shinobi-showdown/", playLabel:"Play in browser", trailer:"", code:"", image:"img/shinobi-clip.webp",
    gallery:[["vid/shinobi.mp4","A boss hunt: three legends and their team against Shuten, the oni king","img/shinobi-clip.webp"],["img/shinobi-menu.webp","The main menu"],["img/shinobi-boss.webp","Orochi, the eight-headed serpent, is one of six bosses"],["img/shinobi-battle.webp","A late fight, with Halofang powering up mid-battle"],["img/shinobi-log.webp","The battle log shows who dealt the most damage and who took it"],["img/shinobi-shop.webp","The shop late in a run, with two Mythical heroes for sale"],["img/shinobi-bosshunt.webp","Boss hunt: harder bosses pay better, and losing costs no life"],["img/shinobi-lanterns.webp","Ghost lanterns: keep lighting for bigger prizes, or take what you have"]]},
-  {title:"Out of Hand", status:"current", year:"2026", engine:"three.js",
+  {title:"Out of Hand", panel:["img/outofhand-clip.webp","50%"], status:"current", year:"2026", engine:"three.js",
    genre:"Hand-game roguelike", platform:"Browser, on computer or phone", role:"Game design and direction", team:"Solo project", length:"Early prototype",
    desc:"A dark roguelike built on chopsticks, the finger-counting game you played at school. Strike a hand to add your fingers to it, and at five it's out. Down here they play it for real fingers. Every finger you hold up wakes the ring on it, and rings stack, so the closer a hand is to going out, the harder it hits. Charms change how you play for a whole run, and riskier tables bend the rules for both sides. In a tight spot, give up a finger for good to put one of their hands out. You might meet any of seven guests, and you can trade hands with the ones you beat. You can play it right now in your browser, on a computer or a phone. I used Claude as my coding tool, while I directed the design and playtested each change.",
    swDesc:"A turn-based roguelike with its rules kept apart from its graphics. The duel engine and the opponents run without a browser, so a script can play whole runs to check the balance. The 3D scene is built entirely in code with three.js. I used Claude as my coding tool, while I directed the design and playtested each change.",
@@ -472,6 +502,14 @@ const GAMES = [
    swOrder:4,
    tags:["JavaScript","three.js","WebGL shaders","Game design","Game AI","Balance simulation"], jam:"", play:"https://koji47.github.io/out-of-hand/", playLabel:"Play in browser", trailer:"", code:"", image:"img/outofhand-clip.webp",
    gallery:[["vid/outofhand.mp4","A full duel against the Eel-Wife, won by giving up a finger","img/outofhand-clip.webp"],["img/outofhand-eel.webp","Three fingers up, three rings awake: this strike lands for six"],["img/outofhand-tables.webp","Pick a plain table, or a stranger rule that also pays a charm"],["img/outofhand-charms.webp","Every run starts with a charm that changes how you play"],["img/outofhand-heron.webp","The Heron stands up for the last duel, wearing one of your rings"],["img/outofhand-trade.webp","Beat the Mason and you can trade for his six-fingered hand"],["img/outofhand-menu.webp","The title screen"]]},
+  {title:"Ninjutsu Survivor", panel:["img/ninjutsu-title.webp","73%"], status:"current", year:"2026", engine:"JavaScript + WebGL",
+   genre:"Roguelike survivor", platform:"Browser, on computer or phone", role:"Game design and art direction", team:"Solo project", length:"Playable prototype",
+   desc:"A roguelike survivor where you mix the five elements into ninjutsu and hold off a night parade of demons. Your jutsu cast themselves, so you steer, choose upgrades and decide what to mix. Fire, water, wind, earth and lightning combine into twenty stronger jutsu, and the strongest take on an ultimate form, like riding a dragon through the crowd. Merge two of those and you get both at once. Seal demon gates, take trophies from captains, and last ten minutes to face the Oni King. You can play it right now in your browser, on a computer or a phone. I used Claude as my coding tool, while I directed the design and the ink wash look.",
+   swDesc:"A survivor game in plain JavaScript and WebGL 2, with no framework and no build step. Its rules never touch the page, so a bot can play whole runs in Node from a seed to check the balance. It's drawn to keep hundreds of demons, projectiles and effects on screen together. I used Claude as my coding tool, while I directed the design and the ink wash look.",
+   built:["The rules, the drawing and the menus are separate layers. The rules take a seed, so the same run can be played again in a test.","Demons are stored in flat typed arrays, and a grid finds the ones near an attack without checking the whole crowd.","Secret arts are written as small scripts that run a frame at a time, so they can slow time, move the ninja and set off effects in order.","A bot plays full ten-minute runs to compare strategies, such as mixing early against never mixing.","Every push runs the rule tests before the new version goes live."],
+   swOrder:5,
+   tags:["JavaScript","WebGL 2","Game design","Art direction","Procedural drawing","Balance simulation","GitHub Actions"], jam:"", play:"https://koji47.github.io/ninjutsu-survivor/", playLabel:"Play in browser", trailer:"", code:"", image:"img/ninjutsu-clip.webp",
+   gallery:[["vid/ninjutsu.mp4","Mixed jutsu, a Typhoon Dragon Rider and a phoenix against the parade, HUD hidden","img/ninjutsu-clip.webp"],["img/ninjutsu-title.webp","The title screen: pick the element you start with"],["img/ninjutsu-storm.webp","Five and a half minutes in, with a typhoon around the ninja"],["img/ninjutsu-fox.webp","The Nine-Tailed Fox, one of the bosses on the way to the Oni King"],["img/ninjutsu-early.webp","Early on, with a captain and the first torii gates"],["img/ninjutsu-cards.webp","Each level lets you raise an element, learn one or strengthen the ninja"],["img/ninjutsu-chart.webp","The jutsu chart shows every mix, and the way to each one"]]},
   {title:"Brick Breaker", status:"previous", year:"2023", engine:"TypeScript + Canvas",
    genre:"Arcade", platform:"Web", role:"Design and programming", team:"Solo project", length:"About a week",
    desc:"A browser brick breaker written from scratch in TypeScript on an HTML canvas: paddle and ball physics, collision with rows of bricks, score and lives, a reset button, and on-screen left and right buttons so it plays on touch screens.",
@@ -699,31 +737,57 @@ const vio = new IntersectionObserver(es => es.forEach(({target: v, isIntersectin
 const wireClips = root => root.querySelectorAll("video:not([data-w])").forEach(v => { v.dataset.w = 1; v.onplay = () => vset(v, true); v.onpause = () => vset(v, false); vio.observe(v); });
 document.addEventListener("click", e => { const b = e.target.closest(".vbtn"); if (!b) return; const v = b.parentElement.querySelector("video"); if (v.paused) { delete v.dataset.off; vplay(v); } else { v.dataset.off = 1; v.pause(); } });
 const builtHTML = g => !g.built ? "" : `<details class="built"${view === "software-dev" ? " open" : ""}><summary>How it's built</summary><ul>${g.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${g.table ? `<table><thead><tr>${g.table.head.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p>${esc(g.table.note)}</p>` : ""}</details>`;
-const splitDesc = d => { const k = d.indexOf(". ") + 1; return k ? `<p class="lead">${esc(d.slice(0, k))}</p><p class="desc">${esc(d.slice(k + 1))}</p>` : `<p class="lead">${esc(d)}</p>`; };
-/* the black ink that tears each picture into the page, and pools under the title */
-const INK_TOP = '<svg class="inktop" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 -30 L1220 -30 L1220 16 C 1080 26, 980 10, 840 19 C 700 28, 600 12, 460 20 C 330 27, 200 11, 90 19 C 50 22, 10 16, -20 18Z" fill="#141416" filter="url(#rough)"/></svg>';
-const INK_MASS = '<svg class="inkmass" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 230 L-20 52 C 60 34, 150 62, 260 44 C 380 26, 470 60, 560 66 C 660 72, 700 92, 790 98 C 900 106, 1000 92, 1220 104 L1220 230Z" fill="#141416" filter="url(#rough)"/><path d="M40 30 C 170 14, 330 30, 520 40 C 600 44, 650 70, 700 98" stroke="#141416" stroke-width="3" fill="none" opacity=".75" filter="url(#rough)"/></svg>';
-const drawFeat = () => {
-  for (const k in shotI) delete shotI[k];
-  $("featList").innerHTML = featured().map(g => {
-    const facts = [["Role", g.role], ["Team", g.team], ["Platform", g.platform], ["Stage", g.length]].filter(x => x[1]);
-    return `<article class="feat">
+const splitDesc = d => { const k = d.indexOf(". ") + 1; return k ? [d.slice(0, k), d.slice(k + 1)] : [d, ""]; };
+/* black ink tears the edges of the big picture */
+const INK_EDGE = cls => `<svg class="${cls}" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 -30 L1220 -30 L1220 16 C 1080 26, 980 10, 840 19 C 700 28, 600 12, 460 20 C 330 27, 200 11, 90 19 C 50 22, 10 16, -20 18Z" fill="#141416" filter="url(#rough)"/></svg>`;
+/* each game has its own address, such as #overkill or #software-dev/overkill */
+const slug = g => g.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+let openGame = "";   /* slug of the open game; "" opens the first */
+const featHTML = g => {
+  const facts = [["Role", g.role], ["Team", g.team], ["Platform", g.platform], ["Stage", g.length]].filter(x => x[1]);
+  const [lead, rest] = splitDesc(descOf(g));
+  return `<div class="show">
       <div class="shots"${g.gallery ? ` data-g="${esc(g.title)}"` : ""}>
-        <div class="stagewide"><div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}</div>${INK_TOP}${INK_MASS}</div>
-        <div class="in head"><div class="name"><p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p><h3${g.title.length > 12 ? ' class="long"' : ""}>${esc(g.title)}</h3></div>
-          ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>` : ""}</div>
-        ${g.gallery ? `<div class="in"><div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div></div>` : ""}
+        <div class="stagewide"><div class="media"${g.gallery ? ` data-g="${esc(g.title)}" tabindex="0" role="group" aria-label="${esc(g.title)} screenshots. Use the arrow keys to browse."` : ""}>${g.gallery ? shotHTML(g.gallery[0]) : g.image ? shotImg([g.image, g.title + " screenshot"]) : gameCover(g.title, true)}</div>${INK_EDGE("inktop")}${INK_EDGE("inkbtm")}</div>
+        ${g.gallery ? `<div class="capline"><p class="cap" aria-live="polite">${esc(g.gallery[0][1])}</p><div class="mnav"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span>1/${g.gallery.length}</span><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>
+        <div class="gal">${g.gallery.map((s, i) => `<button type="button" data-g="${esc(g.title)}" data-i="${i}" aria-label="Show ${mov(s[0]) ? "clip" : "screenshot"}: ${esc(s[1])}"${mov(s[0]) ? ' class="mv"' : ""}${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(thumbOf(s))}" alt="" width="640" height="360" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
-      <div class="in body">
-        <div>${splitDesc(descOf(g))}${linkHTML(g)}</div>
-        <div><div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
-          ${builtHTML(g)}
-          <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
-      </div>
-    </article>`;
-  }).join("");
-  wireClips($("featList"));
+      <div class="side"><p class="meta">${[g.genre, g.engine, g.year].filter(Boolean).map(esc).join(" · ")}</p><h3>${esc(g.title)}</h3>
+        <p class="lead">${esc(lead).replace("sumi-e", '<span style="white-space:nowrap">sumi-e</span>')}</p>${linkHTML(g)}
+        <div class="facts">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("")}</div>
+        <div class="more">${builtHTML(g)}<div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
+      <p class="desc">${esc(rest)}</p>
+    </div>`;
 };
+/* fills in the open game and puts it after its panel, so on a phone it unfolds right there */
+const showGame = () => {
+  const list = featured(), at = Math.max(0, list.findIndex(g => slug(g) === openGame)), box = $("featList"), art = $("gameOpen");
+  for (const k in shotI) delete shotI[k];
+  box.style.setProperty("--cols", list.map((_, i) => i === at ? "1.7fr" : "1fr").join(" "));
+  box.querySelectorAll(".panel").forEach((p, i) => { p.classList.toggle("on", i === at); p.querySelector(".pick").setAttribute("aria-pressed", i === at); });
+  art.querySelectorAll("video").forEach(v => { vio.unobserve(v); v.pause(); });
+  art.innerHTML = featHTML(list[at]); art.setAttribute("aria-label", list[at].title);
+  box.querySelectorAll(".panel")[at].after(art);
+  wireClips(art);
+};
+const drawFeat = () => {
+  $("featList").innerHTML = featured().map((g, i) => `<div class="panel${i % 2 ? " odd" : ""}" style="--i:${i + 1}">
+      <div class="pic"><img src="${esc(g.panel[0])}" srcset="${esc(small(g.panel[0]))} 640w, ${esc(g.panel[0])} 1400w" sizes="(max-width:860px) 100vw, 900px" style="object-position:${esc(g.panel[1])} 50%;--zoom:${g.panel[2] || 1}" alt="" loading="lazy" decoding="async"></div>
+      <button type="button" class="pick" data-game="${slug(g)}" aria-controls="gameOpen"><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></button>
+      ${g.play ? `<a class="go" href="${esc(g.play)}" aria-label="Play ${esc(g.title)} in your browser">▶ Play</a>` : `<span class="go none">In development</span>`}
+    </div>`).join("") + '<article class="feat" id="gameOpen"></article>';
+  showGame();
+};
+$("featList").addEventListener("click", e => {
+  const b = e.target.closest(".pick"); if (!b || b.dataset.game === openGame) return;
+  const panel = b.parentElement, before = panel.getBoundingClientRect().top;
+  openGame = b.dataset.game; showGame();
+  history.replaceState(null, "", "#" + (view === "software-dev" ? "software-dev/" : "") + openGame);
+  /* keep the panel under the finger while the last game folds away, then bring the new one into view */
+  scrollBy({top: panel.getBoundingClientRect().top - before, behavior: "instant"});
+  const narrow = matchMedia("(max-width:860px)").matches;
+  if (narrow || $("gameOpen").getBoundingClientRect().top > innerHeight * .55) panel.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+});
 
 /* ---------- also made ---------- */
 const MORE = [
@@ -799,12 +863,14 @@ document.addEventListener("touchend", e => {
 
 /* ---------- views ---------- */
 const applyView = () => {
-  const h = location.hash.slice(1);
-  if (h === "game-dev" || h === "software-dev") view = h;
+  const parts = location.hash.slice(1).split("/"), game = parts.find(h => GAMES.some(g => g.status === "current" && slug(g) === h));
+  const asked = parts.find(h => h === "game-dev" || h === "software-dev"); if (asked) view = asked;
+  if (game) openGame = game;
   document.body.dataset.view = view;
   document.title = view === "software-dev" ? "Chu-long Lam · Developer and Tester" : "Chu-long Lam · Game Developer";
   document.querySelectorAll(".views a").forEach(a => a.setAttribute("aria-current", a.dataset.view === view));
   renderHello(); drawFeat(); drawMore();
+  if (game) requestAnimationFrame(() => document.querySelector(".panel.on").scrollIntoView({behavior: "instant", block: "start"}));
 };
 document.querySelector(".views").addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); location.hash = a.dataset.view; });
 addEventListener("hashchange", applyView);
