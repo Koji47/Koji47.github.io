@@ -24,7 +24,7 @@ async function start() {
   for (const [name, make] of Object.entries({ menu, bench, card, hangar, replay, shop, settings, map, fly })) game.add(name, make);
   await game.go('menu', {}, { wipe: false });
   document.getElementById('loading').remove();
-  window.paperplanez = game; // handy in the console
+  window.learnToFold = game; // handy in the console
 }
 
 start().catch((e) => {

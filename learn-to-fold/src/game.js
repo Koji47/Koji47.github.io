@@ -15,7 +15,7 @@ import { SheetSkin } from './render/textures.js';
 import { button, h, sheet } from './ui/dom.js';
 import { paperize, wipeSheet } from './ui/paper.js';
 
-const KEY = 'paperplanez.save';
+const KEY = 'paperplanez.save'; // the game's first name. Changing this would lose everyone's progress.
 const WIPES = ['#ffd23f', '#f58468', '#93d2f0', '#93d188', '#fffdf8'];
 
 export class Game {

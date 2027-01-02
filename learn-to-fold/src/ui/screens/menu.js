@@ -5,7 +5,7 @@ const COLOURS = ['#e5484d', '#f39b12', '#2f9e63', '#3d6fd1', '#8a62c4', '#ef6f5a
 
 const title = () => {
   const letters = (word, off) => [...word].map((c, i) => h('b', { style: `--k:${COLOURS[(i + off) % 7]};--r:${[-5, 3, -2, 5, -4, 2, 4][i % 7]}deg;--y:${[2, -3, 3, -1, 4, -2, 1][i % 7]}px`, 'aria-hidden': 'true' }, c));
-  return h('h1.title', { 'aria-label': 'PaperPlanez' }, letters('Paper', 0), h('span.brk'), letters('Planez', 4));
+  return h('h1.title', { 'aria-label': 'Learn to Fold' }, letters('Learn', 0), h('span.brk'), letters('to', 5), h('span.gap'), letters('Fold', 0));
 };
 
 export function menu(game) {
