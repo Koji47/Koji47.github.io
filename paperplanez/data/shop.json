@@ -1,0 +1,43 @@
+{
+  "tools": [
+    { "id": "bone", "name": "Bone folder", "price": 120, "blurb": "Creases start sharper, and one rub along the fold finishes them.", "effect": { "sharp": 0.78, "rub": 2.2 } },
+    { "id": "ruler", "name": "Steel ruler", "price": 420, "needs": "bone", "blurb": "Every crease comes out nearly perfect without rubbing.", "effect": { "sharp": 0.95, "rub": 4 } },
+    { "id": "clip", "name": "Paper clip", "price": 150, "blurb": "Adds weight at the nose. Fixes a plane that keeps stalling.", "effect": { "clip": true } },
+    { "id": "tape", "name": "Sticky tape", "price": 260, "blurb": "Planes take half the damage from knocks and landings.", "effect": { "wear": 0.5 } }
+  ],
+  "techniques": [
+    { "id": "flap", "name": "Single-flap fold", "price": 80, "blurb": "Fold just the top flap and leave the layers below where they are.", "effect": { "flap": true } },
+    { "id": "folds1", "name": "Patient hands", "price": 140, "blurb": "Up to 12 folds in one plane.", "effect": { "folds": 12 } },
+    { "id": "tail", "name": "Tail flaps", "price": 240, "blurb": "Bend the back edge up to hold the nose up.", "effect": { "tail": true } },
+    { "id": "tip", "name": "Winglets", "price": 360, "blurb": "Turn the wing tips up. Less drag, steadier flight.", "effect": { "tip": true } },
+    { "id": "folds2", "name": "Folding master", "price": 520, "needs": "folds1", "blurb": "Up to 20 folds in one plane.", "effect": { "folds": 20 } }
+  ],
+  "arm": [
+    { "level": 1, "speed": 15, "price": 0, "name": "Gentle toss" },
+    { "level": 2, "speed": 17.5, "price": 60, "name": "Good flick" },
+    { "level": 3, "speed": 20, "price": 160, "name": "Strong throw" },
+    { "level": 4, "speed": 23, "price": 340, "name": "Overarm launch" },
+    { "level": 5, "speed": 26.5, "price": 700, "name": "Playground legend" }
+  ],
+  "boosters": [
+    { "id": "spring", "name": "Pen spring", "mode": "tap", "verb": "Click", "blurb": "The spring from a clicky pen. Each click kicks the plane forward.",
+      "mass": 0.6, "spent": 0.6, "force": 0.15, "burn": 0.12, "drag": 0.001,
+      "levels": [ { "price": 60, "uses": 3 }, { "price": 150, "uses": 4 }, { "price": 320, "uses": 6 } ] },
+    { "id": "band", "name": "Rubber band launcher", "mode": "launch", "verb": "", "blurb": "Two pencils and a rubber band. Throws harder, and adds no weight.",
+      "mass": 0, "spent": 0, "force": 0, "drag": 0,
+      "levels": [ { "price": 90, "arm": 1.15 }, { "price": 210, "arm": 1.28 }, { "price": 420, "arm": 1.42 } ] },
+    { "id": "balloon", "name": "Balloon jet", "mode": "once", "verb": "Let go", "blurb": "Left over from a birthday. Let go of the neck and it pushes hard until it is empty.",
+      "mass": 1.2, "spent": 1.0, "force": 0.04, "drag": 0.012, "fade": 0.3,
+      "levels": [ { "price": 140, "fuel": 2.2 }, { "price": 280, "fuel": 3.2 }, { "price": 520, "fuel": 4.4 } ] },
+    { "id": "prop", "name": "Pencil propeller", "mode": "once", "verb": "Unwind", "blurb": "A wound-up rubber band turns a card propeller. A gentle pull that lasts.",
+      "mass": 1.8, "spent": 1.8, "force": 0.019, "drag": 0.003, "fade": 0.45,
+      "levels": [ { "price": 220, "fuel": 7 }, { "price": 380, "fuel": 11 }, { "price": 680, "fuel": 16 } ] },
+    { "id": "duster", "name": "Air duster", "mode": "hold", "verb": "Spray", "blurb": "The little can for cleaning keyboards. Hold to spray, let go to save some.",
+      "mass": 4.0, "spent": 2.6, "force": 0.075, "drag": 0.003,
+      "levels": [ { "price": 400, "fuel": 2.6 }, { "price": 640, "fuel": 4 }, { "price": 950, "fuel": 6 } ] },
+    { "id": "fizz", "name": "Fizzy rocket", "mode": "once", "verb": "Pop", "blurb": "A fizzy tablet, a drop of water and a film canister. One huge blast. Use stiff paper.",
+      "mass": 3.2, "spent": 1.6, "force": 0.3, "drag": 0.003,
+      "levels": [ { "price": 560, "fuel": 0.5 }, { "price": 840, "fuel": 0.75 }, { "price": 1250, "fuel": 1.05 } ] }
+  ],
+  "base": { "sharp": 0.55, "rub": 1, "folds": 8, "wear": 1 }
+}

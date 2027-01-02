@@ -1,0 +1,185 @@
+[
+  {
+    "id": "classroom",
+    "name": "The classroom",
+    "goal": 80,
+    "rate": 1.0,
+    "seed": 11,
+    "start": 3.4,
+    "ceiling": 14,
+    "unlock": null,
+    "blurb": "Still air, warm radiators and a ceiling fan. Reach the far window at 80 m.",
+    "goalName": "the open window",
+    "wind": {
+      "x": 0,
+      "gust": 0.15,
+      "gustLength": 20
+    },
+    "terrain": {
+      "kind": "flat"
+    },
+    "chunk": 24,
+    "spawn": [
+      {
+        "kind": "desk",
+        "per": 1.5,
+        "gap": 7
+      },
+      {
+        "kind": "books",
+        "per": 0.5
+      },
+      {
+        "kind": "globe",
+        "per": 0.35
+      },
+      {
+        "kind": "planet",
+        "per": 0.8
+      },
+      {
+        "kind": "radiator",
+        "per": 0.7,
+        "lift": 4.2,
+        "width": 2.6,
+        "top": 11
+      },
+      {
+        "kind": "fan",
+        "per": 0.3,
+        "lift": -2.8,
+        "width": 3,
+        "top": 13
+      },
+      {
+        "kind": "paperball",
+        "per": 0.4
+      },
+      {
+        "kind": "stars",
+        "per": 1.1
+      }
+    ]
+  },
+  {
+    "id": "park",
+    "name": "The park",
+    "goal": 250,
+    "rate": 1.4,
+    "seed": 27,
+    "start": 6,
+    "ceiling": null,
+    "unlock": "classroom",
+    "blurb": "A light breeze behind you and warm lawns to ride. Mind the trees and kites. The bandstand is at 250 m.",
+    "goalName": "the bandstand",
+    "wind": {
+      "x": 0.9,
+      "gust": 0.9,
+      "gustLength": 34
+    },
+    "terrain": {
+      "kind": "rolling",
+      "height": 1.2,
+      "length": 46
+    },
+    "chunk": 34,
+    "spawn": [
+      {
+        "kind": "tree",
+        "per": 1.2,
+        "gap": 9
+      },
+      {
+        "kind": "lamp",
+        "per": 0.4
+      },
+      {
+        "kind": "bench",
+        "per": 0.4
+      },
+      {
+        "kind": "kite",
+        "per": 0.5
+      },
+      {
+        "kind": "crane",
+        "per": 0.5
+      },
+      {
+        "kind": "lawn",
+        "per": 0.75,
+        "lift": 4.6,
+        "width": 4.2,
+        "top": 26
+      },
+      {
+        "kind": "pond",
+        "per": 0.25,
+        "lift": -2,
+        "width": 6,
+        "top": 12
+      },
+      {
+        "kind": "stars",
+        "per": 1.1
+      }
+    ]
+  },
+  {
+    "id": "mountain",
+    "name": "The mountain",
+    "goal": 700,
+    "rate": 2.0,
+    "seed": 42,
+    "start": 46,
+    "ceiling": null,
+    "unlock": "park",
+    "blurb": "Strong wind off the ridges. Slopes facing the wind lift you, the far side pulls you down. The hut is at 700 m.",
+    "goalName": "the mountain hut",
+    "wind": {
+      "x": 2.2,
+      "gust": 1.9,
+      "gustLength": 48
+    },
+    "terrain": {
+      "kind": "ridges",
+      "height": 15,
+      "length": 120,
+      "cliff": 42,
+      "slope": 0.0
+    },
+    "chunk": 48,
+    "spawn": [
+      {
+        "kind": "pine",
+        "per": 2.2,
+        "gap": 7
+      },
+      {
+        "kind": "eagle",
+        "per": 0.55
+      },
+      {
+        "kind": "raincloud",
+        "per": 0.4,
+        "lift": -1.6,
+        "width": 6
+      },
+      {
+        "kind": "cablecar",
+        "per": 0.35
+      },
+      {
+        "kind": "updraft",
+        "per": 0.8,
+        "lift": 5.2,
+        "width": 5,
+        "top": 40
+      },
+      {
+        "kind": "stars",
+        "per": 1.2
+      }
+    ]
+  }
+]
