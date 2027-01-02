@@ -148,7 +148,7 @@ body[data-view=game-dev] .btn-red{order:-1;font-size:1.125rem;padding:0 2rem;min
     <div class="under stroke-red rough" aria-hidden="true"></div>
     <p class="statement" data-v="game-dev">I make games in Unreal and Unity, from the code underneath to the art on top. I also playtest other studios' games before they ship.</p>
     <p class="statement" data-v="software-dev">I build and test software, and make my own games in Unreal and Unity.</p>
-    <div class="ctas"><a class="btn-ink" href="#work" data-go="work">See my work</a><a class="btn-red" data-v="game-dev" href="https://koji47.github.io/paperplanez/">▶ Play PaperPlanez</a><a class="btn-line stroke-red" href="#contact" data-go="contact">Get in touch</a></div>
+    <div class="ctas"><a class="btn-ink" href="#work" data-go="work">See my work</a><a class="btn-red" data-v="game-dev" href="https://koji47.github.io/learn-to-fold/">▶ Play Learn to Fold</a><a class="btn-line stroke-red" href="#contact" data-go="contact">Get in touch</a></div>
   </div>
   <div class="stage">
     <svg class="scape" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -194,7 +194,7 @@ body[data-view=game-dev] [data-v=game-dev],body[data-view=software-dev] [data-v=
 .reveal .chip{font-size:.9em;padding:0 .1em .08em;background-position:0 95%;background-size:100% .28em}
 @media(prefers-reduced-motion:reduce){.hello{height:auto}.hello .pin{position:static;height:auto;padding:6rem 0}.reveal .w{opacity:1}}
 </style>
-<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, <a href="https://koji47.github.io/shinobi-showdown/">Shinobi Showdown</a>, <a href="https://koji47.github.io/out-of-hand/">Out of Hand</a>, <a href="https://koji47.github.io/ninjutsu-survivor/">Ninjutsu Survivor</a>, <a href="https://koji47.github.io/paperplanez/">PaperPlanez</a> or <a href="https://koji47.github.io/gone-to-pieces/">Gone to Pieces</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
+<noscript><div class="wrap" style="padding-block:3rem"><p>This site needs JavaScript to show my projects. You can <a href="https://koji47.github.io/overkill/">play Overkill</a>, <a href="https://koji47.github.io/shinobi-showdown/">Shinobi Showdown</a>, <a href="https://koji47.github.io/out-of-hand/">Out of Hand</a>, <a href="https://koji47.github.io/ninjutsu-survivor/">Ninjutsu Survivor</a>, <a href="https://koji47.github.io/learn-to-fold/">Learn to Fold</a> or <a href="https://koji47.github.io/gone-to-pieces/">Gone to Pieces</a>, see <a href="https://github.com/Koji47">my GitHub</a>, or email me at <a href="mailto:chulong@hotmail.co.uk">chulong@hotmail.co.uk</a>.</p></div></noscript>
 <section class="hello" id="hello" aria-label="Hello">
   <div class="pin"><div class="wrap"><p class="reveal" id="reveal"></p></div></div>
 </section>
@@ -467,14 +467,14 @@ const TIMELINE = [
    panel: the picture on the game's panel, which part of its width to keep in view, and how far to zoom in (to crop a HUD off the top).
    image: path to a screenshot or render, e.g. "images/temple.jpg" (works once you host the site yourself). */
 const GAMES = [
-  {title:"PaperPlanez", panel:["img/paperplanez-park.webp","39%", 1.3], status:"current", year:"2027", engine:"three.js",
+  {title:"Learn to Fold", panel:["img/learntofold-park.webp","39%", 1.3], status:"current", year:"2027", engine:"three.js",
    genre:"Paper plane flyer", platform:"Browser, on computer or phone", role:"Game design and direction", team:"Solo project", length:"Playable prototype",
    desc:"A distance game where you fold your own paper plane, and the shape you fold decides how it flies. Drag a corner over, rub the crease sharp, then angle the wings. The game reads the finished shape for lift, drag, balance and drift, and tells you in plain words why it flies that way. Throw it through a classroom, a park and a mountain made of cut paper, and spend what you earn on better paper, new folds and boosters made from desk junk, like a balloon or a fizzy rocket. There are ten recipes to learn, and each one works with a real sheet of A4. If you'd rather just fly, one button folds the whole plane for you. You can play it right now in your browser, on a computer or a phone. I used Claude as my coding tool, while I directed the design.",
    swDesc:"A paper plane game where the flight stats are worked out from the geometry you fold, not picked from a list of parts. Folding, flight and money run without a browser, so they're tested in Node. It's plain JavaScript and three.js, with no framework and no build step. I used Claude as my coding tool, while I directed the design.",
    built:["A plane is saved as its list of folds, never as a mesh. The 3D model, the stats, undo and the replay are all worked out from that list.","Lift comes from wing area and shape, drag from layers and loose creases, and balance from where the folded weight sits. Uneven wings make it drift.","The Recommended button test-flies wing settings with the real flight model and keeps the ones that go farthest.","38 tests cover the folding, stats, flight and shop. One checks that every step of every recipe can be folded by hand, in order.","All the art, sound and music is made in code, with no image, model or audio files."],
    swOrder:1,
-   tags:["JavaScript","three.js","Computational geometry","Flight physics","Game design","UI design","Automated tests"], jam:"", play:"https://koji47.github.io/paperplanez/", playLabel:"Play in browser", trailer:"", code:"", image:"img/paperplanez-clip.webp",
-   gallery:[["vid/paperplanez.mp4","One button folds a Nakamura lock, sped up here, then it flies with a balloon and a fizzy rocket","img/paperplanez-clip.webp"],["img/paperplanez-fold.webp","The folding desk: follow a recipe, or drag any corner you like"],["img/paperplanez-card.webp","The plane's card explains what its shape does in the air"],["img/paperplanez-park.webp","The park, with rising air to catch and trees to miss"],["img/paperplanez-classroom.webp","Closing in on the 80 m goal in the classroom"],["img/paperplanez-mountain.webp","Firing a fizzy rocket over the mountain"],["img/paperplanez-report.webp","Every flight ends with what helped and what held it back"],["img/paperplanez-shop.webp","The shop sells recipes, and you learn to fold each one yourself"],["img/paperplanez-menu.webp","The main menu"]]},
+   tags:["JavaScript","three.js","Computational geometry","Flight physics","Game design","UI design","Automated tests"], jam:"", play:"https://koji47.github.io/learn-to-fold/", playLabel:"Play in browser", trailer:"", code:"", image:"img/learntofold-clip.webp",
+   gallery:[["vid/learntofold.mp4","One button folds a Nakamura lock, sped up here, then it flies with a balloon and a fizzy rocket","img/learntofold-clip.webp"],["img/learntofold-fold.webp","The folding desk: follow a recipe, or drag any corner you like"],["img/learntofold-card.webp","The plane's card explains what its shape does in the air"],["img/learntofold-park.webp","The park, with rising air to catch and trees to miss"],["img/learntofold-classroom.webp","Closing in on the 80 m goal in the classroom"],["img/learntofold-mountain.webp","Firing a fizzy rocket over the mountain"],["img/learntofold-report.webp","Every flight ends with what helped and what held it back"],["img/learntofold-shop.webp","The shop sells recipes, and you learn to fold each one yourself"],["img/learntofold-menu.webp","The main menu"]]},
   {title:"Ninjutsu Survivor", panel:["img/ninjutsu-title.webp","73%"], status:"current", year:"2026", engine:"JavaScript + WebGL",
    genre:"Roguelike survivor", platform:"Browser, on computer or phone", role:"Game design and art direction", team:"Solo project", length:"Playable prototype",
    desc:"A roguelike survivor where you mix the five elements into ninjutsu and hold off a night parade of demons. Your jutsu cast themselves, so you steer, choose upgrades and decide what to mix. Fire, water, wind, earth and lightning combine into twenty stronger jutsu, and the strongest take on an ultimate form, like riding a dragon through the crowd. Merge two of those and you get both at once. Seal demon gates, take trophies from captains, and last ten minutes to face the Oni King. You can play it right now in your browser, on a computer or a phone. I used Claude as my coding tool, while I directed the design and the ink wash look.",
@@ -853,8 +853,10 @@ document.addEventListener("touchend", e => {
 }, {passive: true});
 
 /* ---------- views ---------- */
+/* old names of games, so links shared before a rename still open the right one */
+const RENAMED = {paperplanez: "learn-to-fold"};
 const applyView = () => {
-  const parts = location.hash.slice(1).split("/"), game = parts.find(h => GAMES.some(g => g.status === "current" && slug(g) === h));
+  const parts = location.hash.slice(1).split("/").map(h => RENAMED[h] || h), game = parts.find(h => GAMES.some(g => g.status === "current" && slug(g) === h));
   const asked = parts.find(h => h === "game-dev" || h === "software-dev"); if (asked) view = asked;
   if (game) openGame = game;
   document.body.dataset.view = view;
