@@ -488,12 +488,12 @@ const GAMES = [
    gallery:[["vid/overkill.mp4","Real gameplay from the browser version, HUD hidden","img/overkill-clip.webp"],["img/overkill-robots.webp","Scrapyard robots closing in on a six-barrelled Scattergun"],["img/overkill-wheel.webp","A 24-part Longshot build on the way to the big wheel"],["img/overkill-tunnel.webp","The scrapyard, with the exit lift marked by a beam of light"],["img/overkill-boardwalk.webp","Scrap stacks and raised walkways under the wheel"],["img/overkill-workshop.webp","The title screen, with your starting gun on the workshop bench"]]},
   {title:"Shinobi Showdown", panel:["img/shinobi-menu.webp","74%"], status:"current", year:"2026", engine:"Unity 6",
    genre:"Anime auto battler", platform:"PC, with a browser version", role:"Design, programming and art direction", team:"Solo project", length:"Playable prototype",
-   desc:"An anime auto battler where you draft the team and they do the fighting. Hire heroes from a shop, merge copies to level them up, and place them in three lines so the tough ones shield the fragile ones. Pick one item a day and stack them on your favourites. Save gold and hold your nerve, and late in a run a legend like Sun Wukong or Miyamoto Musashi might turn up. Every third day brings an event: hunt a boss, fight a duel, or gamble on haunted lanterns. There are 32 heroes, a daily twist mode and a ranked mode. You can play it right now in your browser, on a computer or a phone. The character art is made with AI image tools, which I direct, clean up and fit to the game.",
+   desc:"An anime auto battler where you draft the team and they do the fighting. Join a faction on your first day, pick a free hero or two each day, and merge copies to make them stronger. Place them in three lines so the tough ones shield the fragile ones, and spend your gold on items that stack. There are 46 heroes in seven factions, and each faction plays by its own rule: the Swordkin borrow strikes from whoever stands behind them, the Gifted learn as they fight, and the pirates steal your rival's items. Stay loyal to a faction and its legend turns up to join you. Every run ends with one of five final bosses, like Ryujin, whose waves keep swapping your front line with the one behind it. You can play it right now in your browser, on a computer or a phone. The character art is made with AI image tools, which I direct, clean up and fit to the game.",
    swDesc:"An auto battler built around a rules engine I can test without opening Unity. The rules are plain C#, the Unity side only draws them, and a browser version is generated from the same code. The character art is made with AI image tools.",
-   built:["Combat, the shop, events and the run loop are plain C# with no Unity code in them. The project settings enforce it.","A seeded random generator and a fixed tick mean the same seed always gives the same fight. The viewer plays back a log of what happened, so it can never change a result.","A Roslyn-based converter turns the C# into JavaScript for the browser version. 300 scripted runs check that both versions agree on every fight.","I balance with simulations: thousands of generated fights per hero and 1,500 full runs, so price, rarity and strength line up.","81 Edit Mode tests cover the rules."],
+   built:["Combat, the shop, events and the run loop are plain C# with no Unity code in them. The project settings enforce it.","A seeded random generator and a fixed tick mean the same seed always gives the same fight. The viewer plays back a log of what happened, so it can never change a result.","A Roslyn-based converter turns the C# into JavaScript for the browser version. Scripted runs check that both versions agree on every fight.","I balance with simulations: thousands of generated fights for each hero, and full runs played by a bot, so rarity and strength line up and no faction falls behind.","The team you field each day is saved and comes back in later runs as a rival, so you end up fighting your own past drafts.","99 Edit Mode tests cover the rules."],
    swOrder:3,
    tags:["Unity","C#","Deterministic simulation","Balance simulation","Edit Mode tests","Roslyn","HTML Canvas","Game design"], jam:"", play:"https://koji47.github.io/shinobi-showdown/", playLabel:"Play in browser", trailer:"", code:"", image:"img/shinobi-clip.webp",
-   gallery:[["vid/shinobi.mp4","A boss hunt: three legends and their team against Shuten, the oni king","img/shinobi-clip.webp"],["img/shinobi-menu.webp","The main menu"],["img/shinobi-boss.webp","Orochi, the eight-headed serpent, is one of six bosses"],["img/shinobi-battle.webp","A late fight, with Halofang powering up mid-battle"],["img/shinobi-log.webp","The battle log shows who dealt the most damage and who took it"],["img/shinobi-shop.webp","The shop late in a run, with two Mythical heroes for sale"],["img/shinobi-bosshunt.webp","Boss hunt: harder bosses pay better, and losing costs no life"],["img/shinobi-lanterns.webp","Ghost lanterns: keep lighting for bigger prizes, or take what you have"]]},
+   gallery:[["vid/shinobi.mp4","A close one: Hushfall’s team against Dreadmast’s crew, from first hit to last","img/shinobi-clip.webp"],["img/shinobi-menu.webp","The main menu"],["img/shinobi-faction.webp","Day one: pick the faction that will back you for the run"],["img/shinobi-shop.webp","The shop late in a run. Heroes are free picks, and gold buys items"],["img/shinobi-battle.webp","Two full teams mid-fight, with burn, poison and chill stacked up"],["img/shinobi-legend.webp","Keep picking one faction and its legend joins you"],["img/shinobi-finalboss.webp","Ryujin, one of five final bosses, tells you how to beat him before you fight"],["img/shinobi-roster.webp","The wiki, showing the Rare heroes. There are 46 heroes in all"],["img/shinobi-log.webp","The battle log shows who dealt the most damage and who took it"]]},
   {title:"Out of Hand", panel:["img/outofhand-clip.webp","50%"], status:"current", year:"2026", engine:"three.js",
    genre:"Hand-game roguelike", platform:"Browser, on computer or phone", role:"Game design and direction", team:"Solo project", length:"Early prototype",
    desc:"A dark roguelike built on chopsticks, the finger-counting game I played at school. Strike a hand to add your fingers to it, and at five it's out. Down here they play it for real fingers. Every finger you hold up wakes the ring on it, and rings stack, so the closer a hand is to going out, the harder it hits. Charms change how you play for a whole run, and riskier tables bend the rules for both sides. In a tight spot, give up a finger for good to put one of their hands out. You might meet any of seven guests, and you can trade hands with the ones you beat. You can play it right now in your browser, on a computer or a phone. I used Claude as my coding tool, while I directed the design and playtested each change.",
@@ -663,32 +663,6 @@ const gameCover = (title, isCur) => {
       <path d="M40 -38 l6 -6 l2 8 l6 2 l-8 3 l-2 7 l-3 -7 l-7 -1z" fill="#141416"/>
     </g>`;
     for (let k = 0; k < 9; k++) t += `<circle cx="${140 + r()*40}" cy="${155 + r()*25}" r="${1 + r()*3}" fill="#141416" opacity=".8"/>`;
-    return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${t}</svg>`;
-  }
-  if (/diorama/i.test(title)) {
-    const cols = ["var(--blue)","var(--pink)","var(--blue)","var(--pink)","var(--blue)","var(--pink)"];
-    const tone = [1,.55,.55,1,1,.55];
-    let t = `<ellipse cx="200" cy="200" rx="170" ry="14" fill="var(--ink)" opacity=".12"/>`;
-    const cells = [];
-    for (let rr = 0; rr < 2; rr++) for (let c = 0; c < 3; c++) cells.push([c, rr]);
-    cells.sort((a,b) => (a[0]+a[1]) - (b[0]+b[1]));
-    cells.forEach(([c, rr]) => {
-      const i = rr*3 + c, cx = 200 + (c - rr)*58 - 30, cy = 92 + (c + rr)*32, w = 58, hh = 32, d = 18;
-      const col = cols[i], op = tone[i];
-      t += `<path d="M${cx-w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx-w} ${cy+d}Z" fill="${col}" opacity="${op}" />`;
-      t += `<path d="M${cx-w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx-w} ${cy+d}Z" fill="var(--ink)" opacity=".28"/>`;
-      t += `<path d="M${cx+w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx+w} ${cy+d}Z" fill="${col}" opacity="${op}"/>`;
-      t += `<path d="M${cx+w} ${cy} L${cx} ${cy+hh} L${cx} ${cy+hh+d} L${cx+w} ${cy+d}Z" fill="var(--ink)" opacity=".12"/>`;
-      t += `<path d="M${cx} ${cy-hh} L${cx+w} ${cy} L${cx} ${cy+hh} L${cx-w} ${cy}Z" fill="${col}" opacity="${op}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
-      if (i === 1 || i === 3) t += `<path d="M${cx-14} ${cy-2} l7 -22 l7 22z M${cx+4} ${cy+4} l6 -18 l6 18z" fill="var(--ink)" opacity=".55"/>`;
-      if (i === 0 || i === 4) t += `<ellipse cx="${cx+16}" cy="${cy+6}" rx="14" ry="6" fill="#fff" opacity=".55"/>`;
-      const by = cy - 4, bx = cx - 4, rr2 = 13 + (i % 3) * 2;
-      t += `<ellipse cx="${bx}" cy="${by+rr2*.75}" rx="${rr2*.9}" ry="4" fill="var(--ink)" opacity=".25"/>`;
-      t += `<circle cx="${bx}" cy="${by}" r="${rr2}" fill="${i%2 ? "var(--blue)" : "var(--pink)"}" stroke="var(--ink)" stroke-width="2.5"/>`;
-      t += `<path d="M${bx-rr2*.7} ${by-rr2*.6} l-4 -9 l9 5z M${bx+rr2*.7} ${by-rr2*.6} l4 -9 l-9 5z" fill="var(--ink)"/>`;
-      t += `<circle cx="${bx-4}" cy="${by-2}" r="2.4" fill="var(--ink)"/><circle cx="${bx+4}" cy="${by-2}" r="2.4" fill="var(--ink)"/>`;
-    });
-    t += `<path d="M300 38 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2z" fill="var(--pink)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
     return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${t}</svg>`;
   }
   if (/greek|temple|myth/i.test(title)) {
