@@ -93,6 +93,7 @@ function frame(now){
 // ---- touch: tap to press, two fingers to zoom, drag to look around while zoomed ----
 const fingers=new Map();let from=null,mode='';
 const send=(type,p)=>{ev.screen=p;gui(type);dirty=1};
+for(const n of['pointerdown','pointermove'])canvas.addEventListener(n,e=>{InkUi.Touch=e.pointerType!='mouse'});   // the shop asks a finger to press twice, and a mouse once
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();try{canvas.setPointerCapture(e.pointerId)}catch{}wake=performance.now()+700;fingers.set(e.pointerId,flat(e));
  if(fingers.size==1){from=flat(e);mode='tap';U.press=real(from);U.GUIUtility.hotControl=-1;send(0,U.press)}
  else if(fingers.size==2){drop();mode='zoom'}});
@@ -111,7 +112,7 @@ canvas.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!fingers.si
 canvas.addEventListener('wheel',e=>{e.preventDefault();ev.delta=new U.Vector2(0,Math.max(-12,Math.min(12,e.deltaY/(e.deltaMode?1:33))));send(6,real(flat(e)))},{passive:false});
 
 // ---- saving: a run is its seed plus every choice made, so it can be played back to the same point ----
-const KEY='ss_run',ACTS=['BuyCreature','SellUnit','Swap','ToggleShopLock','Reroll','UseShopItem','TakeReward','EndDay','ChooseEvent','LearnGift','SeeFinalBoss'];
+const KEY='ss_run',ACTS=['PickHero','SellUnit','Swap','JoinFaction','StayWithFaction','Reroll','BuyItem','TakeReward','EndDay','ChooseEvent','LearnGift','SeeFinalBoss','CallFaction'];
 let save=null,quiet=false;
 ACTS.forEach((n,i)=>{const f=RunState.prototype[n];RunState.prototype[n]=function(...a){const r=f.apply(this,a);if(!quiet&&save&&this===shop.run&&(r==null||r.Ok!==false)){save.acts.push([i,...a]);keep()}return r}});
 const keep=()=>store.set(KEY,shop.run&&shop.run.Status==0?JSON.stringify(save):'');
