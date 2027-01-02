@@ -1,0 +1,1085 @@
+[
+ {
+  "id": "dart",
+  "name": "Classic dart",
+  "level": "First fold",
+  "blurb": "The one everybody knows. Narrow, quick and forgiving.",
+  "wings": {
+   "taper": 0,
+   "depth": 2.6,
+   "angle": 10
+  },
+  "steps": [
+   {
+    "from": [
+     10.5,
+     -4
+    ],
+    "to": [
+     -10.5,
+     -4
+    ],
+    "dir": "v",
+    "text": "Fold the sheet in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Now open it again. The crease stays, and it is your guide."
+   },
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner down to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Now the top right corner, so the two edges meet."
+   },
+   {
+    "from": [
+     -10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Fold the left slanted edge in to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "And the right one to match. That is a proper nose."
+   }
+  ],
+  "layers": 4,
+  "reward": 40
+ },
+ {
+  "id": "glider",
+  "name": "Broad glider",
+  "level": "Easy",
+  "blurb": "Wide wings and a rolled nose. Throw it gently and it floats a long way.",
+  "wings": {
+   "taper": 0,
+   "depth": 1.8,
+   "angle": 8
+  },
+  "steps": [
+   {
+    "do": "turn",
+    "text": "Turn the sheet sideways. Wide paper makes wide wings."
+   },
+   {
+    "from": [
+     0,
+     10.5
+    ],
+    "to": [
+     0,
+     0.5
+    ],
+    "dir": "v",
+    "text": "Fold the top edge down a hand's width."
+   },
+   {
+    "from": [
+     0,
+     5.5
+    ],
+    "to": [
+     0,
+     0.5
+    ],
+    "dir": "v",
+    "text": "Roll it again, down to the loose edge."
+   },
+   {
+    "from": [
+     0,
+     3
+    ],
+    "to": [
+     0,
+     -2
+    ],
+    "dir": "v",
+    "text": "And again. All that paper is weight for the nose."
+   },
+   {
+    "from": [
+     0,
+     0.5
+    ],
+    "to": [
+     0,
+     -4.5
+    ],
+    "dir": "v",
+    "text": "One last roll. The nose is now thick and stiff."
+   }
+  ],
+  "layers": 6,
+  "reward": 40
+ },
+ {
+  "id": "snub",
+  "name": "Snub nose",
+  "level": "Tricky",
+  "blurb": "A locked, blunt nose that shrugs off knocks. Flies level and true.",
+  "wings": {
+   "taper": 0,
+   "depth": 2,
+   "angle": 9
+  },
+  "steps": [
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner to the centre."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Then the top right corner."
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold the whole point straight down, like an envelope."
+   },
+   {
+    "from": [
+     -10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Bring the new left corner to the centre."
+   },
+   {
+    "from": [
+     10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "And the right one. The point peeks out below."
+   }
+  ],
+  "layers": 6,
+  "reward": 40
+ },
+ {
+  "id": "bulldog",
+  "name": "Bulldog dart",
+  "level": "Easy",
+  "blurb": "A dart with its nose tucked in. Short, tough and hard to upset.",
+  "price": 60,
+  "wings": {
+   "taper": 2,
+   "depth": 1.8,
+   "angle": 10
+  },
+  "steps": [
+   {
+    "from": [
+     10.5,
+     -4
+    ],
+    "to": [
+     -10.5,
+     -4
+    ],
+    "dir": "v",
+    "text": "Fold the sheet in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Now open it again. The crease stays, and it is your guide."
+   },
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner down to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Then the top right corner."
+   },
+   {
+    "do": "flip",
+    "text": "Turn the whole sheet over, like a page. The flaps are now underneath.",
+    "learn": "Folding on both sides"
+   },
+   {
+    "from": [
+     -10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Fold the left slanted edge in to the centre line. The hidden flap comes with it."
+   },
+   {
+    "from": [
+     10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Match it on the right."
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     0
+    ],
+    "dir": "v",
+    "text": "Fold the sharp point down to where the two flaps meet. That is the bulldog nose.",
+    "learn": "A blunt nose"
+   }
+  ],
+  "layers": 8,
+  "reward": 40
+ },
+ {
+  "id": "nakamura",
+  "name": "Nakamura lock",
+  "level": "Medium",
+  "blurb": "A famous all-rounder. One small triangle locks every layer in place.",
+  "price": 130,
+  "wings": {
+   "taper": 2,
+   "depth": 1.6,
+   "angle": 9
+  },
+  "steps": [
+   {
+    "from": [
+     10.5,
+     -4
+    ],
+    "to": [
+     -10.5,
+     -4
+    ],
+    "dir": "v",
+    "text": "Fold the sheet in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Now open it again. The crease stays, and it is your guide."
+   },
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner down to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Then the top right corner."
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     -12.35
+    ],
+    "dir": "v",
+    "text": "Fold the whole point down. Stop about 2.5 cm short of the bottom edge."
+   },
+   {
+    "from": [
+     -10.5,
+     1.25
+    ],
+    "to": [
+     0,
+     -9.25
+    ],
+    "dir": "v",
+    "text": "Fold the top left corner to the centre. Leave the small point showing below it."
+   },
+   {
+    "from": [
+     10.5,
+     1.25
+    ],
+    "to": [
+     0,
+     -9.25
+    ],
+    "dir": "v",
+    "text": "Then the right corner, so the two meet above that small point."
+   },
+   {
+    "from": [
+     0,
+     -12.35
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold only the small point up, over both flaps. It holds them shut.",
+    "pick": [
+     0,
+     -11.549999999999999
+    ],
+    "learn": "The lock fold"
+   },
+   {
+    "do": "flip",
+    "text": "Turn it over, so the lock ends up on the outside of the body."
+   }
+  ],
+  "layers": 8,
+  "reward": 70
+ },
+ {
+  "id": "roller",
+  "name": "Rolled delta",
+  "level": "Medium",
+  "blurb": "Roll the nose, then sweep the wings. Heavy at the front and very steady.",
+  "price": 200,
+  "wings": {
+   "taper": 2,
+   "depth": 1.6,
+   "angle": 9
+  },
+  "steps": [
+   {
+    "from": [
+     10.5,
+     -4
+    ],
+    "to": [
+     -10.5,
+     -4
+    ],
+    "dir": "v",
+    "text": "Fold the sheet in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Now open it again. The crease stays, and it is your guide."
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     6.85
+    ],
+    "dir": "v",
+    "text": "Fold the top edge down about 4 cm."
+   },
+   {
+    "from": [
+     0,
+     10.85
+    ],
+    "to": [
+     0,
+     2.85
+    ],
+    "dir": "v",
+    "text": "Roll that strip over once more, keeping it tight.",
+    "learn": "A rolled nose"
+   },
+   {
+    "from": [
+     0,
+     6.85
+    ],
+    "to": [
+     0,
+     -1.15
+    ],
+    "dir": "v",
+    "text": "And a third time. Press it very flat."
+   },
+   {
+    "do": "flip",
+    "text": "Turn the sheet over. The roll goes underneath."
+   },
+   {
+    "from": [
+     -10.5,
+     2.85
+    ],
+    "to": [
+     0,
+     -7.65
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner to the centre line. It is thick, so go slowly."
+   },
+   {
+    "from": [
+     10.5,
+     2.85
+    ],
+    "to": [
+     0,
+     -7.65
+    ],
+    "dir": "v",
+    "text": "Then the right corner. Two swept wings."
+   }
+  ],
+  "layers": 8,
+  "reward": 100
+ },
+ {
+  "id": "canard",
+  "name": "Canard dart",
+  "level": "Hard",
+  "blurb": "Small front wings grow out of the nose. Fast, and it holds its line.",
+  "price": 320,
+  "wings": {
+   "taper": 4,
+   "depth": 1.6,
+   "angle": 9
+  },
+  "steps": [
+   {
+    "from": [
+     10.5,
+     -4
+    ],
+    "to": [
+     -10.5,
+     -4
+    ],
+    "dir": "v",
+    "text": "Fold the sheet in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Now open it again. The crease stays, and it is your guide."
+   },
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner down to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Then the top right corner."
+   },
+   {
+    "from": [
+     -10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Fold the left slanted edge in to the centre crease."
+   },
+   {
+    "from": [
+     10.5,
+     4.35
+    ],
+    "to": [
+     0,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "And the right one to match."
+   },
+   {
+    "from": [
+     0,
+     0.0008
+    ],
+    "to": [
+     -7.4246,
+     1.9902
+    ],
+    "dir": "v",
+    "text": "Take the tip of the left flap and fold only that flap back out, past the edge.",
+    "pick": [
+     -0.5,
+     0.9
+    ],
+    "learn": "Folding a flap back out"
+   },
+   {
+    "from": [
+     0,
+     0.0008
+    ],
+    "to": [
+     7.4246,
+     1.9902
+    ],
+    "dir": "v",
+    "text": "Do the same on the right. Those are the canards.",
+    "pick": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     7.85
+    ],
+    "dir": "v",
+    "text": "Fold the tip of the nose down about 3.5 cm, over the canards."
+   }
+  ],
+  "layers": 12,
+  "reward": 160
+ },
+ {
+  "id": "hammer",
+  "name": "Hammer",
+  "level": "Expert",
+  "blurb": "Crease first, fold later. A wide wing behind a solid hammer head.",
+  "price": 540,
+  "wings": {
+   "taper": 2,
+   "depth": 1.4,
+   "angle": 8
+  },
+  "steps": [
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     10.5,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold the top left corner across to the right edge.",
+    "undo": true,
+    "after": "Open it. You only need the crease.",
+    "learn": "Creasing first, folding later"
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     -10.5,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold the top right corner across to the left edge.",
+    "undo": true,
+    "after": "Open it again. The creases make an X."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     4.3492,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Fold the top edge down so it lies along the crease that starts at the top left."
+   },
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     -4.3492,
+     0.0008
+    ],
+    "dir": "v",
+    "text": "Do the same from the left. The two edges cross."
+   },
+   {
+    "from": [
+     0,
+     10.5008
+    ],
+    "to": [
+     0,
+     -14.85
+    ],
+    "dir": "v",
+    "text": "Fold the top point straight down to the bottom edge."
+   },
+   {
+    "from": [
+     -10.5,
+     -2.1746
+    ],
+    "to": [
+     0,
+     -12.6746
+    ],
+    "dir": "v",
+    "text": "Fold the top left corner to the centre line.",
+    "undo": true,
+    "after": "Open it. That crease is the edge of the wing."
+   },
+   {
+    "from": [
+     10.5,
+     -2.1746
+    ],
+    "to": [
+     0,
+     -12.6746
+    ],
+    "dir": "v",
+    "text": "Fold the top right corner to the centre line.",
+    "undo": true,
+    "after": "Open that one too."
+   },
+   {
+    "from": [
+     0,
+     -14.85
+    ],
+    "to": [
+     0,
+     -7.4249
+    ],
+    "dir": "v",
+    "text": "Fold only the bottom point up. Crease it where the flap meets the two slanted creases.",
+    "pick": [
+     0,
+     -14.25
+    ],
+    "learn": "A pleat"
+   },
+   {
+    "from": [
+     -10.5,
+     -2.1746
+    ],
+    "to": [
+     -7.4246,
+     -9.5992
+    ],
+    "dir": "v",
+    "text": "Fold the top left edge down onto its slanted crease."
+   },
+   {
+    "from": [
+     -10.5,
+     -6.5239
+    ],
+    "to": [
+     -4.3492,
+     -12.6746
+    ],
+    "dir": "v",
+    "text": "Fold along that slanted crease again, so the left side is two folds thick."
+   },
+   {
+    "from": [
+     10.5,
+     -2.1746
+    ],
+    "to": [
+     7.4246,
+     -9.5992
+    ],
+    "dir": "v",
+    "text": "Now the top right edge, down onto its crease."
+   },
+   {
+    "from": [
+     10.5,
+     -6.5239
+    ],
+    "to": [
+     4.3492,
+     -12.6746
+    ],
+    "dir": "v",
+    "text": "And over again along the right crease."
+   },
+   {
+    "do": "flip",
+    "text": "Turn it over, so the thick side is on the outside of the body."
+   }
+  ],
+  "layers": 15,
+  "reward": 270
+ },
+ {
+  "id": "albatross",
+  "name": "Albatross",
+  "level": "Hard",
+  "blurb": "The widest wings a sheet of A4 can make. Throw it softly and wait.",
+  "price": 420,
+  "wings": {
+   "taper": -4,
+   "depth": 1.6,
+   "angle": 8
+  },
+  "steps": [
+   {
+    "do": "turn",
+    "text": "Turn the sheet sideways."
+   },
+   {
+    "from": [
+     14.85,
+     -3
+    ],
+    "to": [
+     -14.85,
+     -3
+    ],
+    "dir": "v",
+    "text": "Fold it in half, right edge onto left edge.",
+    "undo": true,
+    "after": "Open it again. That is your centre line."
+   },
+   {
+    "from": [
+     -14.85,
+     10.5
+    ],
+    "to": [
+     0,
+     -4.35
+    ],
+    "dir": "v",
+    "text": "Bring the top left corner down to the centre crease."
+   },
+   {
+    "from": [
+     14.85,
+     10.5
+    ],
+    "to": [
+     0,
+     -4.35
+    ],
+    "dir": "v",
+    "text": "Then the top right corner."
+   },
+   {
+    "from": [
+     0,
+     10.5
+    ],
+    "to": [
+     0,
+     -9
+    ],
+    "dir": "v",
+    "text": "Fold the whole point down. Stop about 1.5 cm short of the bottom edge.",
+    "learn": "Measuring a fold"
+   },
+   {
+    "from": [
+     0,
+     -9
+    ],
+    "to": [
+     0,
+     0.55
+    ],
+    "dir": "v",
+    "text": "Fold only the point back up, so its tip touches the top edge.",
+    "pick": [
+     0,
+     -8.4
+    ]
+   },
+   {
+    "from": [
+     0,
+     0.75
+    ],
+    "to": [
+     0,
+     -2.25
+    ],
+    "dir": "v",
+    "text": "Roll the top edge down by about 1.5 cm. It traps the tip.",
+    "learn": "A rolled lock"
+   },
+   {
+    "do": "flip",
+    "text": "Turn it over, so the smooth side is on top."
+   }
+  ],
+  "layers": 12,
+  "reward": 210
+ },
+ {
+  "id": "waterbomb",
+  "name": "Waterbomb glider",
+  "level": "Master",
+  "blurb": "Built on an origami classic, the waterbomb base: the whole sheet collapses into a triangle. Blunt and calm.",
+  "price": 700,
+  "wings": {
+   "taper": 2,
+   "depth": 1.6,
+   "angle": 8
+  },
+  "steps": [
+   {
+    "from": [
+     -10.5,
+     14.85
+    ],
+    "to": [
+     10.5,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold the top left corner across to the right edge.",
+    "undo": true,
+    "after": "Open it again."
+   },
+   {
+    "from": [
+     10.5,
+     14.85
+    ],
+    "to": [
+     -10.5,
+     -6.15
+    ],
+    "dir": "v",
+    "text": "Fold the top right corner across to the left edge.",
+    "undo": true,
+    "after": "Open it. You have an X."
+   },
+   {
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "dir": "m",
+    "text": "Fold the top edge away from you, behind the sheet. Crease through the middle of the X.",
+    "undo": true,
+    "after": "Open it. Three creases cross at one point.",
+    "learn": "A mountain fold"
+   },
+   {
+    "do": "collapse",
+    "text": "Draw the top edge down. The sides swing in by themselves and the sheet falls into a triangle.",
+    "p": [
+     0,
+     4.35
+    ],
+    "from": [
+     0,
+     14.85
+    ],
+    "to": [
+     0,
+     -6.15
+    ],
+    "learn": "The collapse"
+   },
+   {
+    "from": [
+     -10.5,
+     -6.15
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Lift only the front left corner and fold it up to the top point.",
+    "pick": [
+     -9.6,
+     -5.800000000000001
+    ]
+   },
+   {
+    "from": [
+     10.5,
+     -6.15
+    ],
+    "to": [
+     0,
+     4.35
+    ],
+    "dir": "v",
+    "text": "Then the front right corner. You have a diamond.",
+    "pick": [
+     9.6,
+     -5.800000000000001
+    ]
+   },
+   {
+    "from": [
+     -5.25,
+     -0.9
+    ],
+    "to": [
+     0,
+     1.2746
+    ],
+    "dir": "v",
+    "text": "Fold the lower left edge of the diamond to the centre line.",
+    "pick": [
+     -4.75,
+     -0.9000000000000004
+    ],
+    "learn": "A kite fold"
+   },
+   {
+    "from": [
+     5.25,
+     -0.9
+    ],
+    "to": [
+     0,
+     1.2746
+    ],
+    "dir": "v",
+    "text": "And the lower right edge. The diamond becomes a kite.",
+    "pick": [
+     4.75,
+     -0.9000000000000004
+    ]
+   },
+   {
+    "from": [
+     0,
+     4.35
+    ],
+    "to": [
+     0,
+     -0.65
+    ],
+    "dir": "v",
+    "text": "Fold the top point down over the kite. It pins all the layers."
+   },
+   {
+    "do": "flip",
+    "text": "Turn it over. The smooth side is the top of the wing."
+   }
+  ],
+  "layers": 16,
+  "reward": 350
+ }
+]

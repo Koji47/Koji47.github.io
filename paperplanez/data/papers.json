@@ -1,0 +1,14 @@
+[
+  { "id": "notebook", "name": "Notebook paper", "gsm": 75, "stiff": 1.0, "smooth": 1.0, "maxLayers": 16, "tough": 1.0, "price": 0, "refold": 0,
+    "blurb": "Torn from the back of a maths book. Free, and it folds well.", "front": "#fbfaf5", "back": "#eef2f4", "pattern": "ruled", "ink": "#7fa9d6" },
+  { "id": "newspaper", "name": "Newspaper", "gsm": 48, "stiff": 0.72, "smooth": 1.15, "maxLayers": 24, "tough": 0.7, "price": 90, "refold": 2,
+    "blurb": "Very light, so it floats on thermals. Flutters if you throw it hard.", "front": "#e7e3d8", "back": "#dedacd", "pattern": "news", "ink": "#55524c" },
+  { "id": "kami", "name": "Origami paper", "gsm": 62, "stiff": 1.15, "smooth": 0.9, "maxLayers": 22, "tough": 0.95, "price": 220, "refold": 4,
+    "blurb": "Thin and crisp, with a printed face. Creases stay sharp.", "front": "#ffffff", "back": "#e8483f", "pattern": "waves", "ink": "#ffd9d2" },
+  { "id": "card", "name": "Card stock", "gsm": 160, "stiff": 1.9, "smooth": 0.85, "maxLayers": 8, "tough": 1.7, "price": 380, "refold": 6,
+    "blurb": "Heavy and stiff. Fast, tough, and hard to fold more than a few times.", "front": "#f6c445", "back": "#f0b62c", "pattern": "plain", "ink": "#d99a10" },
+  { "id": "wax", "name": "Waxed paper", "gsm": 58, "stiff": 1.1, "smooth": 0.68, "maxLayers": 18, "tough": 1.1, "price": 760, "refold": 9, "waterproof": true,
+    "blurb": "Slips through the air and shrugs off rain.", "front": "#cfe9e1", "back": "#bfe0d6", "pattern": "dots", "ink": "#8cc5b4" },
+  { "id": "foil", "name": "Foil-backed paper", "gsm": 70, "stiff": 1.55, "smooth": 0.72, "maxLayers": 20, "tough": 1.35, "price": 1400, "refold": 14, "waterproof": true,
+    "blurb": "Holds any shape you give it. The good stuff.", "front": "#f4f1ff", "back": "#a9b6d3", "pattern": "stars", "ink": "#7e8fbb" }
+]
